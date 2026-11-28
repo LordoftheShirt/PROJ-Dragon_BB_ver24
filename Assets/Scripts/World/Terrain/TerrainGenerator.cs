@@ -77,6 +77,8 @@ public class TerrainGenerator : MonoBehaviour
 
     [Tooltip("This adds randomness to the biome placement in regards to the distance from origo (0,0). For no added randomness use 0.")]
     public float biomePlacementRandomness = 1.5f; //added randomness to biome placement
+    [SerializeField]
+    Biome bSnowfields, bCrystalIcefields, bRockyHighlands;
 
     public float scale = 25f; //höjden på noiset för biomerna
 
@@ -87,82 +89,12 @@ public class TerrainGenerator : MonoBehaviour
     private BiomePercent[] biomeMapPercentages;
     float[,] biomeBlendingWeightMatrix;
 
-    class BiomePercent
-    {
-        public float pBiome1 = 0;
-        public float pBiome2 = 0;
-        public float pBiome3 = 0;
-
-        BiomePercent() { }
-        public BiomePercent(float a, float b, float c)
-        {
-            pBiome1 = a; pBiome2 = b; pBiome3 = c;
-        }
-    }
-
-
-    Snowfields biomeSnowfields;
-    CrystalIcefields biomeCrystalIcefields;
-    RockyHighlands biomeRockyHighlands;
-
-    abstract class Biome
-    {
-        public abstract int ChanceForScrapMetal { get; }
-        public abstract int ChanceForPlanks { get; }
-        public abstract int ChanceForFabric { get; }
-        public abstract int ChanceForMagnets { get; }
-        public abstract int ChanceForElectronics { get; }
-        public abstract int ChanceForThermalCrystals { get; }
-
-        public int GetTotal()
-        {
-            return ChanceForScrapMetal + ChanceForPlanks 
-                + ChanceForFabric + ChanceForMagnets 
-                + ChanceForElectronics + ChanceForThermalCrystals;
-        }
-
-    }
-
-    class Snowfields : Biome
-    {
-        override public int ChanceForScrapMetal { get { return 25; } }
-        override public int ChanceForPlanks { get { return 70; } }
-        override public int ChanceForFabric { get { return 50; } }
-        override public int ChanceForMagnets { get { return 10; } }
-        override public int ChanceForElectronics { get { return 0; } }
-        override public int ChanceForThermalCrystals { get { return 0; } }
-
-    }
-
-    class CrystalIcefields : Biome
-    {
-        override public int ChanceForScrapMetal { get { return 10; } }
-        override public int ChanceForPlanks { get { return 0; } }
-        override public int ChanceForFabric { get { return 0; } }
-        override public int ChanceForMagnets { get { return 25; } }
-        override public int ChanceForElectronics { get { return 30; } }
-        override public int ChanceForThermalCrystals { get { return 40; } }
-
-    }
-
-    class RockyHighlands : Biome
-    {
-        override public int ChanceForScrapMetal { get { return 55; } }
-        override public int ChanceForPlanks { get { return 20; } }
-        override public int ChanceForFabric { get { return 30; } }
-        override public int ChanceForMagnets { get { return 50; } }
-        override public int ChanceForElectronics { get { return 35; } }
-        override public int ChanceForThermalCrystals { get { return 10; } }
-
-    }
-
     #endregion
 
 
     void Start()
     {
         InitTerrainGeneration();
-
     }
 
 
@@ -175,10 +107,6 @@ public class TerrainGenerator : MonoBehaviour
 
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
-
-        biomeSnowfields = new Snowfields();
-        biomeCrystalIcefields = new CrystalIcefields();
-        biomeRockyHighlands = new RockyHighlands();
 
         resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
 
@@ -741,27 +669,27 @@ public class TerrainGenerator : MonoBehaviour
         int maxChance = b.GetTotal();
         int rand = UnityEngine.Random.Range(0, maxChance);
 
-        if (rand < b.ChanceForScrapMetal)
+        if (rand < b.chanceForScrapMetal)
         {
             return 0;
         }
-        else if(rand < b.ChanceForScrapMetal + b.ChanceForPlanks)
+        else if(rand < b.chanceForScrapMetal + b.chanceForPlanks)
         {
             return 1;
         }
-        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks +b.ChanceForFabric)
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks +b.chanceForFabric)
         {
             return 2;
         }
-        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks + b.ChanceForFabric +b.ChanceForMagnets)
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric +b.chanceForMagnets)
         {
             return 3;
         }
-        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks + b.ChanceForFabric + b.ChanceForMagnets + b.ChanceForElectronics)
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets + b.chanceForElectronics)
         {
             return 4;
         }
-        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks + b.ChanceForFabric + b.ChanceForMagnets + b.ChanceForElectronics + b.ChanceForThermalCrystals)
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets + b.chanceForElectronics + b.chanceForThermalCrystals)
         {
             return 5;
         }
@@ -809,15 +737,15 @@ public class TerrainGenerator : MonoBehaviour
                 //kan simplifiera detta om jag gör enums av biomerna så jag inte behöver ha if, utan bara kan skicka med biomeMap[i] i GetWeightedResource()
                 if (biomeMap[i] == 0)
                 {
-                    resource = GetWeightedResource(biomeSnowfields);
+                    resource = GetWeightedResource(bSnowfields);
                 }
                 else if (biomeMap[i] == 1)
                 {
-                    resource = GetWeightedResource(biomeCrystalIcefields);
+                    resource = GetWeightedResource(bCrystalIcefields);
                 }
                 else if(biomeMap[i] == 2)
                 {
-                    resource = GetWeightedResource(biomeRockyHighlands);
+                    resource = GetWeightedResource(bRockyHighlands);
                 }
 
                 if (resource == -1) //SENTINEL
