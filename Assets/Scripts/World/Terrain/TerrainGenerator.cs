@@ -86,7 +86,7 @@ public class TerrainGenerator : MonoBehaviour
     //private int[] possibleBiomes = { 0, 1, 2 };
     private int[,] biomes;
     private int[] biomeMap;
-    private BiomePercent[] biomeMapPercentages;
+    private NormalizedBiomeWeights[] biomeMapPercentages;
     float[,] biomeBlendingWeightMatrix;
 
     #endregion
@@ -219,7 +219,7 @@ public class TerrainGenerator : MonoBehaviour
     private void CreateBiomes()
     {
         biomeMap = new int[vertices.Length];
-        biomeMapPercentages = new BiomePercent[vertices.Length];
+        biomeMapPercentages = new NormalizedBiomeWeights[vertices.Length];
 
         //1. Seed choses how many biomes to use
         //4 är placeholder för vad som bör vara Biomes.length eller liknande
@@ -265,7 +265,7 @@ public class TerrainGenerator : MonoBehaviour
                     }
                 }
 
-                int pos = i * xSize + j;
+                int pos = i * terrainSize + j;
 
                 if (pos >= 0 && pos < biomeMap.Length)
                     biomeMap[pos] = biomes[nearestPoint.x, nearestPoint.y];
@@ -331,7 +331,7 @@ public class TerrainGenerator : MonoBehaviour
     {
         //create temporary map with the size of the biomeMap
         //int[] tBiomeMap = new int[biomeMap.Length];
-        BiomePercent[] tBiomeMap = new BiomePercent[biomeMap.Length];
+        NormalizedBiomeWeights[] tBiomeMap = new NormalizedBiomeWeights[biomeMap.Length];
 
         //Go through the biome map
         for (int x = 0; x <= terrainSize; x++)
@@ -340,9 +340,12 @@ public class TerrainGenerator : MonoBehaviour
             {
                 int pos = x * xSize + z;
 
+                float[] biomeWeights = new float[3];
+
+                /*
                 float biome1Weight = 0;
                 float biome2Weight = 0;
-                float biome3Weight = 0;
+                float biome3Weight = 0;*/
                 float divideWeight = 0;
 
                 //kollar Moore's neighbourhood runt cellen
@@ -369,13 +372,15 @@ public class TerrainGenerator : MonoBehaviour
 
                         int tBiome = biomeMap[tPos];
 
-                        if (tBiome == 0)
+                        biomeWeights[tBiome] += weight;
+
+                        /*if (tBiome == 0)
                             biome1Weight += weight;
                         else if (tBiome == 1)
                             biome2Weight += weight;
                         else
-                            biome3Weight += weight;
-                        
+                            biome3Weight += weight;*/
+
                         divideWeight += weight;
 
                     }
@@ -384,13 +389,25 @@ public class TerrainGenerator : MonoBehaviour
                 //räknar ut procenten för varje biom
                 if (divideWeight == 0)
                     divideWeight = 1;
-                float pBiome1 = biome1Weight / (float)divideWeight;
-                float pBiome2 = biome2Weight / (float)divideWeight;
-                float pBiome3 = biome3Weight / (float)divideWeight;
+                /* float pBiome1 = biome1Weight / (float)divideWeight;
+                 float pBiome2 = biome2Weight / (float)divideWeight;
+                 float pBiome3 = biome3Weight / (float)divideWeight;*/
+
+
+
+                
+                //normalise weights
+                for (int i = 0; i < biomeWeights.Length; i++)
+                {
+                    biomeWeights[i] /= divideWeight;
+                    
+                }
 
 
                 //och lägg till detta i arrayen
-                BiomePercent biomePercent = new BiomePercent(pBiome1, pBiome2, pBiome3);
+                // NormalizedBiomeWeights biomePercent = new NormalizedBiomeWeights(pBiome1, pBiome2, pBiome3);
+                NormalizedBiomeWeights biomePercent = new NormalizedBiomeWeights(3);
+                biomePercent.weights = biomeWeights;
 
                 if (pos >= 0 && pos < biomeMap.Length)
                     tBiomeMap[pos] = biomePercent;
@@ -457,7 +474,7 @@ public class TerrainGenerator : MonoBehaviour
             for (int x = 0; x <= xSize; x++)
             {
                 //set the height for each vert
-                float y = getBiomeHeight(newNoise, x, z);
+                float y = GetBiomeHeight(newNoise, x, z);
 
                 if (x == centerPoint && z == centerPoint)
                 {
@@ -479,7 +496,7 @@ public class TerrainGenerator : MonoBehaviour
 
 
 
-    private float getBiomeHeight(int newNoise, int x, int z)
+    private float GetBiomeHeight(int newNoise, int x, int z)
     {
         float y = 0;
 
@@ -526,9 +543,9 @@ public class TerrainGenerator : MonoBehaviour
         //  i = (pos - j) /xSize
         // pos = i * xSize + j;   är   pos = x * xSize + y;
         int pos2 = (z * xSize) + x;
-        BiomePercent bp = biomeMapPercentages[pos2];
+        NormalizedBiomeWeights bp = biomeMapPercentages[pos2];
         if (bp != null) 
-            y = (bp.pBiome1 * perlin) + (bp.pBiome2 * ((perlin * absValue) )) + (bp.pBiome3 * ((perlin * perlin3)));
+            y = (bp.weights[0] * perlin) + (bp.weights[1] * ((perlin * absValue) )) + (bp.weights[2] * ((perlin * perlin3)));
 
 
 
@@ -588,9 +605,9 @@ public class TerrainGenerator : MonoBehaviour
 
                 //biome färger som använder biome percentages för att skapa rgb färg
                 int pos = (z * xSize) + x;
-                BiomePercent bp = biomeMapPercentages[pos];
+                NormalizedBiomeWeights bp = biomeMapPercentages[pos];
                 if (bp != null)
-                    colors[i] = new Color(bp.pBiome1, bp.pBiome2, bp.pBiome3, 0.5f);
+                    colors[i] = new Color(bp.weights[0], bp.weights[1], bp.weights[2], 0.5f);
 
                 i++;
             }

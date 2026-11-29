@@ -1,3 +1,4 @@
+using TreeEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -7,44 +8,75 @@ public class Chunk : MonoBehaviour
     private int chunkX;
     private int chunkZ;
 
+    //offset used to look at the right part of the noise texture
+    private int chunkOffsetX;
+    private int chunkOffsetZ;
+
+    //chunk & mesh information
     private Mesh mesh;
     private Vector3[] vertices;
     private int[] triangles;
-    private int size = 50;
+    private int size;
 
-    Vector2[] uvs;
-    Color[] colors;
+    private Vector2[] uvs;
+    private Color[] colors;
+
+    private TerrainInfo terrainInfo;
+    private bool isCentreChunk = false;
 
 
-    public void InitChunk(int chunkX, int chunkZ)
+
+    private GameObject treeContainer;
+
+
+
+    public void InitChunk(TerrainInfo t, int chunkSize, int chunkX, int chunkZ)
     {
+        terrainInfo = t;
+
+        this.size = chunkSize;
         this.chunkX = chunkX;
         this.chunkZ = chunkZ;
 
+        chunkOffsetX = chunkX * size;
+        chunkOffsetZ = chunkZ * size;
+
+        treeContainer = new GameObject("Tree Container");
+        treeContainer.transform.parent = this.transform;
+
         gameObject.AddComponent<MeshFilter>();
         gameObject.AddComponent<MeshCollider>();
-        gameObject.AddComponent<MeshRenderer>().material = new Material(Shader.Find("Shader Graphs/BasicTerrainLitShaderGraph"));
+        gameObject.AddComponent<MeshRenderer>().material = terrainInfo.Material;// new Material(Shader.Find("Shader Graphs/BasicTerrainLitShaderGraph"));
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
         
         CreateChunk();
     }
 
+    private bool IsCentreChunk()
+    {
+        if(terrainInfo.CenterPoint >= chunkOffsetX && terrainInfo.CenterPoint <= chunkOffsetX + size
+            && terrainInfo.CenterPoint >= chunkOffsetZ && terrainInfo.CenterPoint <= chunkOffsetZ + size)
+        {
+            Debug.Log("CENTRE CHUNK!" + this.transform.name);
+        }
+        return false;
+    }
+
     private void CreateChunk()
     {
+        isCentreChunk = IsCentreChunk();
+
         CreateMeshShape();
         CreateTriangles();
         AssignUVs();
         UpdateMesh();
         PlaceChunk();
+        PlaceTrees();
     }
 
     private void CreateMeshShape()
     {
-        //offset used to look at the right part of the noise texture
-        float offsetX = chunkX * size;
-        float offsetZ = chunkZ * size;
-
         //getting the current seed from the referenceManager
         int seed = ReferenceManager.Instance.seedManager.Seed();
 
@@ -58,8 +90,14 @@ public class Chunk : MonoBehaviour
         {
             for (int x = 0; x <= size; x++)
             {
-                //set the height for each vertice
-                float y = Mathf.PerlinNoise((x + offsetX + newNoise) * .01f, (z + offsetZ + newNoise) * .01f) * 25;
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + x + chunkOffsetX;
+
+                float y = 0;
+                for(int c = 0; c < terrainInfo.ChosenBiomes.Length; c++) 
+                {
+                    y += (terrainInfo.BiomeMap[pos].weights[c] * terrainInfo.ChosenBiomes[c].GetNoise(x+ chunkOffsetX + newNoise, z + chunkOffsetZ + newNoise));
+                }
+
 
                 vertices[i] = new Vector3(x, y, z );
                 i++;
@@ -108,8 +146,14 @@ public class Chunk : MonoBehaviour
             {
                 uvs[i] = new Vector2((float)x / size, (float)z / size);
 
-                //placeholder color currently used
-                colors[i] = new Color(0.2f, 0.2f, 0.2f, 0.5f);
+                
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+                NormalizedBiomeWeights bp = terrainInfo.BiomeMap[pos];
+                //This is a crude implementation and only allows for using 3 different biomes (4 if alpha is also used)
+                //The aim is to change this to something that allows for a larger number of biomes
+                if (bp != null)
+                    colors[i] = new Color(bp.weights[0], bp.weights[1], bp.weights[2],0.5f);
+
 
                 i++;
             }
@@ -119,7 +163,6 @@ public class Chunk : MonoBehaviour
     private void UpdateMesh()
     {
         mesh.Clear();
-        //mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; //la till för att man ska kunna ha 1000 i storlek
         mesh.vertices = vertices;
         mesh.triangles = triangles;
         mesh.RecalculateNormals();
@@ -134,5 +177,53 @@ public class Chunk : MonoBehaviour
     private void PlaceChunk()
     {
         transform.position = new Vector3(chunkX * size, 0, chunkZ * size);
+    }
+
+
+    private void PlaceTrees()
+    {
+        if (terrainInfo.Tree == null)
+        {
+            Debug.LogWarning("The Object to place 'objToPlace' on " + this.gameObject.name + " is NULL! It needs a gameobject to have anything to place.");
+            return;
+        }
+
+        int centerPoint = terrainInfo.CenterPoint;
+        int houseSize = terrainInfo.HouseSize;
+
+        
+        for (int i = 0, z = 0; z <= size; z++)
+        {
+            for (int x = 0; x <= size; x++)
+            {
+                if(isCentreChunk)
+                {
+                    //if trying to place tree in the house zone
+                    if (x >= centerPoint - houseSize
+                        && x <= centerPoint + houseSize
+                        && z >= centerPoint - houseSize
+                        && z <= centerPoint + houseSize)
+                    {
+                        i++;
+                        continue;
+                    }
+                }
+
+
+                
+                float perlin = Mathf.PerlinNoise((x + chunkOffsetX) * .3f, (z + chunkOffsetZ) * .3f);
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+
+                if (terrainInfo.BiomeMap[pos].weights[0] == 1)
+                {
+                    if (perlin < 0.09f)
+                    {
+                        Instantiate(terrainInfo.Tree, transform.position + vertices[i] + new Vector3(UnityEngine.Random.Range(-0.8f, 0.8f), UnityEngine.Random.Range(-0.3f, 0.3f), UnityEngine.Random.Range(-0.8f, 0.8f)), terrainInfo.Tree.transform.rotation, treeContainer.transform);
+                    }
+                }
+                
+                i++;
+            }
+        }
     }
 }

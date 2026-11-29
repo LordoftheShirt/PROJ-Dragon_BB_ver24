@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,6 +9,10 @@ public class ChunkHandler : MonoBehaviour
     public bool activateChunkLoading;
     public bool newSeed;
 
+
+    [SerializeField]
+    private BiomeHandler biomeHandler;
+
     //chunk loader/unloader
     [SerializeField]
     GameObject dummyPlayer;
@@ -16,15 +21,24 @@ public class ChunkHandler : MonoBehaviour
 
 
     //terrain settings
-    public int terrainSize = 20;
+    public int chunkCount = 20;
+    public int chunkSize = 50;
+    private int terrainSize; //terrain size = (chunkCount * chunkSize)
 
     private GameObject[,] chunks;
-
+    private NormalizedBiomeWeights[] biomeMap; //with blended biomes
+    private Biome[] chosenBiomes;
+    [SerializeField]
+    Material terrainMaterial;
+    [SerializeField]
+    GameObject house;
+    [SerializeField]
+    GameObject tree;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GenerateChunks();
+        CreateTerrain();
     }
 
     // Update is called once per frame
@@ -32,7 +46,7 @@ public class ChunkHandler : MonoBehaviour
     {
         if(generateChunks)
         {
-            GenerateChunks();
+            CreateTerrain();
             generateChunks = false;
         }
 
@@ -50,18 +64,42 @@ public class ChunkHandler : MonoBehaviour
 
     }
 
+    void CreateTerrain()
+    {
+        if (chunkCount <= 0)
+        {
+            Debug.LogWarning("ChunkSize is too small on " + this.gameObject.name + " it needs to be larger than 0.");
+            return;
+        }
+
+        System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
+        Debug.Log("Generating chunks...");
+        stopwatch.Start();
+
+        terrainSize = (chunkCount * chunkSize);
+        Tuple<Biome[], NormalizedBiomeWeights[]> results = biomeHandler.GenerateBiomes(terrainSize);
+        chosenBiomes = results.Item1;
+        biomeMap = results.Item2;
+
+        GenerateChunks();
+
+        stopwatch.Stop();
+        Debug.Log("Chunk-generation finished.\nTime taken to generate chunks: " + (stopwatch.Elapsed));
+        stopwatch.Reset();
+    }
+
     void GenerateChunks()
     {
         ClearChunks();
 
-        chunks = new GameObject[terrainSize,terrainSize];
-        for (int x = 0; x < terrainSize; x++) 
+        chunks = new GameObject[chunkCount,chunkCount];
+        for (int x = 0; x < chunkCount; x++) 
         { 
-            for(int z = 0; z < terrainSize; z++)
+            for(int z = 0; z < chunkCount; z++)
             {
                 GameObject obj = new GameObject("Chunk (" + x + ", " + z + ")");
                 obj.AddComponent<Chunk>();
-                obj.GetComponent<Chunk>().InitChunk(x, z);
+                obj.GetComponent<Chunk>().InitChunk(new TerrainInfo(terrainSize,biomeMap,chosenBiomes,terrainMaterial,house,tree), chunkSize, x, z);
                 obj.transform.parent = gameObject.transform;
                 obj.layer = LayerMask.NameToLayer("Terrain");
                 chunks[x,z] = obj;

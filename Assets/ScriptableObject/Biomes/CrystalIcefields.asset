@@ -18,3 +18,4 @@ MonoBehaviour:
   chanceForMagnets: 25
   chanceForElectronics: 30
   chanceForThermalCrystals: 40
+  noise: {fileID: 11400000, guid: 4aba04a315ad042419c183717af1b576, type: 2}
