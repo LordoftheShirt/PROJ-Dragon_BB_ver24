@@ -3,7 +3,22 @@ guid: eba9b85ac04f54248869079c7469ed36
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ChestBase
+    second: {fileID: 2100000, guid: 28a97d1f5aca7e148b3a74f474f8f8d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ChestRoof
+    second: {fileID: 2100000, guid: 9c3625e087ed75e469e2d85b6bea92d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ChestVoid
+    second: {fileID: 2100000, guid: e644bc80ccdb9dd42a56964a7ed60232, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

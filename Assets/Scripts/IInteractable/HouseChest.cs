@@ -91,7 +91,7 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
             rect.localScale = Vector2.Lerp(Vector2.one, Vector2.zero, Mathf.Max(0, t - 0.5f) * 2);
         }
 
-        float delayBetween = 0.05f;
+        float delayBetween = 0.1f;
         float duration = 0.5f;
         for (int i = 0; i < length; i++)
         {
