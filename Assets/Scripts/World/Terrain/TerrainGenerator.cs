@@ -197,6 +197,31 @@ public class TerrainGenerator : MonoBehaviour
         researchStation.transform.position = new Vector3(researchStationPos.x, getBiomeHeight(newNoise, centerPoint + researchStationPos.x, centerPoint + researchStationPos.y) + researchStation.transform.lossyScale.y / 2, researchStationPos.y);
     }
 
+    //measure to prevent player from falling off the terrain
+    private void PlaceInvisibleWalls()
+    {
+        GameObject wallContainer = new GameObject("Invisible Wall Container");
+
+        for(int i = -1; i <2; i+=2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(1, 200, terrainSize);
+            wall.transform.position = new Vector3(i*centerPoint, 0, 0);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+        for (int i = -1; i < 2; i += 2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(terrainSize, 200, 1);
+            wall.transform.position = new Vector3(0, 0, i * centerPoint);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+
+    }
 
 
     void Start()
@@ -230,7 +255,7 @@ public class TerrainGenerator : MonoBehaviour
         researchStationSpawningMinRadius = researchStationSpawningMinRadius < 0 ? 0 : researchStationSpawningMinRadius;
         researchStationSpawningMaxRadius = researchStationSpawningMaxRadius > centerPoint ? centerPoint : researchStationSpawningMaxRadius;
 
-
+        PlaceInvisibleWalls();
 
         PickResearchStationPosition();
 
