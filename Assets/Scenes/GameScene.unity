@@ -161,12 +161,16 @@ MonoBehaviour:
   objToPlace2: {fileID: 919132149155446097, guid: 2cf61b3a092437f4080bf59db195d619, type: 3}
   objToPlace3: {fileID: 919132149155446097, guid: 46d7b6de10f156e4088012935285f8bb, type: 3}
   house: {fileID: 976564111}
-  biomeBlendRadius: 20
+  biomeBlendRadius: 0
   biomeInnerRadius: 200
   biomeMiddleRadius: 350
   voronoiGridSize: 8
   biomePlacementRandomness: 0.5
   scale: 25
+  placeStation: 0
+  researchStation: {fileID: 571453708}
+  researchStationSpawningMinRadius: 200
+  researchStationSpawningMaxRadius: 350
 --- !u!64 &100107751
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -663,6 +667,68 @@ ReflectionProbe:
   m_UseOcclusionCulling: 1
   m_Importance: 1
   m_CustomBakedTexture: {fileID: 0}
+--- !u!1001 &571453707
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 7.485729
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -29.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.521664
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934683306448984824, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7972271417030215230, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+      propertyPath: m_Name
+      value: '[PH]ResearchStation'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+--- !u!1 &571453708 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7972271417030215230, guid: 3b5d2e304a400044bb12f7d5ae29990a, type: 3}
+  m_PrefabInstance: {fileID: 571453707}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &746329221
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2182,3 +2248,4 @@ SceneRoots:
   - {fileID: 4315407617648687948}
   - {fileID: 976564110}
   - {fileID: 486530613}
+  - {fileID: 571453707}

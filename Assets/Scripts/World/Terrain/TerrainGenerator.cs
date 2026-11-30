@@ -159,6 +159,59 @@ public class TerrainGenerator : MonoBehaviour
     #endregion
 
 
+
+
+    public bool placeStation = false;
+
+    [SerializeField]
+    private GameObject researchStation;
+    Vector2 researchStationPos;
+    [SerializeField]
+    private int researchStationSpawningMinRadius;
+    [SerializeField]
+    private int researchStationSpawningMaxRadius;
+
+    private void PickResearchStationPosition()
+    {
+        int x = UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius) - (xSize / 2);
+        int z = UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius) - (zSize / 2);
+
+        int negativeX = UnityEngine.Random.Range(0, 2);
+        int negativeZ = UnityEngine.Random.Range(0, 2);
+
+        if(negativeX %2 == 0)
+        {
+            x *= -1;
+        }
+        if (negativeZ % 2 == 0)
+        {
+            z *= -1;
+        }
+
+        researchStationPos = new Vector2(x, z);
+    }
+    //PLACERA UT RESEARCHSTATION CODE
+    private void PlaceResearchStation(int x, int z, float y)
+    {
+        if (x == researchStationPos.x && z == researchStationPos.y)
+        {
+            researchStation.transform.position = new Vector3(x, y + researchStation.transform.lossyScale.y / 2, z);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     void Start()
     {
         InitTerrainGeneration();
@@ -236,6 +289,14 @@ public class TerrainGenerator : MonoBehaviour
             PlaceResources();
             placeResources = false;
         }
+
+        if(placeStation)
+        {
+            PickResearchStationPosition();
+            PlaceResearchStation((int)researchStationPos.x, (int)researchStationPos.y, (float)35);
+            placeStation = false;
+        }
+
     }
 
     public void NewSeed()
@@ -273,6 +334,9 @@ public class TerrainGenerator : MonoBehaviour
 
         zSize = xSize = terrainSize;
         centerPoint = terrainSize / 2;
+
+
+        PickResearchStationPosition();
 
         CreateMeshShape();
         CreateTriangles();
@@ -535,6 +599,9 @@ public class TerrainGenerator : MonoBehaviour
                 {
                     house.transform.position = new Vector3(0, y+ house.transform.lossyScale.y/2, 0);
                 }
+
+
+                PlaceResearchStation(x, z, y);
 
 
                 //läger till offset för att hålla kartans mitt i origo
