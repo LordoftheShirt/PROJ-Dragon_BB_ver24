@@ -161,7 +161,7 @@ MonoBehaviour:
   objToPlace2: {fileID: 919132149155446097, guid: 2cf61b3a092437f4080bf59db195d619, type: 3}
   objToPlace3: {fileID: 919132149155446097, guid: 46d7b6de10f156e4088012935285f8bb, type: 3}
   house: {fileID: 976564111}
-  biomeBlendRadius: 0
+  biomeBlendRadius: 10
   biomeInnerRadius: 200
   biomeMiddleRadius: 350
   voronoiGridSize: 8
@@ -169,7 +169,7 @@ MonoBehaviour:
   scale: 25
   placeStation: 0
   researchStation: {fileID: 571453708}
-  researchStationSpawningMinRadius: 200
+  researchStationSpawningMinRadius: 300
   researchStationSpawningMaxRadius: 350
 --- !u!64 &100107751
 MeshCollider:

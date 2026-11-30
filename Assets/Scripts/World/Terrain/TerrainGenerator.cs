@@ -165,50 +165,37 @@ public class TerrainGenerator : MonoBehaviour
 
     [SerializeField]
     private GameObject researchStation;
-    Vector2 researchStationPos;
+    Vector2Int researchStationPos;
     [SerializeField]
     private int researchStationSpawningMinRadius;
     [SerializeField]
     private int researchStationSpawningMaxRadius;
 
+
+
     private void PickResearchStationPosition()
     {
-        int x = UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius) - (xSize / 2);
-        int z = UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius) - (zSize / 2);
+        //source: https://discussions.unity.com/t/finding-random-position-in-torus/175282/2
+        // get a random angle around the ring
+        float rndAngle = UnityEngine.Random.value * 6.28f; // use radians, saves converting degrees to radians
 
-        int negativeX = UnityEngine.Random.Range(0, 2);
-        int negativeZ = UnityEngine.Random.Range(0, 2);
+        // determine position
+        float cX = Mathf.Sin(rndAngle);
+        float cZ = Mathf.Cos(rndAngle);
 
-        if(negativeX %2 == 0)
-        {
-            x *= -1;
-        }
-        if (negativeZ % 2 == 0)
-        {
-            z *= -1;
-        }
+      
+        Vector2 direction = new Vector2(cX, cZ);
+        direction *= UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius);
 
-        researchStationPos = new Vector2(x, z);
+        //dont need to centerpoint to these values because we're working with actual unity positions
+        researchStationPos = new Vector2Int((int)direction.x, (int)direction.y);
     }
-    //PLACERA UT RESEARCHSTATION CODE
-    private void PlaceResearchStation(int x, int z, float y)
+
+    private void PlaceResearchStation( int newNoise)
     {
-        if (x == researchStationPos.x && z == researchStationPos.y)
-        {
-            researchStation.transform.position = new Vector3(x, y + researchStation.transform.lossyScale.y / 2, z);
-        }
+        //need to add centerpoint to the getBiomeHeight because working not with unity position buy instead with the vertices
+        researchStation.transform.position = new Vector3(researchStationPos.x, getBiomeHeight(newNoise, centerPoint + researchStationPos.x, centerPoint + researchStationPos.y) + researchStation.transform.lossyScale.y / 2, researchStationPos.y);
     }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -234,6 +221,18 @@ public class TerrainGenerator : MonoBehaviour
         biomeRockyHighlands = new RockyHighlands();
 
         resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
+
+
+        zSize = xSize = terrainSize;
+        centerPoint = terrainSize / 2;
+
+        //prevent out of range values
+        researchStationSpawningMinRadius = researchStationSpawningMinRadius < 0 ? 0 : researchStationSpawningMinRadius;
+        researchStationSpawningMaxRadius = researchStationSpawningMaxRadius > centerPoint ? centerPoint : researchStationSpawningMaxRadius;
+
+
+
+        PickResearchStationPosition();
 
         InitBiomeBlendingMatrix();
 
@@ -293,7 +292,7 @@ public class TerrainGenerator : MonoBehaviour
         if(placeStation)
         {
             PickResearchStationPosition();
-            PlaceResearchStation((int)researchStationPos.x, (int)researchStationPos.y, (float)35);
+            PlaceResearchStation(0);
             placeStation = false;
         }
 
@@ -331,12 +330,9 @@ public class TerrainGenerator : MonoBehaviour
         System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
         stopwatch.Start();
 
-
         zSize = xSize = terrainSize;
         centerPoint = terrainSize / 2;
 
-
-        PickResearchStationPosition();
 
         CreateMeshShape();
         CreateTriangles();
@@ -565,6 +561,15 @@ public class TerrainGenerator : MonoBehaviour
 
     #endregion
 
+
+
+    //place house on correct height
+    private void PlaceHouse(int newNoise)
+    {
+        house.transform.position = new Vector3(0, getBiomeHeight(newNoise, centerPoint, centerPoint) + house.transform.lossyScale.y / 2, 0); 
+    }
+
+
     private void CreateMeshShape()
     {
         //offset för att hålla kartans centre i origo
@@ -595,24 +600,15 @@ public class TerrainGenerator : MonoBehaviour
                 //set the height for each vert
                 float y = getBiomeHeight(newNoise, x, z);
 
-                if (x == centerPoint && z == centerPoint)
-                {
-                    house.transform.position = new Vector3(0, y+ house.transform.lossyScale.y/2, 0);
-                }
-
-
-                PlaceResearchStation(x, z, y);
-
-
                 //läger till offset för att hålla kartans mitt i origo
                 vertices[i] = new Vector3(x + offsetX, y, z + offsetZ);
                 i++;
             }
         }
 
-        //place house on correct height
-        //float height = house.transform.lossyScale.y + Mathf.PerlinNoise((centerPoint + newNoise) * .03f, (centerPoint + newNoise) * .03f) * scale;
-        //house.transform.position = new Vector3 (0, height, 0);
+        
+        PlaceHouse(newNoise);
+        PlaceResearchStation(newNoise);
 
     }
 
