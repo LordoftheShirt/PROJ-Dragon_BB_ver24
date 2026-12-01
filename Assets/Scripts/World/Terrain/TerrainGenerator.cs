@@ -147,7 +147,7 @@ public class TerrainGenerator : MonoBehaviour
 
     class RockyHighlands : Biome
     {
-        override public int ChanceForScrapMetal { get { return 19; } }
+        override public int ChanceForScrapMetal { get { return 18; } }
         override public int ChanceForPlanks { get { return 8; } }
         override public int ChanceForFabric { get { return 17; } }
         override public int ChanceForMagnets { get { return 31; } }
