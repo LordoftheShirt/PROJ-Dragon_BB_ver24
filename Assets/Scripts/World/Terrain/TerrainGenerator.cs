@@ -126,9 +126,9 @@ public class TerrainGenerator : MonoBehaviour
     class Snowfields : Biome
     {
         override public int ChanceForScrapMetal { get { return 25; } }
-        override public int ChanceForPlanks { get { return 70; } }
-        override public int ChanceForFabric { get { return 50; } }
-        override public int ChanceForMagnets { get { return 10; } }
+        override public int ChanceForPlanks { get { return 38; } }
+        override public int ChanceForFabric { get { return 25; } }
+        override public int ChanceForMagnets { get { return 12; } }
         override public int ChanceForElectronics { get { return 0; } }
         override public int ChanceForThermalCrystals { get { return 0; } }
 
@@ -139,20 +139,20 @@ public class TerrainGenerator : MonoBehaviour
         override public int ChanceForScrapMetal { get { return 10; } }
         override public int ChanceForPlanks { get { return 0; } }
         override public int ChanceForFabric { get { return 0; } }
-        override public int ChanceForMagnets { get { return 25; } }
-        override public int ChanceForElectronics { get { return 30; } }
-        override public int ChanceForThermalCrystals { get { return 40; } }
+        override public int ChanceForMagnets { get { return 20; } }
+        override public int ChanceForElectronics { get { return 34; } }
+        override public int ChanceForThermalCrystals { get { return 36; } }
 
     }
 
     class RockyHighlands : Biome
     {
-        override public int ChanceForScrapMetal { get { return 55; } }
-        override public int ChanceForPlanks { get { return 20; } }
-        override public int ChanceForFabric { get { return 30; } }
-        override public int ChanceForMagnets { get { return 50; } }
-        override public int ChanceForElectronics { get { return 35; } }
-        override public int ChanceForThermalCrystals { get { return 10; } }
+        override public int ChanceForScrapMetal { get { return 19; } }
+        override public int ChanceForPlanks { get { return 8; } }
+        override public int ChanceForFabric { get { return 17; } }
+        override public int ChanceForMagnets { get { return 31; } }
+        override public int ChanceForElectronics { get { return 18; } }
+        override public int ChanceForThermalCrystals { get { return 8; } }
 
     }
 
