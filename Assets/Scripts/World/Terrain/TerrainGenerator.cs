@@ -879,6 +879,12 @@ public class TerrainGenerator : MonoBehaviour
         //criticalResourcesToSpawn[2] = ResourceType.Scrap;
         resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-20, 20, -10), resourceContainer.transform);
 
+        criticalResourcesToSpawn = new ResourceType[1];
+        criticalResourcesToSpawn[0] = ResourceType.Fabric;
+        //criticalResourcesToSpawn[1] = ResourceType.Fabric;
+        //criticalResourcesToSpawn[2] = ResourceType.Scrap;
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-75, 75, -10), resourceContainer.transform);
+
 
         //GÅ IGENOM BIOMER
         foreach (Vector2Int pos in pointPositions)
