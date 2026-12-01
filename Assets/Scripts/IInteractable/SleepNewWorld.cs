@@ -34,8 +34,7 @@ public class SleepNewWorld : MonoBehaviour, IInteractable
 
         if(sleeping)
         {
-            sleepAnimationGroup.alpha = (sleepAnimationTime / sleepAnimationSpeed);
-            if(sleepAnimationTime >= sleepAnimationSpeed)
+            if(ContinueFadeInOrOut(true))
             {
                 sleepAnimationTime = 0;
                 sleeping = false;
@@ -45,10 +44,18 @@ public class SleepNewWorld : MonoBehaviour, IInteractable
         }
         else
         {
-            sleepAnimationGroup.alpha = 1 - (sleepAnimationTime / sleepAnimationSpeed); 
-            if(sleepAnimationTime >= sleepAnimationSpeed)            
+            if(ContinueFadeInOrOut(false))            
                 inAnimation = false;            
         }
+    }
+
+    private bool ContinueFadeInOrOut(bool fadeIn)
+    {
+        if(fadeIn)
+            sleepAnimationGroup.alpha = (sleepAnimationTime / sleepAnimationSpeed);
+        else
+            sleepAnimationGroup.alpha = 1 - (sleepAnimationTime / sleepAnimationSpeed);
+        return sleepAnimationTime >= sleepAnimationSpeed; //returns true when done with animation
     }
 
     public string GetDescription()
@@ -56,7 +63,7 @@ public class SleepNewWorld : MonoBehaviour, IInteractable
         return "Sleep (Generate New World)";
     }
 
-    private void HomeSleep()
+    public void HomeSleep()
     {
         if (sleeping) return;
 

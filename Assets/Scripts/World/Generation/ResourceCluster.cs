@@ -26,8 +26,9 @@ public class ResourceCluster : MonoBehaviour
             
             if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200))
             {
-                if (hitInfo.collider.tag == "ResourceSpawnIgnore")
-                    break;
+                //Ful men fungerar for now. skulle vara nice att få raycasten att ignorera colliders som inte är terrain.
+                if (hitInfo.collider.GetType() == typeof(SphereCollider) || hitInfo.collider.GetType() == typeof(CapsuleCollider))
+                    continue;
 
                 float dist = Vector3.Distance(hitInfo.point, spawnPosition);
 
@@ -36,21 +37,18 @@ public class ResourceCluster : MonoBehaviour
                 else
                     spawnPosition = new Vector3(spawnPosition.x, spawnPosition.y + dist, spawnPosition.z);
 
-                //spawnXRotation = Vector3.SignedAngle(Vector3.down, hitInfo.normal, Vector3.forward);
-                //spawnZRotation = Vector3.SignedAngle(Vector3.down, hitInfo.normal, Vector3.right);
+
+                ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, transform);
+
+                resource.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+
+                if (maxResourceAmount == -1)
+                    maxResourceAmount = resource.GetMaxResourceAmountPerCluster();
+
+                SetResourceStats(resource, resourceType, Random.Range(resource.GetResourceMin(), resource.GetResourceMax() + 1));
             }
 
-            // Se till så att rotationen matchar normalen i heightmappen, ev gör metod som ser till att normalen är realistisk
-            ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, transform);
 
-            //resource.transform.rotation = Quaternion.Euler(spawnXRotation, 0, spawnZRotation);
-            // EDIT: byte ut med den ovan med den under; ger varje grej en random riktning.
-            resource.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-
-            if (maxResourceAmount == -1)
-                maxResourceAmount = resource.GetMaxResourceAmountPerCluster();
-
-            SetResourceStats(resource, resourceType, Random.Range(resource.GetResourceMin(), resource.GetResourceMax() + 1));
         }
         while (maxResourceAmount >= 0);
 

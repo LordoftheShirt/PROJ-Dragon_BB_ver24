@@ -21,6 +21,8 @@ public class PlayerMeter : MonoBehaviour
 
     private PlayerUpgrades _upgrades;
 
+    private bool respawning;
+
     void Start()
     {
         _upgrades = PlayerUpgrades.Instance;
@@ -76,15 +78,15 @@ public class PlayerMeter : MonoBehaviour
 
     public void Die()
     {
-        if (GodMode) return;
-
-        ReferenceManager.Instance.gameManager.IncreaseDay();
-        ReferenceManager.Instance.gameManager.ResetWorld();
+        if (GodMode || respawning) return;
+        respawning = true;
+        ReferenceManager.Instance.sleepNewWorld.HomeSleep();
         ReferenceManager.Instance.gameManager.ResetTemporaryResources();
     }
 
     public void ResetMeter()
     {
+        respawning = false;
         currentWarmth = maxWarmth;
         currentHealth = maxHealth;
     }
