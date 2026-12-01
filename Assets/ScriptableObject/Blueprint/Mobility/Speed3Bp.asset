@@ -15,6 +15,7 @@ MonoBehaviour:
   result: {fileID: 11400000, guid: 1b854bfaf1329db43a6dfb09bf769e2a, type: 2}
   resultAmount: 1
   category: 0
+  subCategory: Speed
   ingredients:
   - type: 1
     amount: 20

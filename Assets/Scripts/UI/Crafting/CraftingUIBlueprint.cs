@@ -54,6 +54,6 @@ public class CraftingUIBlueprint : MonoBehaviour
             return;
         }
 
-        bg.DOColor(col, 0.1f);
+        bg.DOColor(col, 0.1f).SetUpdate(true);
     }
 }
