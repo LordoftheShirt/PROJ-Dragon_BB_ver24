@@ -25,14 +25,13 @@ public class CraftingUIBlueprint : MonoBehaviour
     [Space]
     [SerializeField] private Image bg;
     [SerializeField] private Color selectedColor = Color.white;
-    private Color _unselectedColor;
+    [SerializeField] private Color unselectedColor = Color.white;
 
     private CraftingUI _craftingUI;
 
     private void Awake()
     {
         _craftingUI = GetComponentInParent<CraftingUI>(true);
-        _unselectedColor = bg.color;
         SetState(false);
     }
 
@@ -44,7 +43,7 @@ public class CraftingUIBlueprint : MonoBehaviour
 
     public void SetState(bool selected, bool instant = false)
     {
-        Color col = selected ? selectedColor : _unselectedColor;
+        Color col = selected ? selectedColor : unselectedColor;
 
         bg.DOKill();
 

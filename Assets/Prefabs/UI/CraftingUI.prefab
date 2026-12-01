@@ -2852,6 +2852,7 @@ MonoBehaviour:
   statusText: {fileID: 7580995323345250230}
   bg: {fileID: 5643945896187322933}
   selectedColor: {r: 0.15686275, g: 0.28627452, b: 0.41960788, a: 1}
+  unselectedColor: {r: 0.08627451, g: 0.18431373, b: 0.29411766, a: 1}
 --- !u!114 &5650812039264265549
 MonoBehaviour:
   m_ObjectHideFlags: 0
