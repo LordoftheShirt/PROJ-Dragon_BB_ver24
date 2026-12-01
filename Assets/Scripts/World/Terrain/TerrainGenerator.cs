@@ -159,6 +159,71 @@ public class TerrainGenerator : MonoBehaviour
     #endregion
 
 
+
+
+    public bool placeStation = false;
+
+    [SerializeField]
+    private GameObject researchStation;
+    Vector2Int researchStationPos;
+    [SerializeField]
+    private int researchStationSpawningMinRadius;
+    [SerializeField]
+    private int researchStationSpawningMaxRadius;
+
+
+
+    private void PickResearchStationPosition()
+    {
+        //source: https://discussions.unity.com/t/finding-random-position-in-torus/175282/2
+        // get a random angle around the ring
+        float rndAngle = UnityEngine.Random.value * 6.28f; // use radians, saves converting degrees to radians
+
+        // determine position
+        float cX = Mathf.Sin(rndAngle);
+        float cZ = Mathf.Cos(rndAngle);
+
+      
+        Vector2 direction = new Vector2(cX, cZ);
+        direction *= UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius);
+
+        //dont need to centerpoint to these values because we're working with actual unity positions
+        researchStationPos = new Vector2Int((int)direction.x, (int)direction.y);
+    }
+
+    private void PlaceResearchStation( int newNoise)
+    {
+        //need to add centerpoint to the getBiomeHeight because working not with unity position buy instead with the vertices
+        researchStation.transform.position = new Vector3(researchStationPos.x, getBiomeHeight(newNoise, centerPoint + researchStationPos.x, centerPoint + researchStationPos.y) + researchStation.transform.lossyScale.y / 2, researchStationPos.y);
+    }
+
+    //measure to prevent player from falling off the terrain
+    private void PlaceInvisibleWalls()
+    {
+        GameObject wallContainer = new GameObject("Invisible Wall Container");
+
+        for(int i = -1; i <2; i+=2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(1, 200, terrainSize);
+            wall.transform.position = new Vector3(i*centerPoint, 0, 0);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+        for (int i = -1; i < 2; i += 2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(terrainSize, 200, 1);
+            wall.transform.position = new Vector3(0, 0, i * centerPoint);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+
+    }
+
+
     void Start()
     {
         InitTerrainGeneration();
@@ -181,6 +246,18 @@ public class TerrainGenerator : MonoBehaviour
         biomeRockyHighlands = new RockyHighlands();
 
         resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
+
+
+        zSize = xSize = terrainSize;
+        centerPoint = terrainSize / 2;
+
+        //prevent out of range values
+        researchStationSpawningMinRadius = researchStationSpawningMinRadius < 0 ? 0 : researchStationSpawningMinRadius;
+        researchStationSpawningMaxRadius = researchStationSpawningMaxRadius > centerPoint ? centerPoint : researchStationSpawningMaxRadius;
+
+        PlaceInvisibleWalls();
+
+        PickResearchStationPosition();
 
         InitBiomeBlendingMatrix();
 
@@ -236,6 +313,14 @@ public class TerrainGenerator : MonoBehaviour
             PlaceResources();
             placeResources = false;
         }
+
+        if(placeStation)
+        {
+            PickResearchStationPosition();
+            PlaceResearchStation(0);
+            placeStation = false;
+        }
+
     }
 
     public void NewSeed()
@@ -270,9 +355,9 @@ public class TerrainGenerator : MonoBehaviour
         System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
         stopwatch.Start();
 
-
         zSize = xSize = terrainSize;
         centerPoint = terrainSize / 2;
+
 
         CreateMeshShape();
         CreateTriangles();
@@ -501,6 +586,15 @@ public class TerrainGenerator : MonoBehaviour
 
     #endregion
 
+
+
+    //place house on correct height
+    private void PlaceHouse(int newNoise)
+    {
+        house.transform.position = new Vector3(0, getBiomeHeight(newNoise, centerPoint, centerPoint) + house.transform.lossyScale.y / 2, 0); 
+    }
+
+
     private void CreateMeshShape()
     {
         //offset för att hålla kartans centre i origo
@@ -531,21 +625,15 @@ public class TerrainGenerator : MonoBehaviour
                 //set the height for each vert
                 float y = getBiomeHeight(newNoise, x, z);
 
-                if (x == centerPoint && z == centerPoint)
-                {
-                    house.transform.position = new Vector3(0, y+ house.transform.lossyScale.y/2, 0);
-                }
-
-
                 //läger till offset för att hålla kartans mitt i origo
                 vertices[i] = new Vector3(x + offsetX, y, z + offsetZ);
                 i++;
             }
         }
 
-        //place house on correct height
-        //float height = house.transform.lossyScale.y + Mathf.PerlinNoise((centerPoint + newNoise) * .03f, (centerPoint + newNoise) * .03f) * scale;
-        //house.transform.position = new Vector3 (0, height, 0);
+        
+        PlaceHouse(newNoise);
+        PlaceResearchStation(newNoise);
 
     }
 
