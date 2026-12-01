@@ -21,12 +21,10 @@ public class CraftingUIInspector : MonoBehaviour
 
     private List<CraftingUIRequirement> _requirements = new();
     private Blueprint _currentBlueprint;
-    private CraftingUI _craftingUI;
 
     private void Awake()
     {
         requirementTemplate.gameObject.SetActive(false);
-        _craftingUI = GetComponentInParent<CraftingUI>(true);
     }
 
     public void SelectBlueprint(Blueprint blueprint, bool forced = false)

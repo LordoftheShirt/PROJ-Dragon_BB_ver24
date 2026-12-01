@@ -32,6 +32,8 @@ public class CraftingUI : Singleton<CraftingUI>
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private CraftingUICategory categoryTemplate;
     private CraftingUICategory[] _categories;
+    [SerializeField] private CraftingUIDropdown dropdownTemplate;
+    private Dictionary<BlueprintCategory, Dictionary<string, CraftingUIDropdown>> _dropdownUIMap = new();
     [SerializeField] private CraftingUIBlueprint blueprintTemplate;
     private Dictionary<BlueprintCategory, List<CraftingUIBlueprint>> _blueprintUIMap = new();
 
@@ -44,6 +46,8 @@ public class CraftingUI : Singleton<CraftingUI>
 
     [Space]
     [SerializeField] private InputActionReference closeInput;
+
+    private Dictionary<BlueprintCategory, float> _categoryPositions = new();
 
     private BlueprintCategory _currentCategory;
     private int _categoryAmount;
@@ -88,6 +92,7 @@ public class CraftingUI : Singleton<CraftingUI>
             newCategory.Category = category;
 
             _categories[i] = newCategory;
+            _categoryPositions[category] = 0;
         }
 
         // Create resource slots
@@ -102,6 +107,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
         // Hide templates
         categoryTemplate.gameObject.SetActive(false);
+        dropdownTemplate.gameObject.SetActive(false);
         blueprintTemplate.gameObject.SetActive(false);
         resourceSlotTemplate.gameObject.SetActive(false);
 
@@ -115,9 +121,16 @@ public class CraftingUI : Singleton<CraftingUI>
         closeInput.action.performed -= OnCloseInput;
     }
 
-    public void ChangeCategory(BlueprintCategory category)
+    public void ChangeCategory(BlueprintCategory category, bool forced = false)
     {
         //Debug.Log($"Changing to category: {category.GetDisplayString()}");
+
+        if (_currentCategory == category && !forced) return;
+
+        _categoryPositions[_currentCategory] = scrollRect.verticalNormalizedPosition;
+        scrollRect.verticalNormalizedPosition = _categoryPositions[category];
+
+        inspector.SelectBlueprint(null);
 
         _currentCategory = category;
         int index = category.GetIndex();
@@ -127,12 +140,23 @@ public class CraftingUI : Singleton<CraftingUI>
             _categories[i].SetState(i == index);
         }
 
+        foreach (var pair in _dropdownUIMap)
+        {
+            bool enable = pair.Key == category;
+
+            foreach (var pair2 in pair.Value)
+            {
+                pair2.Value.gameObject.SetActive(enable);
+            }
+        }
+
         foreach (var pair in _blueprintUIMap)
         {
             bool enable = pair.Key == category;
 
             foreach (var blueprint in pair.Value)
             {
+                blueprint.SetState(false, true);
                 blueprint.gameObject.SetActive(enable);
             }
         }
@@ -150,6 +174,14 @@ public class CraftingUI : Singleton<CraftingUI>
 
         scrollRect.verticalNormalizedPosition = 0;
 
+        foreach (var pair in _dropdownUIMap)
+        {
+            foreach (var pair2 in pair.Value)
+            {
+                Destroy(pair2.Value.gameObject);
+            }
+        }
+
         foreach (var pair in _blueprintUIMap)
         {
             foreach (var craftingBlueprint in pair.Value)
@@ -158,9 +190,10 @@ public class CraftingUI : Singleton<CraftingUI>
             }
         }
 
+        _dropdownUIMap.Clear();
         _blueprintUIMap.Clear();
 
-        // Create blueprints
+        // Create blueprints (& dropdowns)
         List<Blueprint> blueprints =
             debugMode ? AssetStorage.GetAssetsOfType<Blueprint>().ToList() :
             Inventory.BlueprintsUnlocked;
@@ -171,19 +204,40 @@ public class CraftingUI : Singleton<CraftingUI>
         {
             if (blueprint == null) continue;
 
+            BlueprintCategory category = blueprint.Category;
+            string subCategory = blueprint.SubCategory;
+
             CraftingUIBlueprint newBlueprint = Instantiate(blueprintTemplate, blueprintTemplate.transform.parent);
             newBlueprint.Blueprint = blueprint;
 
-            if (!_blueprintUIMap.ContainsKey(blueprint.Category))
+            // Place in a sub category (dropdown)
+            if (!string.IsNullOrEmpty(subCategory))
             {
-                _blueprintUIMap[blueprint.Category] = new();
+                if (!_dropdownUIMap.ContainsKey(category))
+                {
+                    _dropdownUIMap[category] = new();
+                }
+
+                if (!_dropdownUIMap[category].TryGetValue(subCategory, out CraftingUIDropdown dropdown))
+                {
+                    dropdown = Instantiate(dropdownTemplate, dropdownTemplate.transform.parent);
+                    dropdown.Name = subCategory;
+                    _dropdownUIMap[category][subCategory] = dropdown;
+                }
+
+                dropdown.AddToContent(newBlueprint.transform);
             }
 
-            _blueprintUIMap[blueprint.Category].Add(newBlueprint);
+            if (!_blueprintUIMap.ContainsKey(category))
+            {
+                _blueprintUIMap[category] = new();
+            }
+
+            _blueprintUIMap[category].Add(newBlueprint);
         }
 
         inspector.SelectBlueprint(null, true);
-        ChangeCategory(_currentCategory);
+        ChangeCategory(_currentCategory, true);
     }
 
     public void Close()
