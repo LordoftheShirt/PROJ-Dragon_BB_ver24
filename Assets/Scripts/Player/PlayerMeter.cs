@@ -13,6 +13,8 @@ public class PlayerMeter : MonoBehaviour
     [Header("Health loss per second - MAX HP: 100")]
     [SerializeField] private float HealthDecayRate = 2f;
     private float HealthRegenRate = 4;
+    private float fallDamageSpeedThreshhold = 12;
+    //private CharacterController characterController;
 
     //[Header("Warmth loss per second - MAX W: 100")]
     //[SerializeField] private float DefultWarmthDecayRate = 1f;
@@ -25,6 +27,7 @@ public class PlayerMeter : MonoBehaviour
 
     void Start()
     {
+        //characterController = GetComponent<CharacterController>();
         _upgrades = PlayerUpgrades.Instance;
         ResetMeter();
     }
@@ -48,6 +51,19 @@ public class PlayerMeter : MonoBehaviour
         currentWarmth += amount;
         if (currentWarmth > maxWarmth)
             currentWarmth = maxWarmth;
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        /*
+        if (-characterController.velocity.y > fallDamageSpeedThreshhold)
+        {
+            Debug.Log("FALL DAMAGE: " + characterController.velocity.y);
+        }
+        else
+        {
+            Debug.Log("No fall damage: " + characterController.velocity.y);
+        } */
     }
 
     void Decay()
