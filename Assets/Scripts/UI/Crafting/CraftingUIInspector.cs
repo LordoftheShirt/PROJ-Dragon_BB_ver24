@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class CraftingUIInspector : MonoBehaviour
 {
+    public Button CraftButton => craftButton;
+
     [SerializeField] private GameObject noBlueprintView;
     [SerializeField] private GameObject normalView;
 

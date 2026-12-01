@@ -14,6 +14,10 @@ public class CraftingUIDropdown : MonoBehaviour
 
     public bool IsOpen { get; set; } = false;
 
+    public RectTransform Content => content;
+
+    public Selectable Selectable => selectable;
+
     private RectTransform _rect;
     private float _startHeight;
 
@@ -33,6 +37,10 @@ public class CraftingUIDropdown : MonoBehaviour
     [SerializeField] private float tweenDuration = 0.3f;
     [SerializeField] private Ease tweenEase;
 
+    [Header("Selectable")]
+    [SerializeField] private Selectable selectable;
+    private CraftingUI _craftingUI;
+
     private void Awake()
     {
         _rect = transform as RectTransform;
@@ -41,6 +49,8 @@ public class CraftingUIDropdown : MonoBehaviour
         contentGroup.blocksRaycasts = false;
 
         _buttonCloseColor = button.color;
+
+        _craftingUI = GetComponentInParent<CraftingUI>(true);
     }
 
     private void OnEnable()
@@ -80,6 +90,7 @@ public class CraftingUIDropdown : MonoBehaviour
             _rect.DOSizeDelta(new Vector2(_rect.sizeDelta.x, _startHeight + content.sizeDelta.y), tweenDuration).SetUpdate(true).SetEase(tweenEase).onComplete = () =>
             {
                 contentGroup.blocksRaycasts = true;
+                _craftingUI.UpdateCurrentCategoryNavigation();
             };
 
             arrow.DORotate(Vector3.zero, tweenDuration).SetUpdate(true).SetEase(tweenEase);
@@ -92,6 +103,7 @@ public class CraftingUIDropdown : MonoBehaviour
             arrow.DORotate(new Vector3(0, 0, 90), tweenDuration).SetUpdate(true).SetEase(tweenEase);
 
             contentGroup.blocksRaycasts = false;
+            _craftingUI.UpdateCurrentCategoryNavigation();
         }
     }
 }

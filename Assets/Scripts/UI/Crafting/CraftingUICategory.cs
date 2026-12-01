@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CraftingUICategory : MonoBehaviour
+public class CraftingUICategory : CustomButton
 {
     public BlueprintCategory Category
     {
@@ -16,6 +16,7 @@ public class CraftingUICategory : MonoBehaviour
         }
     }
     private BlueprintCategory _category;
+
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text text;
 
@@ -26,13 +27,26 @@ public class CraftingUICategory : MonoBehaviour
 
     private CraftingUI _craftingUI;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) return;
+#endif
+
         _craftingUI = GetComponentInParent<CraftingUI>(true);
         SetState(false);
     }
 
-    public void OnClick()
+    protected override void OnClick()
+    {
+        base.OnClick();
+
+        ChangeCategory();
+    }
+
+    private void ChangeCategory()
     {
         _craftingUI.ChangeCategory(Category);
     }
@@ -57,5 +71,21 @@ public class CraftingUICategory : MonoBehaviour
         bg.DOColor(col, 0.1f).SetUpdate(true);
         icon.DOColor(invCol, 0.1f).SetUpdate(true);
         text.DOColor(invCol, 0.1f).SetUpdate(true);
+    }
+
+    protected override void DoStateTransition(SelectionState state, bool instant)
+    {
+        base.DoStateTransition(state, instant);
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) return;
+#endif
+
+        switch (state)
+        {
+            case SelectionState.Selected:
+                ChangeCategory();
+                break;
+        }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -30,8 +31,12 @@ public class CraftingUI : Singleton<CraftingUI>
 
     [SerializeField] private bool debugMode;
     [SerializeField] private GameObject mainPanel;
+    
+    [Space]
+    [SerializeField] private Selectable closeButton;
     [SerializeField] private CraftingUICategory categoryTemplate;
     private CraftingUICategory[] _categories;
+    [SerializeField] private RectTransform blueprintParent;
     [SerializeField] private CraftingUIDropdown dropdownTemplate;
     private Dictionary<BlueprintCategory, Dictionary<string, CraftingUIDropdown>> _dropdownUIMap = new();
     [SerializeField] private CraftingUIBlueprint blueprintTemplate;
@@ -61,21 +66,16 @@ public class CraftingUI : Singleton<CraftingUI>
 
             _selectedCraftingUIBlueprint = value;
 
-            if (_selectedCraftingUIBlueprint != null) _selectedCraftingUIBlueprint.SetState(true);
+            if (_selectedCraftingUIBlueprint != null)
+            {
+                _selectedCraftingUIBlueprint.SetState(true);
+
+                inspector.SelectBlueprint(value.Blueprint);
+                inspector.CraftButton.SetNavigationLeft(value);
+            }
         }
     }
     private CraftingUIBlueprint _selectedCraftingUIBlueprint;
-
-    public Blueprint SelectedBlueprint
-    {
-        get => _selectedBlueprint;
-        set
-        {
-            _selectedBlueprint = value;
-            inspector.SelectBlueprint(value);
-        }
-    }
-    private Blueprint _selectedBlueprint;
 
     private void Start()
     {
@@ -94,6 +94,14 @@ public class CraftingUI : Singleton<CraftingUI>
             _categories[i] = newCategory;
             _categoryPositions[category] = 0;
         }
+
+        // Navigation for categories
+        for (int i = 1; i < _categoryAmount; i++)
+        {
+            _categories[i].SetNavigationLeft(_categories[i - 1], true);
+        }
+
+        closeButton.SetNavigationLeft(_categories[_categoryAmount - 1], true);
 
         // Create resource slots
         ResourceType[] resourceTypes = ResourceTypeUtil.GetAllResourceTypes();
@@ -160,12 +168,63 @@ public class CraftingUI : Singleton<CraftingUI>
                 blueprint.gameObject.SetActive(enable);
             }
         }
+
+        UpdateCurrentCategoryNavigation();
+    }
+
+    public void UpdateCurrentCategoryNavigation()
+    {
+        CraftingUICategory currentCraftingUICategory = _categories[_currentCategory.GetIndex()];
+
+        int childCount = blueprintParent.childCount;
+        Selectable oldSelectable = null;
+        bool isFirst = true;
+        void SetSelectable(Selectable selectable)
+        {
+            if (isFirst)
+            {
+                selectable.SetNavigationUp(currentCraftingUICategory, true);
+                isFirst = false;
+            }
+            else
+            {
+                selectable.SetNavigationUp(oldSelectable, true);
+            }
+
+            oldSelectable = selectable;
+        }
+
+        foreach (Transform child in blueprintParent)
+        {
+            if (!child.gameObject.activeSelf) continue;
+
+            CraftingUIDropdown dropdown = child.GetComponent<CraftingUIDropdown>();
+
+            Selectable selectable = dropdown != null ? dropdown.Selectable : child.GetComponent<CraftingUIBlueprint>();
+
+            if (selectable == null) continue;
+
+            SetSelectable(selectable);
+
+            if (dropdown != null && dropdown.IsOpen)
+            {
+                foreach (Transform dropdownChild in dropdown.Content)
+                {
+                    if (!dropdownChild.gameObject.activeSelf) continue;
+                    CraftingUIBlueprint blueprint = dropdownChild.GetComponent<CraftingUIBlueprint>();
+                    if (blueprint == null) continue;
+                    SetSelectable(blueprint);
+                }
+            }
+        }
     }
 
     public void Open()
     {
         if (_isOpen) return;
         _isOpen = true;
+
+        EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
 
         GameCursor.Visible = false;
         Time.timeScale = 0;
@@ -207,8 +266,9 @@ public class CraftingUI : Singleton<CraftingUI>
             BlueprintCategory category = blueprint.Category;
             string subCategory = blueprint.SubCategory;
 
-            CraftingUIBlueprint newBlueprint = Instantiate(blueprintTemplate, blueprintTemplate.transform.parent);
+            CraftingUIBlueprint newBlueprint = Instantiate(blueprintTemplate, blueprintParent);
             newBlueprint.Blueprint = blueprint;
+            newBlueprint.SetNavigationRight(inspector.CraftButton);
 
             // Place in a sub category (dropdown)
             if (!string.IsNullOrEmpty(subCategory))
@@ -220,7 +280,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
                 if (!_dropdownUIMap[category].TryGetValue(subCategory, out CraftingUIDropdown dropdown))
                 {
-                    dropdown = Instantiate(dropdownTemplate, dropdownTemplate.transform.parent);
+                    dropdown = Instantiate(dropdownTemplate, blueprintParent);
                     dropdown.Name = subCategory;
                     _dropdownUIMap[category][subCategory] = dropdown;
                 }
