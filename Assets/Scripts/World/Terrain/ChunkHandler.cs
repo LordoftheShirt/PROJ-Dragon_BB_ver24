@@ -70,6 +70,7 @@ public class ChunkHandler : MonoBehaviour
         {
             resourceHandler.Init(terrainInfo);
             resourceHandler.PlaceResources();
+            resourceHandler.PlacePointsOfInterest();
             placeResources = false;
         }
 
@@ -78,6 +79,32 @@ public class ChunkHandler : MonoBehaviour
     private void CentreTerrain()
     {
         transform.position -= new Vector3(terrainSize/2, 0, terrainSize / 2);
+    }
+
+    //measure to prevent player from falling off the terrain
+    private void PlaceInvisibleWalls()
+    {
+        GameObject wallContainer = new GameObject("Invisible Wall Container");
+
+        for (int i = -1; i < 2; i += 2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(1, 200, terrainSize);
+            wall.transform.position = new Vector3(i * (terrainSize/2), 0, 0);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+        for (int i = -1; i < 2; i += 2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(terrainSize, 200, 1);
+            wall.transform.position = new Vector3(0, 0, i * (terrainSize / 2));
+            wall.transform.parent = wallContainer.transform;
+        }
+
+
     }
 
     void CreateTerrain()
@@ -99,6 +126,8 @@ public class ChunkHandler : MonoBehaviour
 
         GenerateChunks();
         CentreTerrain();
+        PlaceInvisibleWalls();
+
 
         stopwatch.Stop();
         Debug.Log("Chunk-generation finished.\nTime taken to generate chunks: " + (stopwatch.Elapsed));

@@ -734,6 +734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7845921cce542bd43860cfbe2780f10f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceHandler
+  POI: {fileID: 2029477168497589526, guid: 28b1a74ccf6d4b647a966010720641e1, type: 3}
 --- !u!114 &1911260966
 MonoBehaviour:
   m_ObjectHideFlags: 0
