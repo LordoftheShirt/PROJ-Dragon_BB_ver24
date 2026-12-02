@@ -1,7 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System;
-
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -13,6 +11,7 @@ public class Blueprint : ScriptableObject
     public Item Result => result;
     public int ResultAmount => resultAmount;
     public BlueprintCategory Category => category;
+    public string SubCategory => subCategory;
     public Ingredient[] Ingredients => ingredients;
     public Item[] ItemRequirements => itemRequirements;
     public int SortingOrder => sortingOrder;
@@ -20,6 +19,7 @@ public class Blueprint : ScriptableObject
     [SerializeField] private Item result;
     [SerializeField] private int resultAmount = 1;
     [SerializeField] private BlueprintCategory category;
+    [SerializeField] private string subCategory;
     [SerializeField] private Ingredient[] ingredients;
     [SerializeField] private Item[] itemRequirements;
     [SerializeField] private int sortingOrder;

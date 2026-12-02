@@ -96,7 +96,7 @@ public class DayNightVisuals : SingletonPersistent<DayNightVisuals>
 
         mat.SetColor(SKY_TINT_PROP, color);
         mat.SetFloat(EXPOSURE_PROP, exposure);
-        _dayNight.DirectionalLight.intensity = lightIntensity;
+        if (_dayNight != null) _dayNight.DirectionalLight.intensity = lightIntensity;
         RenderSettings.fogColor = fogColor;
     }
 

@@ -15,6 +15,7 @@ MonoBehaviour:
   result: {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
   resultAmount: 1
   category: 3
+  subCategory: Placeable
   ingredients:
   - type: 1
     amount: 1

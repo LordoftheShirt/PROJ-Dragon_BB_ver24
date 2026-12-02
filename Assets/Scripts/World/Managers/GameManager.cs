@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -16,7 +18,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator Start()
     {
         yield return null;
-
+        ReferenceManager.Instance.loadingScreen.LodingScreeneFadeInOrOut(false);
         ResetWorld();
     }
 

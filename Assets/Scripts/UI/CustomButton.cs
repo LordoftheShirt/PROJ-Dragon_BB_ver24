@@ -19,10 +19,7 @@ public class CustomButton : Button
     {
         base.Awake();
 #if UNITY_EDITOR
-        if (!Application.isPlaying)
-        {
-            return;
-        }
+        if (!Application.isPlaying) return;
 #endif
         onClick.AddListener(OnClick);
     }
@@ -38,7 +35,7 @@ public class CustomButton : Button
         _settings = ButtonSettings.Instance;
     }
 
-    private void OnClick()
+    protected virtual void OnClick()
     {
         RuntimeManager.PlayOneShot(_settings.ClickSFX);
     }
@@ -84,7 +81,7 @@ public class CustomButton : Button
         base.DoStateTransition(state, instant);
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         /* Copy pasta from old project
 #if UNITY_EDITOR

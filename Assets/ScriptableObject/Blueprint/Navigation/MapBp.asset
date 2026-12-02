@@ -15,6 +15,7 @@ MonoBehaviour:
   result: {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
   resultAmount: 1
   category: 2
+  subCategory: Map
   ingredients:
   - type: 1
     amount: 5

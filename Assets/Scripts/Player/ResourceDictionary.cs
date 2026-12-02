@@ -10,7 +10,9 @@ public class ResourceDictionary
     {
         if (change <= 0)
         {
+#if UNITY_EDITOR
             Debug.LogWarning($"Attempted to add {change} of \"{resourceType.GetDisplayString()}\" to inventory. Count must be greater than 0.");
+#endif
             return;
         }
 
@@ -30,7 +32,9 @@ public class ResourceDictionary
     {
         if (change <= 0)
         {
+#if UNITY_EDITOR
             Debug.LogWarning($"Attempted to remove {change} of \"{resourceType.GetDisplayString()}\" from inventory. Count must be greater than 0.");
+#endif
             return 0;
         }
 

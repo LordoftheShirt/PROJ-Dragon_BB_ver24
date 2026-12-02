@@ -1,9 +1,10 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class CraftingUIBlueprint : MonoBehaviour
+public class CraftingUIBlueprint : CustomButton
 {
     public Blueprint Blueprint
     {
@@ -25,26 +26,37 @@ public class CraftingUIBlueprint : MonoBehaviour
     [Space]
     [SerializeField] private Image bg;
     [SerializeField] private Color selectedColor = Color.white;
-    private Color _unselectedColor;
+    [SerializeField] private Color unselectedColor = Color.white;
 
     private CraftingUI _craftingUI;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) return;
+#endif
+
         _craftingUI = GetComponentInParent<CraftingUI>(true);
-        _unselectedColor = bg.color;
-        SetState(false);
+        SetState(false, true);
     }
 
-    public void OnClick()
+    protected override void OnClick()
+    {
+        base.OnClick();
+
+        SetBlueprint();
+    }
+
+    private void SetBlueprint()
     {
         _craftingUI.SelectedCraftingUIBlueprint = this;
-        _craftingUI.SelectedBlueprint = Blueprint;
     }
 
     public void SetState(bool selected, bool instant = false)
     {
-        Color col = selected ? selectedColor : _unselectedColor;
+        Color col = selected ? selectedColor : unselectedColor;
 
         bg.DOKill();
 
@@ -54,6 +66,21 @@ public class CraftingUIBlueprint : MonoBehaviour
             return;
         }
 
-        bg.DOColor(col, 0.1f);
+        bg.DOColor(col, 0.1f).SetUpdate(true);
+    }
+    protected override void DoStateTransition(SelectionState state, bool instant)
+    {
+        base.DoStateTransition(state, instant);
+
+#if UNITY_EDITOR
+        if (!Application.isPlaying) return;
+#endif
+
+        switch (state)
+        {
+            case SelectionState.Selected:
+                SetBlueprint();
+                break;
+        }
     }
 }

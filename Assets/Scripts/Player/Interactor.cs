@@ -1,3 +1,4 @@
+using QuickOutline;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,7 +24,9 @@ public class Interactor : MonoBehaviour
     private Transform interactorSource;
     private InputAction interactAction;
     private IInteractable currentInteractable;
-
+    private Collider currentCollider;
+    private IInteractable oldInteractable;
+    private Collider oldCollider;
 
     private void Awake()
     {
@@ -41,9 +44,10 @@ public class Interactor : MonoBehaviour
         Debug.DrawRay(interactorSource.position, interactorSource.forward * interactRange, Color.green);
 
         Ray interactRay = new Ray(interactorSource.position, interactorSource.forward);
-        if (Physics.Raycast(interactRay, out RaycastHit hitinfo, interactRange) && hitinfo.collider.TryGetComponent(out IInteractable interactable))
+        if (Physics.Raycast(interactRay, out RaycastHit hitInfo, interactRange) && hitInfo.collider.TryGetComponent(out IInteractable interactable))
         {
             currentInteractable = interactable;
+            currentCollider = hitInfo.collider;
 
             // Visual.
             TextPopUp(true);
@@ -51,8 +55,29 @@ public class Interactor : MonoBehaviour
         else
         {
             currentInteractable = null;
+            currentCollider = null;
 
             TextPopUp(false);
+        }
+
+        if (oldInteractable != currentInteractable)
+        {
+            if (oldCollider != null)
+            {
+                foreach (var outline in oldCollider.GetComponentsInChildren<Outline>())
+                {
+                    outline.enabled = false;
+                }
+            }
+            if (currentCollider != null)
+            {
+                foreach (var outline in currentCollider.GetComponentsInChildren<Outline>())
+                {
+                    outline.enabled = true;
+                }
+            }
+            oldInteractable = currentInteractable;
+            oldCollider = currentCollider;
         }
     }
 
@@ -68,18 +93,15 @@ public class Interactor : MonoBehaviour
         }
     }
 
-
-
     // inputmanager later?
     private void OnInteractPressed(InputAction.CallbackContext context)
     {
+        //Debug.Log("Interact Pressed");
 
-            //Debug.Log("Interact Pressed");
-
-            if (currentInteractable != null)
-            {
-                currentInteractable.Interact();
-            }
+        if (currentInteractable != null)
+        {
+            currentInteractable.Interact();
+        }
     }
 
     private void OnEnable()
