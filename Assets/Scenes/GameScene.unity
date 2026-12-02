@@ -182,9 +182,9 @@ MonoBehaviour:
   biomeMiddleRadius: 350
   voronoiGridSize: 8
   biomePlacementRandomness: 0.5
-  bSnowfields: {fileID: 0}
-  bCrystalIcefields: {fileID: 0}
-  bRockyHighlands: {fileID: 0}
+  bSnowfields: {fileID: 11400000, guid: 4d230428f47b04745b76c2a6b94bd1d7, type: 2}
+  bCrystalIcefields: {fileID: 11400000, guid: 75a1b62ea91569a4c8b3554bc9c38f19, type: 2}
+  bRockyHighlands: {fileID: 11400000, guid: 69822a267062aff498107b62afeee5ed, type: 2}
   scale: 25
 --- !u!64 &100107751
 MeshCollider:
