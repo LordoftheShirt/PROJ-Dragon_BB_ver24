@@ -20,15 +20,17 @@ public class PlayerMeter : MonoBehaviour
     [Header("Health loss with each tick  - MAX HP: 100")]
     [SerializeField] private float HealthDecayRate =10f;
 
-    [Header("Tick rate (seconds)")]
+    [Header("Freeze Tick rate (seconds)")]
     [SerializeField] private float coldDamageInterval = 1f;
-    [Header("Percent: over what duration T should the slide occur between ticks")]
     [SerializeField] private float damageAnimationSlideDuration = 0.25f;
-    private float HealthRegenRate = 4;
-    private float fallDamageSpeedThreshhold = 12;
+    [SerializeField] private float HealthRegenRate = 4;
+
+    [Space]
+    [Header("Fall Damage")]
+    [SerializeField] private float fallDamageSpeedThreshhold = 12;
+    [SerializeField] private float fallDamageMultiplier = 5;
     private float playerFallSpeed = 0;
     private bool WasGrounded = true;
-    private float fallDamageMultiplier = 5;
     private float minFloorNormalY = 0.7f;
 
     private FirstPersonController _firstPersonController;
