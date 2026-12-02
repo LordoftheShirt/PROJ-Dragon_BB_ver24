@@ -2,6 +2,7 @@ using DebugTools;
 using StarterAssets;
 using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerMeter : MonoBehaviour
 {
@@ -29,6 +30,14 @@ public class PlayerMeter : MonoBehaviour
     [Header("Fall Damage")]
     [SerializeField] private float fallDamageSpeedThreshhold = 12;
     [SerializeField] private float fallDamageMultiplier = 5;
+
+    [Space]
+    [Header("Post-Processing Effects (Optional)")]
+    [SerializeField] private Volume damage;
+    [SerializeField] private Volume freezing;
+    [SerializeField] private Volume heat;
+
+
     private float playerFallSpeed = 0;
     private bool WasGrounded = true;
     private float minFloorNormalY = 0.7f;
@@ -39,6 +48,7 @@ public class PlayerMeter : MonoBehaviour
     private PlayerUpgrades _upgrades;
 
     private bool respawning;
+
 
     void Start()
     {
