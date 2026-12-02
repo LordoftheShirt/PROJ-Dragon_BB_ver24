@@ -30,8 +30,7 @@ public class BiomeHandler : MonoBehaviour
     private Biome[] possibleBiomes; //all biomes that exist
     private Biome[] chosenBiomes; //the biomes in use for the current terrain
 
-    
-    public Tuple<Biome[], NormalizedBiomeWeights[]> GenerateBiomes(int terrainSize)
+    public Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> GenerateBiomes(int terrainSize)
     {
         this.terrainSize = terrainSize;
         this.verticesLength = (terrainSize + 1) * (terrainSize + 1);
@@ -48,7 +47,7 @@ public class BiomeHandler : MonoBehaviour
         Debug.Log("Biome-generation finished.\nTime taken to generate: " + (stopwatch.Elapsed));
         stopwatch.Reset();
 
-        Tuple<Biome[], NormalizedBiomeWeights[]> results = new Tuple<Biome[], NormalizedBiomeWeights[]>(chosenBiomes, biomeMapBlended);
+        Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = new Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]>(chosenBiomes, biomeMapBlended,biomeMap,pointPositions);
 
         return results; 
     }

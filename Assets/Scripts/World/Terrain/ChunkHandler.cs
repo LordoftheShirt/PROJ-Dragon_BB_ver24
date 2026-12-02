@@ -8,10 +8,13 @@ public class ChunkHandler : MonoBehaviour
     public bool generateChunks;
     public bool activateChunkLoading;
     public bool newSeed;
+    public bool placeResources;
 
 
     [SerializeField]
     private BiomeHandler biomeHandler;
+    [SerializeField]
+    private ResourceHandler resourceHandler;
 
     //chunk loader/unloader
     [SerializeField]
@@ -26,8 +29,9 @@ public class ChunkHandler : MonoBehaviour
     private int terrainSize; //terrain size = (chunkCount * chunkSize)
 
     private GameObject[,] chunks;
-    private NormalizedBiomeWeights[] biomeMap; //with blended biomes
-    private Biome[] chosenBiomes;
+    //private NormalizedBiomeWeights[] biomeMap; //with blended biomes
+    //private Biome[] chosenBiomes;
+    TerrainInfo terrainInfo;
     [SerializeField]
     Material terrainMaterial;
     [SerializeField]
@@ -39,6 +43,7 @@ public class ChunkHandler : MonoBehaviour
     void Start()
     {
         CreateTerrain();
+
     }
 
     // Update is called once per frame
@@ -61,7 +66,18 @@ public class ChunkHandler : MonoBehaviour
             ReferenceManager.Instance.seedManager.NewSeed();
             newSeed = false;
         }
+        if(placeResources)
+        {
+            resourceHandler.Init(terrainInfo);
+            resourceHandler.PlaceResources();
+            placeResources = false;
+        }
 
+    }
+
+    private void CentreTerrain()
+    {
+        transform.position -= new Vector3(terrainSize/2, 0, terrainSize / 2);
     }
 
     void CreateTerrain()
@@ -77,11 +93,12 @@ public class ChunkHandler : MonoBehaviour
         stopwatch.Start();
 
         terrainSize = (chunkCount * chunkSize);
-        Tuple<Biome[], NormalizedBiomeWeights[]> results = biomeHandler.GenerateBiomes(terrainSize);
-        chosenBiomes = results.Item1;
-        biomeMap = results.Item2;
+        Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = biomeHandler.GenerateBiomes(terrainSize);
+        terrainInfo = new TerrainInfo(terrainSize, results.Item4,results.Item3,results.Item2, results.Item1, terrainMaterial, house, tree);
+
 
         GenerateChunks();
+        CentreTerrain();
 
         stopwatch.Stop();
         Debug.Log("Chunk-generation finished.\nTime taken to generate chunks: " + (stopwatch.Elapsed));
@@ -99,7 +116,7 @@ public class ChunkHandler : MonoBehaviour
             {
                 GameObject obj = new GameObject("Chunk (" + x + ", " + z + ")");
                 obj.AddComponent<Chunk>();
-                obj.GetComponent<Chunk>().InitChunk(new TerrainInfo(terrainSize,biomeMap,chosenBiomes,terrainMaterial,house,tree), chunkSize, x, z);
+                obj.GetComponent<Chunk>().InitChunk(terrainInfo, chunkSize, x, z);
                 obj.transform.parent = gameObject.transform;
                 obj.layer = LayerMask.NameToLayer("Terrain");
                 chunks[x,z] = obj;

@@ -95,7 +95,7 @@ public class Chunk : MonoBehaviour
                 float y = 0;
                 for(int c = 0; c < terrainInfo.ChosenBiomes.Length; c++) 
                 {
-                    y += (terrainInfo.BiomeMap[pos].weights[c] * terrainInfo.ChosenBiomes[c].GetNoise(x+ chunkOffsetX + newNoise, z + chunkOffsetZ + newNoise));
+                    y += (terrainInfo.BiomeMapNormalized[pos].weights[c] * terrainInfo.ChosenBiomes[c].GetNoise(x+ chunkOffsetX + newNoise, z + chunkOffsetZ + newNoise));
                 }
 
 
@@ -148,7 +148,7 @@ public class Chunk : MonoBehaviour
 
                 
                 int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
-                NormalizedBiomeWeights bp = terrainInfo.BiomeMap[pos];
+                NormalizedBiomeWeights bp = terrainInfo.BiomeMapNormalized[pos];
                 //This is a crude implementation and only allows for using 3 different biomes (4 if alpha is also used)
                 //The aim is to change this to something that allows for a larger number of biomes
                 if (bp != null)
@@ -214,7 +214,7 @@ public class Chunk : MonoBehaviour
                 float perlin = Mathf.PerlinNoise((x + chunkOffsetX) * .3f, (z + chunkOffsetZ) * .3f);
                 int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
 
-                if (terrainInfo.BiomeMap[pos].weights[0] == 1)
+                if (terrainInfo.BiomeMapNormalized[pos].weights[0] == 1)
                 {
                     if (perlin < 0.09f)
                     {

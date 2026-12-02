@@ -5,7 +5,9 @@ public class TerrainInfo
     private int terrainSize; //length of one size of the terrain
     private int centerPoint; //centre of the terrain
     private int houseSize = 6;
-    private NormalizedBiomeWeights[] biomeMap;
+    private Vector2Int[,] pointPositions;
+    private int[] biomeMap;
+    private NormalizedBiomeWeights[] biomeMapNormalized;
     private Biome[] chosenBiomes;
     private Material material;
 
@@ -26,9 +28,18 @@ public class TerrainInfo
     {
         get { return houseSize; }
     }
-    public NormalizedBiomeWeights[] BiomeMap
+    public Vector2Int[,] PointPositions
     {
-        get { return biomeMap; }
+        get { return pointPositions; }
+    }
+    public int[] BiomeMap
+    { 
+        get { return biomeMap; } 
+    }
+
+    public NormalizedBiomeWeights[] BiomeMapNormalized
+    {
+        get { return biomeMapNormalized; }
     }
 
     public Biome[] ChosenBiomes
@@ -49,11 +60,13 @@ public class TerrainInfo
     { 
         get { return tree; } 
     }
-    public TerrainInfo(int size, NormalizedBiomeWeights[] map, Biome[] biomes, Material mat, GameObject house, GameObject tree)
+    public TerrainInfo(int size, Vector2Int[,] biomePoints,int[] biomeMap,NormalizedBiomeWeights[] map, Biome[] biomes, Material mat, GameObject house, GameObject tree)
     {
         terrainSize = size;
         centerPoint = terrainSize / 2;
-        biomeMap = map;
+        pointPositions = biomePoints;
+        this.biomeMap = biomeMap;
+        biomeMapNormalized = map;
         chosenBiomes = biomes;
         material = mat;
         this.house = house;

@@ -7,6 +7,7 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public MiniMapManager mapManager;
     public DayNightManager dayNightManager;
     public TerrainGenerator terrainGenerator;
+    public SeedManager seedManager;
     public LoadingScreen loadingScreen;
 
     public GameObject player;
