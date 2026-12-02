@@ -11,25 +11,19 @@ public class ResourceCluster : MonoBehaviour
     public void SpawnResources(ResourceNode resourcePrefab, ResourceType resourceType)
     {
         Vector3 spawnPosition;
-        //float spawnXRotation;
-        //float spawnZRotation;
         maxResourceAmount = -1;
 
         do
         {
-            //spawnXRotation = spawnZRotation = 0;
-
             //Selects position
             Vector2 randomPosition = Random.insideUnitCircle * clusterRadius;
 
             spawnPosition = transform.position + new Vector3(randomPosition.x, 0, randomPosition.y);
-            
-            if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200))
-            {
-                //Ful men fungerar for now. skulle vara nice att få raycasten att ignorera colliders som inte är terrain.
-                if (hitInfo.collider.GetType() == typeof(SphereCollider) || hitInfo.collider.GetType() == typeof(CapsuleCollider))
-                    continue;
+            int layer_mask = LayerMask.GetMask("Terrain");
 
+
+            if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200, layer_mask))
+            {
                 float dist = Vector3.Distance(hitInfo.point, spawnPosition);
 
                 if (hitInfo.point.y <= spawnPosition.y)
@@ -37,8 +31,7 @@ public class ResourceCluster : MonoBehaviour
                 else
                     spawnPosition = new Vector3(spawnPosition.x, spawnPosition.y + dist, spawnPosition.z);
 
-
-                ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, transform);
+                ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, hitInfo.transform);
 
                 resource.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
 
@@ -47,11 +40,8 @@ public class ResourceCluster : MonoBehaviour
 
                 SetResourceStats(resource, resourceType, Random.Range(resource.GetResourceMin(), resource.GetResourceMax() + 1));
             }
-
-
         }
         while (maxResourceAmount >= 0);
-
     }
 
 
