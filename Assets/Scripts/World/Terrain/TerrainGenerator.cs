@@ -1,11 +1,8 @@
-//using Mono.Cecil;
 using System;
 using System.Collections.Generic;
-//using Unity.Collections;
 using Unity.Mathematics;
+//using Unity.VisualScripting;
 using UnityEngine;
-//using UnityEngine.UIElements;
-//using static UnityEditor.PlayerSettings;
 
 public class TerrainGenerator : MonoBehaviour
 {
@@ -173,6 +170,7 @@ public class TerrainGenerator : MonoBehaviour
 
 
 
+
     private void PickResearchStationPosition()
     {
         //source: https://discussions.unity.com/t/finding-random-position-in-torus/175282/2
@@ -196,6 +194,84 @@ public class TerrainGenerator : MonoBehaviour
         //need to add centerpoint to the getBiomeHeight because working not with unity position buy instead with the vertices
         researchStation.transform.position = new Vector3(researchStationPos.x, getBiomeHeight(newNoise, centerPoint + researchStationPos.x, centerPoint + researchStationPos.y) + researchStation.transform.lossyScale.y / 2, researchStationPos.y);
     }
+
+    [SerializeField]
+    GameObject POI;
+    GameObject poiHolder;
+    int poiRange = 200;
+    int poiVariation = 20;
+    private void PlacePointsOfInterest()
+    {
+        Destroy(poiHolder);
+        poiHolder = new GameObject("POI Holder");
+
+        float randomAngle = 0; 
+        int range = 0;
+        Blueprint blueprint = null;
+
+        //place poi in outer biome circles
+        for (int i = 3; i < 9; i++)
+        {
+            if(i%3 == 0)
+            {
+                range += poiRange;
+                randomAngle = UnityEngine.Random.value * 6.28f;
+                //blueprint = //something depending on i%3
+                //if player already has unlocked this bp, keep bp as null, so the player gets an item instead
+            }
+            else
+            {
+                //add 120 degrees in radians, so the poi's are regularly spaced
+                randomAngle += ((2 * Mathf.PI) / 3);
+            }
+
+            // determine position
+            float cX = Mathf.Sin(randomAngle);
+            float cZ = Mathf.Cos(randomAngle);
+
+            Vector2 direction = new Vector2(cX, cZ);
+
+            direction *= UnityEngine.Random.Range(range, range + poiVariation);
+            CreatePOI(direction, blueprint);
+        }
+
+        //specific code to place a singular poi in the first biome
+        float x = Mathf.Sin(randomAngle);
+        float z = Mathf.Cos(randomAngle);
+
+        Vector2 dir = new Vector2(x, z);
+
+        dir *= UnityEngine.Random.Range(poiRange/2, poiRange/2 + poiVariation);
+        CreatePOI(dir, null);
+    }
+
+    private void CreatePOI(Vector3 dir, Blueprint bp)
+    {
+        Vector3 pos = RaycastForHeightPos(new Vector3(dir.x, 200, dir.y));
+        GameObject obj = Instantiate(POI, pos, transform.rotation, poiHolder.transform);
+        POIChest script = obj.GetComponent<POIChest>();
+
+        if(bp!= null)
+            script.SetBlueprint(bp);
+        else
+            script.SetItem(script.possibleItems[UnityEngine.Random.Range(0, script.possibleItems.Length - 1)]);
+
+    }
+
+
+    private Vector3 RaycastForHeightPos(Vector3 pos)
+    {
+        Vector3 result = new Vector3();
+        int layer_mask = LayerMask.GetMask("Terrain");
+        //Raycast(Vector3 origin, Vector3 direction, out RaycastHit hitInfo, float maxDistance, int layerMask)
+        if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 400, layer_mask))
+        {
+            result = hit.point;
+        }
+
+        return result;
+    }
+
 
     //measure to prevent player from falling off the terrain
     private void PlaceInvisibleWalls()
@@ -367,6 +443,7 @@ public class TerrainGenerator : MonoBehaviour
         PlaceResources();
 
         PlaceDecorations();
+        PlacePointsOfInterest();
 
         stopwatch.Stop();
         Debug.Log("Time taken to generate terrain: " + (stopwatch.Elapsed));
@@ -634,6 +711,7 @@ public class TerrainGenerator : MonoBehaviour
         
         PlaceHouse(newNoise);
         PlaceResearchStation(newNoise);
+
 
     }
 
