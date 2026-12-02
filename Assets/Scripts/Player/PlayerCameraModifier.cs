@@ -93,7 +93,7 @@ public class PlayerCameraModifier : CinemachineComponentBase
 
             float baseFOV = curState.Lens.FieldOfView;
 
-            if (controller.Speed > controller.MoveSpeed + 1.1f)
+            if (controller.Speed > controller.MoveSpeed + 0.1f)
             {
                 currentFOV = Mathf.Lerp(currentFOV, baseFOV + runFOVIncrease, deltaTime * fovTransitionSpeed);
                 curState.Lens.FieldOfView = currentFOV;
