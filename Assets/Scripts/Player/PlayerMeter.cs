@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 
 public class PlayerMeter : MonoBehaviour
 {
+    public bool isFreezing { get; set; } = true;
     public static bool GodMode { get; set; } = false;
 
     private float maxWarmth = 100f;
@@ -33,10 +34,21 @@ public class PlayerMeter : MonoBehaviour
 
     [Space]
     [Header("Post-Processing Effects (Optional)")]
-    [SerializeField] private Volume damage;
-    [SerializeField] private Volume freezing;
-    [SerializeField] private Volume heat;
+    [SerializeField] private Volume damageEffect;
+    [SerializeField] private Volume freezingEffect;
+    [SerializeField] private Volume heatEffect;
+    [SerializeField] private AnimationCurve effectRate;
 
+    [Header("Vignette Settings")]
+    [SerializeField] private float warmWeightRestValue = 0.8f;
+    [SerializeField] private float peakWarmthWeight = 1.0f;
+
+    [Header("Transition Speeds")]
+    [SerializeField] private float buildupSpeed = 2.5f;
+    [SerializeField] private float decaySpeed = 0.8f;
+
+    private float currentLinearWeight = 0f;
+    private float previousWarmth = 0f;
 
     private float playerFallSpeed = 0;
     private bool WasGrounded = true;
@@ -67,12 +79,56 @@ public class PlayerMeter : MonoBehaviour
                 Die();
             }
 
-            Decay();
-
+            if (isFreezing)
+            {
+                Decay();
+            }
         }
     }
 
     private void LateUpdate()
+    {
+        ManageFallDamage();
+    }
+
+    private void FixedUpdate()
+    {
+        bool isWarming = currentWarmth > previousWarmth;
+
+        UpdateHeatVignette(isWarming);
+
+        previousWarmth = currentWarmth;
+    }
+
+    private void UpdateHeatVignette(bool isWarming)
+    {
+        float targetWeight = 0f;
+
+        if (currentWarmth >= maxWarmth - 1f)
+        {
+            // Fully warmed: sink to and hold at rest value.
+            targetWeight = warmWeightRestValue;
+        }
+        else if (isWarming)
+        {
+            // Warmth is actively rising.
+            targetWeight = peakWarmthWeight;
+        }
+        else
+        {
+            // Not warming and below max threshold: decrease
+            targetWeight = 0f;
+        }
+
+        float activeSpeed = (targetWeight > currentLinearWeight) ? buildupSpeed : decaySpeed;
+
+        currentLinearWeight = Mathf.MoveTowards(currentLinearWeight, targetWeight, activeSpeed * Time.fixedDeltaTime);
+
+        heatEffect.weight = effectRate.Evaluate(currentLinearWeight);
+    }
+
+
+    public void ManageFallDamage()
     {
         bool IsGrounded = _firstPersonController.Grounded;
 
@@ -120,6 +176,7 @@ public class PlayerMeter : MonoBehaviour
     public void IncreaseWarmth(float amount)
     {
         currentWarmth += amount;
+
         if (currentWarmth > maxWarmth)
             currentWarmth = maxWarmth;
     }
@@ -187,6 +244,8 @@ public class PlayerMeter : MonoBehaviour
     {
         respawning = false;
         currentWarmth = maxWarmth;
+        previousWarmth = currentHealth;
+
         currentHealth = maxHealth;
     }
 
