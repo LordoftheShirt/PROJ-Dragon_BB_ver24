@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 namespace StarterAssets
 {
     [RequireComponent(typeof(CharacterController))]
-    public class FirstPersonController : MonoBehaviour
+    public class FirstPersonController : Singleton<FirstPersonController>
     {
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
@@ -74,6 +74,8 @@ namespace StarterAssets
 
         // player
         private float _speed;
+
+        public float Speed => _speed;
         private float _rotationVelocity;
         private float _verticalVelocity;
         public float VerticalVelocity => _verticalVelocity;
@@ -98,16 +100,13 @@ namespace StarterAssets
 
         private const float _threshold = 0.01f;
 
-        private void Awake()
+        private void Start()
         {
             if (_mainCamera == null)
             {
                 _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             }
-        }
 
-        private void Start()
-        {
             GameCursor.Visible = true;
 
             _controller = GetComponent<CharacterController>();
@@ -191,15 +190,19 @@ namespace StarterAssets
 
             if (_moveInput == Vector2.zero) targetSpeed = 0.0f;
 
-            float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
+            //NOTE: changed the lerp to contain _speed instead of currentHorizontalSpeed. Improves the wall friction issue.
+            //float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
 
-            float speedOffset = 0.1f;
+            //float speedOffset = 0.1f;
             float inputMagnitude = _moveInput.magnitude > 1f ? 1f : _moveInput.magnitude;
             if (inputMagnitude == 0f) inputMagnitude = 1f;
 
-            if (currentHorizontalSpeed < targetSpeed - speedOffset || currentHorizontalSpeed > targetSpeed + speedOffset)
+            float goalSpeed = targetSpeed * inputMagnitude;
+
+            //if (currentHorizontalSpeed < targetSpeed - speedOffset || currentHorizontalSpeed > targetSpeed + speedOffset)
+            if(Mathf.Abs(_speed - goalSpeed) > 0.1f)
             {
-                _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude, Time.deltaTime * SpeedChangeRate);
+                _speed = Mathf.Lerp(_speed, targetSpeed * inputMagnitude, Time.deltaTime * SpeedChangeRate);
                 _speed = Mathf.Round(_speed * 1000f) / 1000f;
             }
             else

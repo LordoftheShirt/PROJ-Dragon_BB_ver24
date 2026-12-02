@@ -1,3 +1,4 @@
+using StarterAssets;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -46,6 +47,16 @@ public class PlayerCameraModifier : CinemachineComponentBase
     [Space]
     [SerializeField] private float swayRevertSpeed;
 
+
+    // ADDED----------
+    private FirstPersonController controller;
+    [Space]
+    [Header("Running")]
+    [SerializeField] private float runFOVIncrease = 15f;
+    [SerializeField] private float fovTransitionSpeed = 8f;
+    private float currentFOV = -1f;
+    // ADDED----------
+
     public bool CanDoSway
     {
         get => canDoSway;
@@ -70,6 +81,39 @@ public class PlayerCameraModifier : CinemachineComponentBase
 
     public override void MutateCameraState(ref CameraState curState, float deltaTime)
     {
+        // ADDED---------
+
+        if (!Application.isPlaying)
+            return;
+
+        if (controller != null)
+        {
+            if (currentFOV < 0f)
+                currentFOV = curState.Lens.FieldOfView;
+
+            float baseFOV = curState.Lens.FieldOfView;
+
+            if (controller.Speed > controller.MoveSpeed + 1.1f)
+            {
+                currentFOV = Mathf.Lerp(currentFOV, baseFOV + runFOVIncrease, deltaTime * fovTransitionSpeed);
+                curState.Lens.FieldOfView = currentFOV;
+                //Debug.Log("Running: " + currentFOV);
+            }
+            else
+            {
+                currentFOV = Mathf.Lerp(currentFOV, baseFOV, deltaTime * fovTransitionSpeed);
+                curState.Lens.FieldOfView = currentFOV;
+                //Debug.Log("Not Running: " + currentFOV);
+            }
+        }
+        else
+        {
+            Debug.Log("no controller");
+            controller = FirstPersonController.Instance;
+        }
+
+        // ADDED---------
+
         if (!IsValid)
             return;
 
