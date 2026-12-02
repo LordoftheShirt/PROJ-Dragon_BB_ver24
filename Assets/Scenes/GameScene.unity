@@ -182,6 +182,7 @@ MonoBehaviour:
   researchStation: {fileID: 571453708}
   researchStationSpawningMinRadius: 300
   researchStationSpawningMaxRadius: 350
+  POI: {fileID: 2029477168497589526, guid: 28b1a74ccf6d4b647a966010720641e1, type: 3}
 --- !u!64 &100107751
 MeshCollider:
   m_ObjectHideFlags: 0
