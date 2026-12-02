@@ -41,10 +41,24 @@ public class ResourceNode : MonoBehaviour, IInteractable
         Debug.Log("Interacted with resource!");
         //kan ändra ettan till en stat på spelaren
         Inventory.Instance.AddResource(resourceType, CollectResource(1));
-        if(gameObject.TryGetComponent<SquashAndStretch>(out SquashAndStretch comp))
-            comp.Animate();
 
-        if (resourceAmount <= 0) { Destroy(gameObject,0.4f); }       
+        if (resourceAmount <= 0)
+        {
+            //move to seperate function ---
+            ParticleSystem particleSystem = gameObject.GetComponentInChildren<ParticleSystem>();
+
+            if (particleSystem)
+                particleSystem.Play();
+
+            //hide mesh
+            transform.GetChild(0).gameObject.SetActive(false);
+            gameObject.GetComponent<Collider>().enabled = false;
+            //---
+
+            Destroy(gameObject,0.8f); 
+        }
+        else if (gameObject.TryGetComponent<SquashAndStretch>(out SquashAndStretch comp))
+            comp.Animate();
     }
 
     public virtual ResourceType GetResourceType() { return resourceType; }
