@@ -79,7 +79,7 @@ public class DayNightVisuals : SingletonPersistent<DayNightVisuals>
         UpdateVisuals(t);
     }
 
-    private float GetDayNightT() => 1 - _dayNight.NormalizedDayTimer;
+    private float GetDayNightT() => _dayNight == null ? 0 : (1 - _dayNight.NormalizedDayTimer);
 
     private void UpdateVisuals(float t, bool forced = false)
     {
@@ -96,7 +96,7 @@ public class DayNightVisuals : SingletonPersistent<DayNightVisuals>
 
         mat.SetColor(SKY_TINT_PROP, color);
         mat.SetFloat(EXPOSURE_PROP, exposure);
-        _dayNight.DirectionalLight.intensity = lightIntensity;
+        if (_dayNight != null) _dayNight.DirectionalLight.intensity = lightIntensity;
         RenderSettings.fogColor = fogColor;
     }
 

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4919751231455875294}
   - component: {fileID: 8021440716695004300}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5205664436387648233}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 7566098ea54c9cc41935ccf7fefd8d68, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -52,7 +52,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1
+  m_Radius: 0.8
   m_Height: 10
   m_Direction: 1
   m_Center: {x: 0, y: 4, z: 0}
@@ -104,6 +104,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8380157826906577798, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6902573867230041995, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -111,6 +115,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
       propertyPath: m_Name
       value: Tree2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1129496810705857465, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -120,10 +128,22 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c77539db27398364284fe203dd45c014, type: 2}
+    - target: {fileID: 2800250516343163423, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3849762623622064168, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6944656104360116776, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d560fc9e356f76544bfc47060540e10f, type: 2}
+    - target: {fileID: 8700725330082129686, guid: edb0db62d1a6a264699cb3fb530b1c0d, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,5 +1,8 @@
 using DebugTools;
+using StarterAssets;
+using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerMeter : MonoBehaviour
 {
@@ -10,19 +13,46 @@ public class PlayerMeter : MonoBehaviour
     private float currentWarmth;
     private float currentHealth;
 
-    [Header("Health loss per second - MAX HP: 100")]
-    [SerializeField] private float HealthDecayRate = 2f;
-    private float HealthRegenRate = 4;
+    private float coldDamageTimer = 0;
+    private float healthAtTickStart;
+    private float healthAfterTick;
 
-    //[Header("Warmth loss per second - MAX W: 100")]
-    //[SerializeField] private float DefultWarmthDecayRate = 1f;
 
+    [Header("Health loss with each tick  - MAX HP: 100")]
+    [SerializeField] private float HealthDecayRate =10f;
+
+    [Header("Freeze Tick rate (seconds)")]
+    [SerializeField] private float coldDamageInterval = 1f;
+    [SerializeField] private float damageAnimationSlideDuration = 0.25f;
+    [SerializeField] private float HealthRegenRate = 4;
+
+    [Space]
+    [Header("Fall Damage")]
+    [SerializeField] private float fallDamageSpeedThreshhold = 12;
+    [SerializeField] private float fallDamageMultiplier = 5;
+
+    [Space]
+    [Header("Post-Processing Effects (Optional)")]
+    [SerializeField] private Volume damage;
+    [SerializeField] private Volume freezing;
+    [SerializeField] private Volume heat;
+
+
+    private float playerFallSpeed = 0;
+    private bool WasGrounded = true;
+    private float minFloorNormalY = 0.7f;
+
+    private FirstPersonController _firstPersonController;
     private float warmthDecayRate;
 
     private PlayerUpgrades _upgrades;
 
+    private bool respawning;
+
+
     void Start()
     {
+        _firstPersonController = GetComponent<FirstPersonController>();
         _upgrades = PlayerUpgrades.Instance;
         ResetMeter();
     }
@@ -32,12 +62,58 @@ public class PlayerMeter : MonoBehaviour
     {
         if (!GodMode)
         {
-            Decay();
-
-            if(currentHealth <= 0)
+            if (currentHealth <= 0)
             {
                 Die();
             }
+
+            Decay();
+
+        }
+    }
+
+    private void LateUpdate()
+    {
+        bool IsGrounded = _firstPersonController.Grounded;
+
+        if (!WasGrounded && IsGrounded)
+        {
+            Vector3 rayOrigin = transform.position + Vector3.up * 0.2f;
+            int layerMask = ~(1 << gameObject.layer);
+
+            if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 0.35f, layerMask, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.normal.y >= minFloorNormalY)
+                {
+                    float impactSpeed = -playerFallSpeed;
+
+                    if (impactSpeed > fallDamageSpeedThreshhold)
+                    {
+                        float excessSpeed = impactSpeed - fallDamageSpeedThreshhold;
+                        int finalDamage = Mathf.RoundToInt(excessSpeed * fallDamageMultiplier);
+
+                        TakeDamage(finalDamage);
+
+                        Debug.Log($"FALL DAMAGE: {finalDamage} (Impact Speed: {impactSpeed:F1})");
+                    }
+                }
+            }
+
+            //playerFallSpeed = 0f;
+        }
+
+        WasGrounded = IsGrounded;
+        playerFallSpeed = _firstPersonController.VerticalVelocity;
+    }
+
+    public void TakeDamage(float damage)
+    {
+        if (GodMode) return;
+
+        currentHealth -= damage;
+        if (currentHealth <= 0)
+        {
+            currentHealth = 0;
         }
     }
 
@@ -47,6 +123,7 @@ public class PlayerMeter : MonoBehaviour
         if (currentWarmth > maxWarmth)
             currentWarmth = maxWarmth;
     }
+
 
     void Decay()
     {
@@ -59,11 +136,35 @@ public class PlayerMeter : MonoBehaviour
         if (currentWarmth <= 0)
         {
             currentWarmth = 0;
-            currentHealth -= HealthDecayRate * Time.deltaTime;
-        } else if (currentHealth < maxHealth)
+
+            coldDamageTimer -= Time.deltaTime;
+
+            if (coldDamageTimer <= 0)
+            {
+                coldDamageTimer = coldDamageInterval; // Reset the timer
+
+                healthAtTickStart = currentHealth;
+                healthAfterTick = Mathf.Max(0, currentHealth - HealthDecayRate * coldDamageInterval);
+            }
+
+            float elapsedSinceLastTick = coldDamageInterval - coldDamageTimer;
+            float slideProgress = Mathf.Clamp01(elapsedSinceLastTick / damageAnimationSlideDuration);
+
+            float easedTime = 1f - Mathf.Pow(1f - slideProgress, 3);
+
+            currentHealth = Mathf.Lerp(healthAtTickStart, healthAfterTick, easedTime);
+            if (currentHealth <= 0.05f)
+                currentHealth = 0;
+
+        } else
         {
-            currentHealth += HealthRegenRate * Time.deltaTime;
+            if (currentHealth < maxHealth)
+                currentHealth += HealthRegenRate * Time.deltaTime;
+
+            if (coldDamageTimer >= 0)
+                coldDamageTimer -= Time.deltaTime;
         }
+
     }
 
 
@@ -76,15 +177,15 @@ public class PlayerMeter : MonoBehaviour
 
     public void Die()
     {
-        if (GodMode) return;
-
-        ReferenceManager.Instance.gameManager.IncreaseDay();
-        ReferenceManager.Instance.gameManager.ResetWorld();
+        if (GodMode || respawning) return;
+        respawning = true;
+        ReferenceManager.Instance.sleepNewWorld.HomeSleep();
         ReferenceManager.Instance.gameManager.ResetTemporaryResources();
     }
 
     public void ResetMeter()
     {
+        respawning = false;
         currentWarmth = maxWarmth;
         currentHealth = maxHealth;
     }
