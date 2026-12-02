@@ -79,7 +79,7 @@ public class DayNightVisuals : SingletonPersistent<DayNightVisuals>
         UpdateVisuals(t);
     }
 
-    private float GetDayNightT() => 1 - _dayNight.NormalizedDayTimer;
+    private float GetDayNightT() => _dayNight == null ? 0 : (1 - _dayNight.NormalizedDayTimer);
 
     private void UpdateVisuals(float t, bool forced = false)
     {
