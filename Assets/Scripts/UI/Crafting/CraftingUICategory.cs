@@ -43,7 +43,14 @@ public class CraftingUICategory : CustomButton
     {
         base.OnClick();
 
-        ChangeCategory();
+        if (UIHighlighter.UsingNavigation)
+        {
+            navigation.selectOnDown.Select();
+        }
+        else
+        {
+            ChangeCategory();
+        }
     }
 
     private void ChangeCategory()
@@ -84,7 +91,7 @@ public class CraftingUICategory : CustomButton
         switch (state)
         {
             case SelectionState.Selected:
-                ChangeCategory();
+                if (UIHighlighter.UsingNavigation) ChangeCategory();
                 break;
         }
     }

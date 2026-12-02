@@ -27,6 +27,9 @@ public class CraftingUI : Singleton<CraftingUI>
     }
     private bool _isOpen;
 
+    public Selectable CloseButton => closeButton;
+    public Selectable CraftButton => inspector.CraftButton;
+
     private static readonly BlueprintComparer _blueprintComparer = new();
 
     [SerializeField] private bool debugMode;
@@ -217,6 +220,8 @@ public class CraftingUI : Singleton<CraftingUI>
                 }
             }
         }
+
+        if (oldSelectable != null) oldSelectable.SetNavigationDown(null);
     }
 
     public void Open()

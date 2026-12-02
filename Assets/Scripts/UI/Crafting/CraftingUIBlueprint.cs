@@ -46,7 +46,14 @@ public class CraftingUIBlueprint : CustomButton
     {
         base.OnClick();
 
-        SetBlueprint();
+        if (UIHighlighter.UsingNavigation)
+        {
+            _craftingUI.CraftButton.Select();
+        }
+        else
+        {
+            SetBlueprint();
+        }
     }
 
     private void SetBlueprint()
@@ -76,10 +83,12 @@ public class CraftingUIBlueprint : CustomButton
         if (!Application.isPlaying) return;
 #endif
 
+        if (instant) return;
+
         switch (state)
         {
             case SelectionState.Selected:
-                SetBlueprint();
+                if (UIHighlighter.UsingNavigation) SetBlueprint();
                 break;
         }
     }
