@@ -1,18 +1,15 @@
 using UnityEngine;
+using System;
 
 public class ResourceHandler : MonoBehaviour
 {
     //FOR RESOURCES
-    private GameObject resourceContainer; //holds all cluster gameobjects in the inspector (for resources)
     private ResourceClusterSpawner resourceClusterSpawner;
     private TerrainInfo terrainInfo;
-
-
 
     //FOR POINTS OF INTEREST
     [SerializeField]
     GameObject POI;
-    GameObject poiHolder;
     int poiRange = 200;
     int poiVariation = 20;
 
@@ -31,6 +28,8 @@ public class ResourceHandler : MonoBehaviour
     {
         resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
         this.terrainInfo = terrainInfo;
+        //apply seed
+        UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
     }
 
     int GetWeightedResource(Biome b)
@@ -73,8 +72,8 @@ public class ResourceHandler : MonoBehaviour
             return;
         }
 
-        Destroy(resourceContainer);
-        resourceContainer = new GameObject("Resource Container");
+        //Destroy(resourceContainer);
+        //resourceContainer = new GameObject("Resource Container");
 
         EnsureCriticalResourcesNearCentre();
 
@@ -101,7 +100,7 @@ public class ResourceHandler : MonoBehaviour
 
                 resourcesToSpawn[j] = (ResourceType)resource;
             }
-            resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(resourcesToSpawn, vecPos, resourceContainer.transform);
+            resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(resourcesToSpawn, vecPos, transform);
         }
     }
 
@@ -110,24 +109,21 @@ public class ResourceHandler : MonoBehaviour
         ResourceType[] criticalResourcesToSpawn = new ResourceType[2];
         criticalResourcesToSpawn[0] = ResourceType.Wood;
         criticalResourcesToSpawn[1] = ResourceType.Wood;
-        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(20, 20, 10), resourceContainer.transform);
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(20, 20, 10), transform);
 
         criticalResourcesToSpawn[0] = ResourceType.Scrap;
         criticalResourcesToSpawn[1] = ResourceType.Scrap;
-        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-20, 20, -10), resourceContainer.transform);
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-20, 20, -10), transform);
 
         criticalResourcesToSpawn = new ResourceType[1];
         criticalResourcesToSpawn[0] = ResourceType.Fabric;
-        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-75, 75, -10), resourceContainer.transform);
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-75, 75, -10), transform);
     }
 
 
 
     public void PlacePointsOfInterest()
     {
-        Destroy(poiHolder);
-        poiHolder = new GameObject("POI Holder");
-
         float randomAngle = 0;
         int range = 0;
         Blueprint blueprint = null;
@@ -170,8 +166,9 @@ public class ResourceHandler : MonoBehaviour
 
     private void CreatePOI(Vector3 dir, Blueprint bp)
     {
-        Vector3 pos = RaycastForHeightPos(new Vector3(dir.x, 200, dir.y));
-        GameObject obj = Instantiate(POI, pos, transform.rotation, poiHolder.transform);
+        Tuple < Vector3,Transform > hit= RaycastForHeightPos(new Vector3(dir.x, 200, dir.y));
+        Vector3 pos = hit.Item1;
+        GameObject obj = Instantiate(POI, pos, transform.rotation, hit.Item2);
         POIChest script = obj.GetComponent<POIChest>();
 
         if (bp != null)
@@ -182,14 +179,14 @@ public class ResourceHandler : MonoBehaviour
     }
 
 
-    private Vector3 RaycastForHeightPos(Vector3 pos)
+    private Tuple<Vector3,Transform> RaycastForHeightPos(Vector3 pos)
     {
-        Vector3 result = new Vector3();
+        Tuple<Vector3, Transform> result = null;
         int layer_mask = LayerMask.GetMask("Terrain");
         //Raycast(Vector3 origin, Vector3 direction, out RaycastHit hitInfo, float maxDistance, int layerMask)
         if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 400, layer_mask))
         {
-            result = hit.point;
+            result = new Tuple<Vector3, Transform>(hit.point,hit.transform); 
         }
 
         return result;

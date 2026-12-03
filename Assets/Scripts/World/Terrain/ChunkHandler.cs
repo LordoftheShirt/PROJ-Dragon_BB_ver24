@@ -6,7 +6,7 @@ public class ChunkHandler : MonoBehaviour
 {
     //mock buttons
     public bool generateChunks;
-    public bool activateChunkLoading;
+    public bool doChunkLoading;
     public bool newSeed;
     public bool placeResources;
 
@@ -17,10 +17,10 @@ public class ChunkHandler : MonoBehaviour
     private ResourceHandler resourceHandler;
 
     //chunk loader/unloader
-    [SerializeField]
-    GameObject dummyPlayer;
     float activationDistance = 100f;
     float checkInterval = 1f;
+    float timer;
+    public bool generatingTerrain;
 
 
     //terrain settings
@@ -29,8 +29,6 @@ public class ChunkHandler : MonoBehaviour
     private int terrainSize; //terrain size = (chunkCount * chunkSize)
 
     private GameObject[,] chunks;
-    //private NormalizedBiomeWeights[] biomeMap; //with blended biomes
-    //private Biome[] chosenBiomes;
     TerrainInfo terrainInfo;
     [SerializeField]
     Material terrainMaterial;
@@ -43,22 +41,17 @@ public class ChunkHandler : MonoBehaviour
     void Start()
     {
         CreateTerrain();
-
+        PlaceInvisibleWalls();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(generateChunks)
+        
+        if (generateChunks)
         {
             CreateTerrain();
             generateChunks = false;
-        }
-
-        if(activateChunkLoading)
-        {
-            StartCoroutine(LoadChunks());
-            activateChunkLoading = false;
         }
 
         if(newSeed)
@@ -73,6 +66,18 @@ public class ChunkHandler : MonoBehaviour
             resourceHandler.PlacePointsOfInterest();
             placeResources = false;
         }
+
+        if(doChunkLoading)
+        {
+            timer += Time.deltaTime;
+            if (timer >= checkInterval)
+            {
+
+                LoadUnloadChunks();
+                timer = 0;
+            }
+        }
+
 
     }
 
@@ -119,6 +124,9 @@ public class ChunkHandler : MonoBehaviour
         Debug.Log("Generating chunks...");
         stopwatch.Start();
 
+        //create seed
+        UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
+
         terrainSize = (chunkCount * chunkSize);
         Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = biomeHandler.GenerateBiomes(terrainSize);
         terrainInfo = new TerrainInfo(terrainSize, results.Item4,results.Item3,results.Item2, results.Item1, terrainMaterial, house, tree);
@@ -126,7 +134,6 @@ public class ChunkHandler : MonoBehaviour
 
         GenerateChunks();
         CentreTerrain();
-        PlaceInvisibleWalls();
 
 
         stopwatch.Stop();
@@ -166,11 +173,11 @@ public class ChunkHandler : MonoBehaviour
     //REFERENCE: https://www.youtube.com/watch?v=QJOi8Jyn5ck
     private void LoadUnloadChunks()
     {
-        if (dummyPlayer == null) return;
+        if (ReferenceManager.Instance.player == null) return;
 
         foreach(GameObject chunk in chunks)
         {
-            float distToPlayer = Vector3.Distance(dummyPlayer.transform.position, chunk.transform.position);
+            float distToPlayer = Vector3.Distance(ReferenceManager.Instance.player.transform.position, chunk.transform.position);
         
             if(distToPlayer <= activationDistance)
             {
@@ -183,12 +190,6 @@ public class ChunkHandler : MonoBehaviour
         }
     }
 
-    IEnumerator LoadChunks()
-    {
-        while(true)
-        {
-            LoadUnloadChunks();
-            yield return new WaitForSeconds(checkInterval);
-        }
-    }
+
+
 }
