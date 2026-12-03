@@ -454,6 +454,10 @@ MonoBehaviour:
   lerpDelta: 20
   canvasGroup: {fileID: 1934057994904775708}
   fadeTime: 0.1
+  navigationInputs:
+  - {fileID: -8784545083839296357, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 392368643174621059, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  mousePosInput: {fileID: -1654692200621890270, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &7871350122915095181
 GameObject:
   m_ObjectHideFlags: 0

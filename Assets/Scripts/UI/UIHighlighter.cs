@@ -1,10 +1,13 @@
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 [LoadOnInit]
 public class UIHighlighter : SingletonPersistent<UIHighlighter>
 {
+    public static bool UsingNavigation { get; private set; }
+
     private EventSystem _eventSystem;
 
     [SerializeField] private RectTransform rect;
@@ -12,10 +15,35 @@ public class UIHighlighter : SingletonPersistent<UIHighlighter>
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private float fadeTime;
 
+    [Space]
+    [SerializeField] private InputActionReference[] navigationInputs;
+    [SerializeField] private InputActionReference mousePosInput;
+
     private bool _visible = false;
 
     private Vector2 _targetPos;
     private Vector2 _targetSize;
+    protected override void Awake()
+    {
+        base.Awake();
+
+        foreach (var input in navigationInputs)
+        {
+            input.action.performed += OnNavigationInput;
+        }
+
+        mousePosInput.action.performed += OnMousePosInput;
+    }
+
+    private void OnNavigationInput(InputAction.CallbackContext ctx)
+    {
+        UsingNavigation = true;
+    }
+
+    private void OnMousePosInput(InputAction.CallbackContext ctx)
+    {
+        UsingNavigation = false;
+    }
 
     private void LateUpdate()
     {

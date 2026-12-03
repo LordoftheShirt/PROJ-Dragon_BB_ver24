@@ -1328,6 +1328,7 @@ GameObject:
   - component: {fileID: 7353520099057500242}
   - component: {fileID: 7249195778021469397}
   - component: {fileID: 5830360843593181349}
+  - component: {fileID: 6591908090516449342}
   m_Layer: 5
   m_Name: CraftButton
   m_TagString: Untagged
@@ -1449,6 +1450,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6591908090516449342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3274912690570594522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1 &3588125344765755688
 GameObject:
   m_ObjectHideFlags: 0
@@ -2770,6 +2783,7 @@ GameObject:
   - component: {fileID: 1051403935086401946}
   - component: {fileID: 5643945896187322933}
   - component: {fileID: 2786232421081954838}
+  - component: {fileID: 4329410805274327591}
   m_Layer: 5
   m_Name: Blueprint
   m_TagString: Untagged
@@ -2887,6 +2901,18 @@ MonoBehaviour:
   bg: {fileID: 5643945896187322933}
   selectedColor: {r: 0.15686275, g: 0.28627452, b: 0.41960788, a: 1}
   unselectedColor: {r: 0.08627451, g: 0.18431373, b: 0.29411766, a: 1}
+--- !u!114 &4329410805274327591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5673597284691710118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1 &5829366107086724191
 GameObject:
   m_ObjectHideFlags: 0
@@ -4168,6 +4194,7 @@ GameObject:
   - component: {fileID: 950288279340955847}
   - component: {fileID: 171667693657571310}
   - component: {fileID: 925381066648212061}
+  - component: {fileID: 6035411432837737807}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -4289,6 +4316,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6035411432837737807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774775431016611633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1 &7844274020981617586
 GameObject:
   m_ObjectHideFlags: 0
@@ -4299,6 +4338,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3251879164209671323}
   - component: {fileID: 7802623148465991921}
+  - component: {fileID: 8724429813268811203}
   m_Layer: 5
   m_Name: Category
   m_TagString: Untagged
@@ -4377,6 +4417,18 @@ MonoBehaviour:
   bg: {fileID: 6733474675288514500}
   selectedColor: {r: 1, g: 1, b: 1, a: 1}
   unselectedColor: {r: 0.08627451, g: 0.18431373, b: 0.29411766, a: 1}
+--- !u!114 &8724429813268811203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7844274020981617586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1 &8039490612972159328
 GameObject:
   m_ObjectHideFlags: 0
@@ -5088,6 +5140,7 @@ GameObject:
   - component: {fileID: 3328292234328299396}
   - component: {fileID: 5951948538610207913}
   - component: {fileID: 1732525082995756993}
+  - component: {fileID: 8912843742200260893}
   m_Layer: 5
   m_Name: Toggle
   m_TagString: Untagged
@@ -5210,6 +5263,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8912843742200260893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8730446739612934058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1 &8759050370848338398
 GameObject:
   m_ObjectHideFlags: 0
