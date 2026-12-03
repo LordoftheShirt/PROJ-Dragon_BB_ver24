@@ -106,8 +106,16 @@ public class PlayerMeter : MonoBehaviour
     {
         bool isWarming = currentWarmth > previousWarmth;
 
-        UpdateHeatVignette(isWarming);
-        UpdateFreezeVignette(isWarming);
+        if (heatEffect != null)
+        {
+            UpdateHeatVignette(isWarming);
+        }
+
+        if (freezingEffect != null)
+            UpdateFreezeVignette(isWarming);
+
+        if(damageEffect != null && 1 == 2)
+            UpdateHealthVignette();
 
         previousWarmth = currentWarmth;
     }
