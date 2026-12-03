@@ -30,30 +30,7 @@ public class BiomeHandler : MonoBehaviour
     private Biome[] possibleBiomes; //all biomes that exist
     private Biome[] chosenBiomes; //the biomes in use for the current terrain
 
-    public Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> GenerateBiomes(int terrainSize)
-    {
-        this.terrainSize = terrainSize;
-        this.verticesLength = (terrainSize + 1) * (terrainSize + 1);
-
-        System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
-        Debug.Log("Generating biomes...");
-        stopwatch.Start();
-
-        InitBiomeBlendingMatrix();
-        CreateBiomes();
-        BlendBiomes();
-
-        stopwatch.Stop();
-        Debug.Log("Biome-generation finished.\nTime taken to generate: " + (stopwatch.Elapsed));
-        stopwatch.Reset();
-
-        Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = new Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]>(chosenBiomes, biomeMapBlended,biomeMap,pointPositions);
-
-        return results; 
-    }
-
-
-    private void InitBiomeBlendingMatrix()
+    public void InitBiomeBlendingMatrix()
     {
         biomeBlendingWeightMatrix = new float[biomeBlendRadius * 2 + 1, biomeBlendRadius * 2 + 1];
 
@@ -79,6 +56,27 @@ public class BiomeHandler : MonoBehaviour
     }
 
 
+    public Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> GenerateBiomes(int terrainSize)
+    {
+        this.terrainSize = terrainSize;
+        this.verticesLength = (terrainSize + 1) * (terrainSize + 1);
+
+        System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
+        Debug.Log("Generating biomes...");
+        stopwatch.Start();
+
+        CreateBiomes();
+        BlendBiomes();
+
+        stopwatch.Stop();
+        Debug.Log("Biome-generation finished.\nTime taken to generate: " + (stopwatch.Elapsed));
+        stopwatch.Reset();
+
+        Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = new Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]>(chosenBiomes, biomeMapBlended, biomeMap, pointPositions);
+
+        return results;
+    }
+
     private void ChooseBiomes()
     {
         //Should pick what biomes to use
@@ -91,7 +89,6 @@ public class BiomeHandler : MonoBehaviour
         {
             //int j = Random.Range(0, possibleBiomes.Length); 
             int j = i;
-
             chosenBiomes[i] = possibleBiomes[j];
         }
 

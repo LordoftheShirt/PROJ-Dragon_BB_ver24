@@ -59,7 +59,7 @@ public class Chunk : MonoBehaviour
         if(terrainInfo.CenterPoint >= chunkOffsetX && terrainInfo.CenterPoint <= chunkOffsetX + size
             && terrainInfo.CenterPoint >= chunkOffsetZ && terrainInfo.CenterPoint <= chunkOffsetZ + size)
         {
-            Debug.Log("CENTRE CHUNK!" + this.transform.name);
+            return true;
         }
         return false;
     }
