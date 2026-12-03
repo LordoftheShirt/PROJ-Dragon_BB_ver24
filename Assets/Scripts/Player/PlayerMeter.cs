@@ -40,14 +40,25 @@ public class PlayerMeter : MonoBehaviour
     [SerializeField] private AnimationCurve effectRate;
 
     [Header("Vignette Settings")]
-    [SerializeField] private float warmWeightRestValue = 0.8f;
-    [SerializeField] private float peakWarmthWeight = 1.0f;
+    [SerializeField] private float heatWeightRestValue = 0.8f;
+    [SerializeField] private float heatPeakWeight = 1.0f;
+    private float lastFreezeBarPercent = 0.15f;
+    private float lastFreezeFreezeBarWeight = 1.0f;
+    private float midFreezeBarPercent = 0.35f;
+    private float midFreezeFreezeBarWeight = 0.7f;
+    private float firstFreezeBarPercent = 0.5f;
+    private float firstFreezeFreezeBarWeight = 0.45f;
+    private float damageWeightRestValue = 0.8f;
+    private float damagePeakWeight = 1.0f;
 
     [Header("Transition Speeds")]
-    [SerializeField] private float buildupSpeed = 2.5f;
-    [SerializeField] private float decaySpeed = 0.8f;
+    [SerializeField] private float heatBuildupSpeed = 2.5f;
+    [SerializeField] private float heatDecaySpeed = 0.8f;
+    private float freezeDecaySpeed = 2.5f;
+    private float freezeBuildupSpeed = 0.8f;
 
-    private float currentLinearWeight = 0f;
+    private float freezeCurrentLinearWeight = 0f;
+    private float heatCurrentLinearWeight = 0f;
     private float previousWarmth = 0f;
 
     private float playerFallSpeed = 0;
@@ -96,6 +107,7 @@ public class PlayerMeter : MonoBehaviour
         bool isWarming = currentWarmth > previousWarmth;
 
         UpdateHeatVignette(isWarming);
+        UpdateFreezeVignette(isWarming);
 
         previousWarmth = currentWarmth;
     }
@@ -107,12 +119,12 @@ public class PlayerMeter : MonoBehaviour
         if (currentWarmth >= maxWarmth - 1f)
         {
             // Fully warmed: sink to and hold at rest value.
-            targetWeight = warmWeightRestValue;
+            targetWeight = heatWeightRestValue;
         }
         else if (isWarming)
         {
             // Warmth is actively rising.
-            targetWeight = peakWarmthWeight;
+            targetWeight = heatPeakWeight;
         }
         else
         {
@@ -120,13 +132,70 @@ public class PlayerMeter : MonoBehaviour
             targetWeight = 0f;
         }
 
-        float activeSpeed = (targetWeight > currentLinearWeight) ? buildupSpeed : decaySpeed;
+        float activeSpeed = (targetWeight > heatCurrentLinearWeight) ? heatBuildupSpeed : heatDecaySpeed;
 
-        currentLinearWeight = Mathf.MoveTowards(currentLinearWeight, targetWeight, activeSpeed * Time.fixedDeltaTime);
+        heatCurrentLinearWeight = Mathf.MoveTowards(heatCurrentLinearWeight, targetWeight, activeSpeed * Time.fixedDeltaTime);
 
-        heatEffect.weight = effectRate.Evaluate(currentLinearWeight);
+        heatEffect.weight = effectRate.Evaluate(heatCurrentLinearWeight);
     }
 
+    private void UpdateHealthVignette()
+    {
+        float targetWeight = 0f;
+
+        if (currentHealth <= 0.05f)
+        {
+            // Fully damaged: sink to and hold at rest value.
+            targetWeight = damageWeightRestValue;
+        }
+        else if (currentHealth < maxHealth)
+        {
+            // Health is actively decreasing.
+            targetWeight = damagePeakWeight;
+        }
+        else
+        {
+            // Not damaging and above min threshold: decrease
+            targetWeight = 0f;
+        }
+    }
+
+    private void UpdateFreezeVignette(bool isWarming)
+    {
+
+        float targetWeight = 0f;
+
+        if (isWarming)
+        {
+            // If warming, reduce the freeze effect.
+            targetWeight = 0f;
+        }
+        else if (currentWarmth <= maxWarmth * lastFreezeBarPercent)
+        {
+            // final freeze warning
+            targetWeight = lastFreezeFreezeBarWeight;
+        }
+        else if (currentWarmth <= maxWarmth * midFreezeBarPercent)
+        {
+            // second freeze warning
+            targetWeight = midFreezeFreezeBarWeight;
+        }
+        else if (currentWarmth <= maxWarmth * firstFreezeBarPercent)
+        {
+            // first freeze warning
+            targetWeight = firstFreezeFreezeBarWeight;
+        }
+        else
+        {
+            // Unaffected.
+            targetWeight = 0f;
+        }
+
+        float activeSpeed = (targetWeight > freezeCurrentLinearWeight) ? freezeBuildupSpeed : freezeDecaySpeed;
+        freezeCurrentLinearWeight = Mathf.MoveTowards(freezeCurrentLinearWeight, targetWeight, activeSpeed * Time.fixedDeltaTime);
+
+        freezingEffect.weight = effectRate.Evaluate(freezeCurrentLinearWeight);
+    }
 
     public void ManageFallDamage()
     {
