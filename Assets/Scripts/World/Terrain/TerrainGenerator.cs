@@ -4,6 +4,7 @@ using Unity.Mathematics;
 //using Unity.VisualScripting;
 using UnityEngine;
 
+// menial comment to modify file and possibly get it pushable to main
 public class TerrainGenerator : MonoBehaviour
 {
     #region bools used as buttons
