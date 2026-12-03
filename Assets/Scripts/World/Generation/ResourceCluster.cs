@@ -23,13 +23,11 @@ public class ResourceCluster : MonoBehaviour
             Vector2 randomPosition = Random.insideUnitCircle * clusterRadius;
 
             spawnPosition = transform.position + new Vector3(randomPosition.x, 0, randomPosition.y);
-            
-            if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200))
-            {
-                //Ful men fungerar for now. skulle vara nice att få raycasten att ignorera colliders som inte är terrain.
-                if (hitInfo.collider.GetType() == typeof(SphereCollider) || hitInfo.collider.GetType() == typeof(CapsuleCollider))
-                    continue;
+            int layer_mask = LayerMask.GetMask("Terrain");
 
+
+            if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200, layer_mask))
+            {
                 float dist = Vector3.Distance(hitInfo.point, spawnPosition);
 
                 if (hitInfo.point.y <= spawnPosition.y)
