@@ -52,8 +52,7 @@ public class ResourceCluster : MonoBehaviour
         }
         while (maxResourceAmount >= 0);
         
-        if(maxResourceAmount <= 0)
-            Destroy(gameObject);
+        Destroy(gameObject);
     }
 
 
