@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e5bf9d66a38fe147b48d5ce4ce0e2fb, type: 3}
+  m_Name: RockyHighlands
+  m_EditorClassIdentifier: Assembly-CSharp::Biome
+  chanceForScrapMetal: 19
+  chanceForPlanks: 8
+  chanceForFabric: 17
+  chanceForMagnets: 25
+  chanceForElectronics: 24
+  chanceForThermalCrystals: 8
+  noise: {fileID: 11400000, guid: 40ad9a97ef2b3404ca2ed7a6f2c40b9b, type: 2}
