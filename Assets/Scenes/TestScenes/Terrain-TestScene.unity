@@ -172,11 +172,11 @@ PrefabInstance:
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1236148450}
+      objectReference: {fileID: 2012917281}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: playerMeter
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2012917282}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: seedManager
       value: 
@@ -255,7 +255,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 881193398301843028, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -59.99945
+      value: -59.99939
       objectReference: {fileID: 0}
     - target: {fileID: 1593804173212233310, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_SizeDelta.x
@@ -525,11 +525,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &1236148450 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3503916952597213681, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
-  m_PrefabInstance: {fileID: 1236148447}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1500505943
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,12 +670,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChunkHandler
   generateChunks: 0
-  activateChunkLoading: 0
+  doChunkLoading: 0
   newSeed: 0
   placeResources: 0
   biomeHandler: {fileID: 1911260964}
   resourceHandler: {fileID: 1911260965}
-  dummyPlayer: {fileID: 2012917281}
+  generatingTerrain: 0
   chunkCount: 20
   chunkSize: 50
   terrainMaterial: {fileID: 2100000, guid: 2b67d83bc55573b4faba214ccce832a1, type: 2}
@@ -753,6 +748,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2595275706332628392, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
   m_PrefabInstance: {fileID: 1236148447}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2012917282 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2434912319553636542, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
+  m_PrefabInstance: {fileID: 1236148447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012917281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c97e3cccac89bf642837c1cd14c9045f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMeter
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

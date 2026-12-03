@@ -72,7 +72,6 @@ public class ChunkHandler : MonoBehaviour
             timer += Time.deltaTime;
             if (timer >= checkInterval)
             {
-
                 LoadUnloadChunks();
                 timer = 0;
             }
