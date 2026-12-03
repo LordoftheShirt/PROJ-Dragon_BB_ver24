@@ -33,12 +33,18 @@ public class WarmthEmitter : MonoBehaviour
     protected virtual void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
+        {
             warmthMeter = other.gameObject.GetComponent<PlayerMeter>();
+            warmthMeter.isFreezing = false;
+        }
     }
 
     protected virtual void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
+        {
+            warmthMeter.isFreezing = true;
             warmthMeter = null;
+        }
     }
 }

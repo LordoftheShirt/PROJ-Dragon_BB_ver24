@@ -4,6 +4,7 @@ using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// menial comment to modify file and possibly get it pushable to main
 public class GameManager : MonoBehaviour
 {
     public static int DayNumber { get; private set; } = 1;
@@ -53,6 +54,7 @@ public class GameManager : MonoBehaviour
     public void ResetWorld()
     {
         // Reset PCGeneration from here.
+        ReferenceManager.Instance.seedManager.NewSeed();
         ReferenceManager.Instance.terrainGenerator.NewSeed();
         ReferenceManager.Instance.terrainGenerator.CreateNewTerrain();
         ReferenceManager.Instance.dayNightManager.Newday();

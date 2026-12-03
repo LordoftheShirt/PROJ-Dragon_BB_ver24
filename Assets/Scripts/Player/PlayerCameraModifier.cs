@@ -108,7 +108,7 @@ public class PlayerCameraModifier : CinemachineComponentBase
         }
         else
         {
-            Debug.Log("no controller");
+            //Debug.Log("no controller");
             controller = FirstPersonController.Instance;
         }
 
