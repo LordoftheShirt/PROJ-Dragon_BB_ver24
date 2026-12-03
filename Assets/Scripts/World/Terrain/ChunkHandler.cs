@@ -191,5 +191,21 @@ public class ChunkHandler : MonoBehaviour
     }
 
 
+    private Biome GetCurrentBiome()
+    {
+        Vector3 playerPos = ReferenceManager.Instance.player.transform.position;
+        int half = (terrainSize / 2);
+        int x = (int)playerPos.x + half;
+        int z = (int)playerPos.z + half;
+
+        if (x > terrainSize || z > terrainSize)
+            return null;
+
+        int i = (z * terrainSize) + x;
+        Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
+        Debug.Log("Current biome: " + terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]]);
+        return biome;
+    }
+
 
 }
