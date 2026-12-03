@@ -1,4 +1,6 @@
+using DG.Tweening;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -27,12 +29,10 @@ public class CraftingUI : Singleton<CraftingUI>
     }
     private bool _isOpen;
 
-    public Selectable CloseButton => closeButton;
-    public Selectable CraftButton => inspector.CraftButton;
+    public CraftingUIInspector Inspector => inspector;
 
     private static readonly BlueprintComparer _blueprintComparer = new();
 
-    [SerializeField] private bool debugMode;
     [SerializeField] private GameObject mainPanel;
     
     [Space]
@@ -55,8 +55,6 @@ public class CraftingUI : Singleton<CraftingUI>
     [Space]
     [SerializeField] private InputActionReference closeInput;
 
-    private Dictionary<BlueprintCategory, float> _categoryPositions = new();
-
     private BlueprintCategory _currentCategory;
     private int _categoryAmount;
 
@@ -65,15 +63,15 @@ public class CraftingUI : Singleton<CraftingUI>
         get => _selectedCraftingUIBlueprint;
         set
         {
-            if (_selectedCraftingUIBlueprint != null) _selectedCraftingUIBlueprint.SetState(false);
+            if (_selectedCraftingUIBlueprint != null) _selectedCraftingUIBlueprint.SetSelectedVisuals(false);
 
             _selectedCraftingUIBlueprint = value;
 
             if (_selectedCraftingUIBlueprint != null)
             {
-                _selectedCraftingUIBlueprint.SetState(true);
+                _selectedCraftingUIBlueprint.SetSelectedVisuals(true);
 
-                inspector.SelectBlueprint(value.Blueprint);
+                inspector.SelectBlueprint(value);
                 inspector.CraftButton.SetNavigationLeft(value);
             }
         }
@@ -95,7 +93,6 @@ public class CraftingUI : Singleton<CraftingUI>
             newCategory.Category = category;
 
             _categories[i] = newCategory;
-            _categoryPositions[category] = 0;
         }
 
         // Navigation for categories
@@ -138,8 +135,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
         if (_currentCategory == category && !forced) return;
 
-        _categoryPositions[_currentCategory] = scrollRect.verticalNormalizedPosition;
-        scrollRect.verticalNormalizedPosition = _categoryPositions[category];
+        StartCoroutine(ResetScrollVerticalPos());
 
         inspector.SelectBlueprint(null);
 
@@ -167,12 +163,28 @@ public class CraftingUI : Singleton<CraftingUI>
 
             foreach (var blueprint in pair.Value)
             {
-                blueprint.SetState(false, true);
+                blueprint.SetSelectedVisuals(false, true);
                 blueprint.gameObject.SetActive(enable);
             }
         }
 
         UpdateCurrentCategoryNavigation();
+    }
+
+    private IEnumerator ResetScrollVerticalPos()
+    {
+        void Reset()
+        {
+            scrollRect.DOKill();
+            scrollRect.velocity = Vector2.zero;
+            scrollRect.verticalNormalizedPosition = 1;
+        }
+
+        Reset();
+
+        yield return new WaitForEndOfFrame();
+
+        Reset();
     }
 
     public void UpdateCurrentCategoryNavigation()
@@ -258,9 +270,7 @@ public class CraftingUI : Singleton<CraftingUI>
         _blueprintUIMap.Clear();
 
         // Create blueprints (& dropdowns)
-        List<Blueprint> blueprints =
-            debugMode ? AssetStorage.GetAssetsOfType<Blueprint>().ToList() :
-            Inventory.BlueprintsUnlocked;
+        List<Blueprint> blueprints = AssetStorage.GetAssetsOfType<Blueprint>().ToList();
 
         blueprints.Sort(_blueprintComparer);
 
@@ -273,6 +283,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
             CraftingUIBlueprint newBlueprint = Instantiate(blueprintTemplate, blueprintParent);
             newBlueprint.Blueprint = blueprint;
+            newBlueprint.SetSelectedVisuals(false, true);
             newBlueprint.SetNavigationRight(inspector.CraftButton);
 
             // Place in a sub category (dropdown)

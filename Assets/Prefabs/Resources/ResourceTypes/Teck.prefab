@@ -226,7 +226,7 @@ PrefabInstance:
     - target: {fileID: 387203010967685812, guid: bb980c7034872174083e8995b024b63a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c2e87fd7af0c6b14bb648f2de9990651, type: 2}
+      objectReference: {fileID: 2100000, guid: ace422c0f48325143a90ca00b1fa3974, type: 2}
     - target: {fileID: 1713459513557689488, guid: bb980c7034872174083e8995b024b63a, type: 3}
       propertyPath: m_Name
       value: ResourceParticleSystem

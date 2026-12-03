@@ -17,6 +17,7 @@ public class Item : ScriptableObject
     // Override this for a dynamic stack size (ex. one that can be upgraded with another item)
     public virtual int MaxStackSize => maxStackSize;
     public bool UnlimitedStackSize => maxStackSize <= 0;
+    public bool Consumable => consumable;
 
     public ItemComponent[] ItemComponents => itemComponents;
 
@@ -32,6 +33,7 @@ public class Item : ScriptableObject
     [Space]
     [Tooltip("Set to 0 for unlimited stack size")]
     [SerializeField] private int maxStackSize = 0;
+    [SerializeField] private bool consumable = false;
     /*
     [Tooltip("Measured in days/uses, 0 for unlimited")]
     [SerializeField] private int durability;

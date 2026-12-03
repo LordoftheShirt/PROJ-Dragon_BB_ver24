@@ -15,12 +15,13 @@ MonoBehaviour:
   result: {fileID: 11400000, guid: b5afa17c58beab0408777e00d841df83, type: 2}
   resultAmount: 1
   category: 2
+  subCategory: 
   ingredients:
-  - type: 0
-    amount: 10
   - type: 1
     amount: 3
+  - type: 0
+    amount: 10
   - type: 3
     amount: 1
   itemRequirements: []
-  sortingOrder: 5
+  sortingOrder: 50

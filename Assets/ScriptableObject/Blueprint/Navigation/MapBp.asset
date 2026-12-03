@@ -18,8 +18,6 @@ MonoBehaviour:
   subCategory: Map
   ingredients:
   - type: 1
-    amount: 5
-  - type: 2
-    amount: 2
+    amount: 4
   itemRequirements: []
   sortingOrder: 0

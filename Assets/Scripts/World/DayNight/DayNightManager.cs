@@ -24,19 +24,28 @@ public class DayNightManager : MonoBehaviour
 
     private float currentTemprature;
     private float coldMultiplyer;
+    private float absoluteZero = -27.315f;
 
+    private float dayTimer;
     private bool paused = false;
     private bool isNight = false;
-    private float dayTimer;
+
+    private float timeBeforeZero = 180f;
+    private float nightTimer;
 
     private void FixedUpdate()
     {
-        if (paused || isNight) return;
+        if (paused) return;
 
         if (dayTimer <= newDayThreshold && !isNight)
+        {
             isNight = true;
-        else
+            nightTimer = 0f;
+        }
+        else if (!isNight)
             dayTimer -= Time.fixedDeltaTime;
+        else
+            nightTimer += Time.fixedDeltaTime;
 
         CheckTempratureChange();
 
@@ -57,11 +66,12 @@ public class DayNightManager : MonoBehaviour
     {
         if (isNight)
         {
-            ChangeTemprature(coldMultiplyer, UpdateTemprature(nightTempraturePreset));
+            ChangeTemprature(coldMultiplyer, UpdateTemprature(Mathf.Lerp(nightTempraturePreset, absoluteZero, nightTimer / timeBeforeZero)));
             return;
         }
         ChangeTemprature(coldMultiplyer, UpdateTemprature(coldChange.Evaluate(1 - (dayTimer / dayDuration)) * 10));
     }
+
 
     private void ChangeTemprature(float oldChange, float newChange)
     {
@@ -92,6 +102,7 @@ public class DayNightManager : MonoBehaviour
     {
         paused = false;
     }
+
     public void PauseDayCycle(Vector3 newSunRotation)
     {
         paused = true;

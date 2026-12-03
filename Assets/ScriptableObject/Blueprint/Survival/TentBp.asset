@@ -15,13 +15,19 @@ MonoBehaviour:
   result: {fileID: 11400000, guid: 6b57f17ab53110e4ba77951943a7b226, type: 2}
   resultAmount: 1
   category: 3
-  subCategory: Placeable
+  subCategory: Supplies
   ingredients:
   - type: 1
     amount: 10
   - type: 0
-    amount: 5
+    amount: 10
   - type: 2
     amount: 20
+  - type: 3
+    amount: 5
+  - type: 4
+    amount: 3
+  - type: 5
+    amount: 2
   itemRequirements: []
   sortingOrder: 10
