@@ -6,7 +6,6 @@ public class ReferenceManager : Singleton<ReferenceManager>
 {
     public MiniMapManager mapManager;
     public DayNightManager dayNightManager;
-    //public TerrainGenerator terrainGenerator;
     public TerrainManager terrainManager;
     public SeedManager seedManager;
     public LoadingScreen loadingScreen;
