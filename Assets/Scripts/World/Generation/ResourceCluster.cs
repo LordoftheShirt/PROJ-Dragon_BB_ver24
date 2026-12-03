@@ -38,7 +38,7 @@ public class ResourceCluster : MonoBehaviour
                     spawnPosition = new Vector3(spawnPosition.x, spawnPosition.y + dist, spawnPosition.z);
 
 
-                ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, transform);
+                ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, hitInfo.transform);
 
                 resource.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
 
@@ -51,7 +51,9 @@ public class ResourceCluster : MonoBehaviour
 
         }
         while (maxResourceAmount >= 0);
-        Destroy(gameObject);
+        
+        if(maxResourceAmount <= 0)
+            Destroy(gameObject);
     }
 
 
