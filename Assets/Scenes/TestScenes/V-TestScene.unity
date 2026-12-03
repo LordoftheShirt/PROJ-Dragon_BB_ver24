@@ -538,6 +538,10 @@ PrefabInstance:
       value: Managers
       objectReference: {fileID: 0}
     - target: {fileID: 8243468339349818222, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: dayDuration
+      value: 360
+      objectReference: {fileID: 0}
+    - target: {fileID: 8243468339349818222, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: directionalLight
       value: 
       objectReference: {fileID: 2114283754330233425}
