@@ -1,11 +1,8 @@
-//using Mono.Cecil;
 using System;
 using System.Collections.Generic;
-//using Unity.Collections;
 using Unity.Mathematics;
+//using Unity.VisualScripting;
 using UnityEngine;
-//using UnityEngine.UIElements;
-//using static UnityEditor.PlayerSettings;
 
 public class TerrainGenerator : MonoBehaviour
 {
@@ -77,8 +74,6 @@ public class TerrainGenerator : MonoBehaviour
 
     [Tooltip("This adds randomness to the biome placement in regards to the distance from origo (0,0). For no added randomness use 0.")]
     public float biomePlacementRandomness = 1.5f; //added randomness to biome placement
-    [SerializeField]
-    Biome bSnowfields, bCrystalIcefields, bRockyHighlands;
 
     public float scale = 25f; //höjden på noiset för biomerna
 
@@ -86,15 +81,229 @@ public class TerrainGenerator : MonoBehaviour
     //private int[] possibleBiomes = { 0, 1, 2 };
     private int[,] biomes;
     private int[] biomeMap;
-    private NormalizedBiomeWeights[] biomeMapPercentages;
+    private BiomePercent[] biomeMapPercentages;
     float[,] biomeBlendingWeightMatrix;
 
+    class BiomePercent
+    {
+        public float pBiome1 = 0;
+        public float pBiome2 = 0;
+        public float pBiome3 = 0;
+
+        BiomePercent() { }
+        public BiomePercent(float a, float b, float c)
+        {
+            pBiome1 = a; pBiome2 = b; pBiome3 = c;
+        }
+    }
+
+
+    Snowfields biomeSnowfields;
+    CrystalIcefields biomeCrystalIcefields;
+    RockyHighlands biomeRockyHighlands;
+
+    abstract class Biome
+    {
+        public abstract int ChanceForScrapMetal { get; }
+        public abstract int ChanceForPlanks { get; }
+        public abstract int ChanceForFabric { get; }
+        public abstract int ChanceForMagnets { get; }
+        public abstract int ChanceForElectronics { get; }
+        public abstract int ChanceForThermalCrystals { get; }
+
+        public int GetTotal()
+        {
+            return ChanceForScrapMetal + ChanceForPlanks 
+                + ChanceForFabric + ChanceForMagnets 
+                + ChanceForElectronics + ChanceForThermalCrystals;
+        }
+
+    }
+
+    class Snowfields : Biome
+    {
+        override public int ChanceForScrapMetal { get { return 25; } }
+        override public int ChanceForPlanks { get { return 38; } }
+        override public int ChanceForFabric { get { return 25; } }
+        override public int ChanceForMagnets { get { return 12; } }
+        override public int ChanceForElectronics { get { return 0; } }
+        override public int ChanceForThermalCrystals { get { return 0; } }
+
+    }
+
+    class CrystalIcefields : Biome
+    {
+        override public int ChanceForScrapMetal { get { return 10; } }
+        override public int ChanceForPlanks { get { return 0; } }
+        override public int ChanceForFabric { get { return 0; } }
+        override public int ChanceForMagnets { get { return 20; } }
+        override public int ChanceForElectronics { get { return 34; } }
+        override public int ChanceForThermalCrystals { get { return 36; } }
+
+    }
+
+    class RockyHighlands : Biome
+    {
+        override public int ChanceForScrapMetal { get { return 18; } }
+        override public int ChanceForPlanks { get { return 8; } }
+        override public int ChanceForFabric { get { return 17; } }
+        override public int ChanceForMagnets { get { return 31; } }
+        override public int ChanceForElectronics { get { return 18; } }
+        override public int ChanceForThermalCrystals { get { return 8; } }
+
+    }
+
     #endregion
+
+
+
+
+    public bool placeStation = false;
+
+    [SerializeField]
+    private GameObject researchStation;
+    Vector2Int researchStationPos;
+    [SerializeField]
+    private int researchStationSpawningMinRadius;
+    [SerializeField]
+    private int researchStationSpawningMaxRadius;
+
+
+
+
+    private void PickResearchStationPosition()
+    {
+        //source: https://discussions.unity.com/t/finding-random-position-in-torus/175282/2
+        // get a random angle around the ring
+        float rndAngle = UnityEngine.Random.value * 6.28f; // use radians, saves converting degrees to radians
+
+        // determine position
+        float cX = Mathf.Sin(rndAngle);
+        float cZ = Mathf.Cos(rndAngle);
+
+      
+        Vector2 direction = new Vector2(cX, cZ);
+        direction *= UnityEngine.Random.Range(researchStationSpawningMinRadius, researchStationSpawningMaxRadius);
+
+        //dont need to centerpoint to these values because we're working with actual unity positions
+        researchStationPos = new Vector2Int((int)direction.x, (int)direction.y);
+    }
+
+    private void PlaceResearchStation( int newNoise)
+    {
+        //need to add centerpoint to the getBiomeHeight because working not with unity position buy instead with the vertices
+        researchStation.transform.position = new Vector3(researchStationPos.x, getBiomeHeight(newNoise, centerPoint + researchStationPos.x, centerPoint + researchStationPos.y) + researchStation.transform.lossyScale.y / 2, researchStationPos.y);
+    }
+
+    [SerializeField]
+    GameObject POI;
+    GameObject poiHolder;
+    int poiRange = 200;
+    int poiVariation = 20;
+    private void PlacePointsOfInterest()
+    {
+        Destroy(poiHolder);
+        poiHolder = new GameObject("POI Holder");
+
+        float randomAngle = 0; 
+        int range = 0;
+        Blueprint blueprint = null;
+
+        //place poi in outer biome circles
+        for (int i = 3; i < 9; i++)
+        {
+            if(i%3 == 0)
+            {
+                range += poiRange;
+                randomAngle = UnityEngine.Random.value * 6.28f;
+                //blueprint = //something depending on i%3
+                //if player already has unlocked this bp, keep bp as null, so the player gets an item instead
+            }
+            else
+            {
+                //add 120 degrees in radians, so the poi's are regularly spaced
+                randomAngle += ((2 * Mathf.PI) / 3);
+            }
+
+            // determine position
+            float cX = Mathf.Sin(randomAngle);
+            float cZ = Mathf.Cos(randomAngle);
+
+            Vector2 direction = new Vector2(cX, cZ);
+
+            direction *= UnityEngine.Random.Range(range, range + poiVariation);
+            CreatePOI(direction, blueprint);
+        }
+
+        //specific code to place a singular poi in the first biome
+        float x = Mathf.Sin(randomAngle);
+        float z = Mathf.Cos(randomAngle);
+
+        Vector2 dir = new Vector2(x, z);
+
+        dir *= UnityEngine.Random.Range(poiRange/2, poiRange/2 + poiVariation);
+        CreatePOI(dir, null);
+    }
+
+    private void CreatePOI(Vector3 dir, Blueprint bp)
+    {
+        Vector3 pos = RaycastForHeightPos(new Vector3(dir.x, 200, dir.y));
+        GameObject obj = Instantiate(POI, pos, transform.rotation, poiHolder.transform);
+        POIChest script = obj.GetComponent<POIChest>();
+
+        if(bp!= null)
+            script.SetBlueprint(bp);
+        else
+            script.SetItem(script.possibleItems[UnityEngine.Random.Range(0, script.possibleItems.Length - 1)]);
+
+    }
+
+
+    private Vector3 RaycastForHeightPos(Vector3 pos)
+    {
+        Vector3 result = new Vector3();
+        int layer_mask = LayerMask.GetMask("Terrain");
+        //Raycast(Vector3 origin, Vector3 direction, out RaycastHit hitInfo, float maxDistance, int layerMask)
+        if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 400, layer_mask))
+        {
+            result = hit.point;
+        }
+
+        return result;
+    }
+
+
+    //measure to prevent player from falling off the terrain
+    private void PlaceInvisibleWalls()
+    {
+        GameObject wallContainer = new GameObject("Invisible Wall Container");
+
+        for(int i = -1; i <2; i+=2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(1, 200, terrainSize);
+            wall.transform.position = new Vector3(i*centerPoint, 0, 0);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+        for (int i = -1; i < 2; i += 2)
+        {
+            GameObject wall = new GameObject("Invisible Wall");
+            wall.AddComponent<BoxCollider>();
+            wall.transform.localScale = new Vector3(terrainSize, 200, 1);
+            wall.transform.position = new Vector3(0, 0, i * centerPoint);
+            wall.transform.parent = wallContainer.transform;
+        }
+
+
+    }
 
 
     void Start()
     {
         InitTerrainGeneration();
+
     }
 
 
@@ -108,7 +317,23 @@ public class TerrainGenerator : MonoBehaviour
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
 
+        biomeSnowfields = new Snowfields();
+        biomeCrystalIcefields = new CrystalIcefields();
+        biomeRockyHighlands = new RockyHighlands();
+
         resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
+
+
+        zSize = xSize = terrainSize;
+        centerPoint = terrainSize / 2;
+
+        //prevent out of range values
+        researchStationSpawningMinRadius = researchStationSpawningMinRadius < 0 ? 0 : researchStationSpawningMinRadius;
+        researchStationSpawningMaxRadius = researchStationSpawningMaxRadius > centerPoint ? centerPoint : researchStationSpawningMaxRadius;
+
+        PlaceInvisibleWalls();
+
+        PickResearchStationPosition();
 
         InitBiomeBlendingMatrix();
 
@@ -164,6 +389,14 @@ public class TerrainGenerator : MonoBehaviour
             PlaceResources();
             placeResources = false;
         }
+
+        if(placeStation)
+        {
+            PickResearchStationPosition();
+            PlaceResearchStation(0);
+            placeStation = false;
+        }
+
     }
 
     public void NewSeed()
@@ -198,9 +431,9 @@ public class TerrainGenerator : MonoBehaviour
         System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
         stopwatch.Start();
 
-
         zSize = xSize = terrainSize;
         centerPoint = terrainSize / 2;
+
 
         CreateMeshShape();
         CreateTriangles();
@@ -210,6 +443,7 @@ public class TerrainGenerator : MonoBehaviour
         PlaceResources();
 
         PlaceDecorations();
+        PlacePointsOfInterest();
 
         stopwatch.Stop();
         Debug.Log("Time taken to generate terrain: " + (stopwatch.Elapsed));
@@ -219,7 +453,7 @@ public class TerrainGenerator : MonoBehaviour
     private void CreateBiomes()
     {
         biomeMap = new int[vertices.Length];
-        biomeMapPercentages = new NormalizedBiomeWeights[vertices.Length];
+        biomeMapPercentages = new BiomePercent[vertices.Length];
 
         //1. Seed choses how many biomes to use
         //4 är placeholder för vad som bör vara Biomes.length eller liknande
@@ -265,7 +499,7 @@ public class TerrainGenerator : MonoBehaviour
                     }
                 }
 
-                int pos = i * terrainSize + j;
+                int pos = i * xSize + j;
 
                 if (pos >= 0 && pos < biomeMap.Length)
                     biomeMap[pos] = biomes[nearestPoint.x, nearestPoint.y];
@@ -331,7 +565,7 @@ public class TerrainGenerator : MonoBehaviour
     {
         //create temporary map with the size of the biomeMap
         //int[] tBiomeMap = new int[biomeMap.Length];
-        NormalizedBiomeWeights[] tBiomeMap = new NormalizedBiomeWeights[biomeMap.Length];
+        BiomePercent[] tBiomeMap = new BiomePercent[biomeMap.Length];
 
         //Go through the biome map
         for (int x = 0; x <= terrainSize; x++)
@@ -340,12 +574,9 @@ public class TerrainGenerator : MonoBehaviour
             {
                 int pos = x * xSize + z;
 
-                float[] biomeWeights = new float[3];
-
-                /*
                 float biome1Weight = 0;
                 float biome2Weight = 0;
-                float biome3Weight = 0;*/
+                float biome3Weight = 0;
                 float divideWeight = 0;
 
                 //kollar Moore's neighbourhood runt cellen
@@ -372,15 +603,13 @@ public class TerrainGenerator : MonoBehaviour
 
                         int tBiome = biomeMap[tPos];
 
-                        biomeWeights[tBiome] += weight;
-
-                        /*if (tBiome == 0)
+                        if (tBiome == 0)
                             biome1Weight += weight;
                         else if (tBiome == 1)
                             biome2Weight += weight;
                         else
-                            biome3Weight += weight;*/
-
+                            biome3Weight += weight;
+                        
                         divideWeight += weight;
 
                     }
@@ -389,25 +618,13 @@ public class TerrainGenerator : MonoBehaviour
                 //räknar ut procenten för varje biom
                 if (divideWeight == 0)
                     divideWeight = 1;
-                /* float pBiome1 = biome1Weight / (float)divideWeight;
-                 float pBiome2 = biome2Weight / (float)divideWeight;
-                 float pBiome3 = biome3Weight / (float)divideWeight;*/
-
-
-
-                
-                //normalise weights
-                for (int i = 0; i < biomeWeights.Length; i++)
-                {
-                    biomeWeights[i] /= divideWeight;
-                    
-                }
+                float pBiome1 = biome1Weight / (float)divideWeight;
+                float pBiome2 = biome2Weight / (float)divideWeight;
+                float pBiome3 = biome3Weight / (float)divideWeight;
 
 
                 //och lägg till detta i arrayen
-                // NormalizedBiomeWeights biomePercent = new NormalizedBiomeWeights(pBiome1, pBiome2, pBiome3);
-                NormalizedBiomeWeights biomePercent = new NormalizedBiomeWeights(3);
-                biomePercent.weights = biomeWeights;
+                BiomePercent biomePercent = new BiomePercent(pBiome1, pBiome2, pBiome3);
 
                 if (pos >= 0 && pos < biomeMap.Length)
                     tBiomeMap[pos] = biomePercent;
@@ -446,6 +663,15 @@ public class TerrainGenerator : MonoBehaviour
 
     #endregion
 
+
+
+    //place house on correct height
+    private void PlaceHouse(int newNoise)
+    {
+        house.transform.position = new Vector3(0, getBiomeHeight(newNoise, centerPoint, centerPoint) + house.transform.lossyScale.y / 2, 0); 
+    }
+
+
     private void CreateMeshShape()
     {
         //offset för att hålla kartans centre i origo
@@ -474,13 +700,7 @@ public class TerrainGenerator : MonoBehaviour
             for (int x = 0; x <= xSize; x++)
             {
                 //set the height for each vert
-                float y = GetBiomeHeight(newNoise, x, z);
-
-                if (x == centerPoint && z == centerPoint)
-                {
-                    house.transform.position = new Vector3(0, y+ house.transform.lossyScale.y/2, 0);
-                }
-
+                float y = getBiomeHeight(newNoise, x, z);
 
                 //läger till offset för att hålla kartans mitt i origo
                 vertices[i] = new Vector3(x + offsetX, y, z + offsetZ);
@@ -488,15 +708,16 @@ public class TerrainGenerator : MonoBehaviour
             }
         }
 
-        //place house on correct height
-        //float height = house.transform.lossyScale.y + Mathf.PerlinNoise((centerPoint + newNoise) * .03f, (centerPoint + newNoise) * .03f) * scale;
-        //house.transform.position = new Vector3 (0, height, 0);
+        
+        PlaceHouse(newNoise);
+        PlaceResearchStation(newNoise);
+
 
     }
 
 
 
-    private float GetBiomeHeight(int newNoise, int x, int z)
+    private float getBiomeHeight(int newNoise, int x, int z)
     {
         float y = 0;
 
@@ -543,9 +764,9 @@ public class TerrainGenerator : MonoBehaviour
         //  i = (pos - j) /xSize
         // pos = i * xSize + j;   är   pos = x * xSize + y;
         int pos2 = (z * xSize) + x;
-        NormalizedBiomeWeights bp = biomeMapPercentages[pos2];
+        BiomePercent bp = biomeMapPercentages[pos2];
         if (bp != null) 
-            y = (bp.weights[0] * perlin) + (bp.weights[1] * ((perlin * absValue) )) + (bp.weights[2] * ((perlin * perlin3)));
+            y = (bp.pBiome1 * perlin) + (bp.pBiome2 * ((perlin * absValue) )) + (bp.pBiome3 * ((perlin * perlin3)));
 
 
 
@@ -605,9 +826,9 @@ public class TerrainGenerator : MonoBehaviour
 
                 //biome färger som använder biome percentages för att skapa rgb färg
                 int pos = (z * xSize) + x;
-                NormalizedBiomeWeights bp = biomeMapPercentages[pos];
+                BiomePercent bp = biomeMapPercentages[pos];
                 if (bp != null)
-                    colors[i] = new Color(bp.weights[0], bp.weights[1], bp.weights[2], 0.5f);
+                    colors[i] = new Color(bp.pBiome1, bp.pBiome2, bp.pBiome3, 0.5f);
 
                 i++;
             }
@@ -686,27 +907,27 @@ public class TerrainGenerator : MonoBehaviour
         int maxChance = b.GetTotal();
         int rand = UnityEngine.Random.Range(0, maxChance);
 
-        if (rand < b.chanceForScrapMetal)
+        if (rand < b.ChanceForScrapMetal)
         {
             return 0;
         }
-        else if(rand < b.chanceForScrapMetal + b.chanceForPlanks)
+        else if(rand < b.ChanceForScrapMetal + b.ChanceForPlanks)
         {
             return 1;
         }
-        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks +b.chanceForFabric)
+        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks +b.ChanceForFabric)
         {
             return 2;
         }
-        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric +b.chanceForMagnets)
+        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks + b.ChanceForFabric +b.ChanceForMagnets)
         {
             return 3;
         }
-        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets + b.chanceForElectronics)
+        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks + b.ChanceForFabric + b.ChanceForMagnets + b.ChanceForElectronics)
         {
             return 4;
         }
-        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets + b.chanceForElectronics + b.chanceForThermalCrystals)
+        else if (rand < b.ChanceForScrapMetal + b.ChanceForPlanks + b.ChanceForFabric + b.ChanceForMagnets + b.ChanceForElectronics + b.ChanceForThermalCrystals)
         {
             return 5;
         }
@@ -736,6 +957,12 @@ public class TerrainGenerator : MonoBehaviour
         //criticalResourcesToSpawn[2] = ResourceType.Scrap;
         resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-20, 20, -10), resourceContainer.transform);
 
+        criticalResourcesToSpawn = new ResourceType[1];
+        criticalResourcesToSpawn[0] = ResourceType.Fabric;
+        //criticalResourcesToSpawn[1] = ResourceType.Fabric;
+        //criticalResourcesToSpawn[2] = ResourceType.Scrap;
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-75, 75, -10), resourceContainer.transform);
+
 
         //GÅ IGENOM BIOMER
         foreach (Vector2Int pos in pointPositions)
@@ -754,15 +981,15 @@ public class TerrainGenerator : MonoBehaviour
                 //kan simplifiera detta om jag gör enums av biomerna så jag inte behöver ha if, utan bara kan skicka med biomeMap[i] i GetWeightedResource()
                 if (biomeMap[i] == 0)
                 {
-                    resource = GetWeightedResource(bSnowfields);
+                    resource = GetWeightedResource(biomeSnowfields);
                 }
                 else if (biomeMap[i] == 1)
                 {
-                    resource = GetWeightedResource(bCrystalIcefields);
+                    resource = GetWeightedResource(biomeCrystalIcefields);
                 }
                 else if(biomeMap[i] == 2)
                 {
-                    resource = GetWeightedResource(bRockyHighlands);
+                    resource = GetWeightedResource(biomeRockyHighlands);
                 }
 
                 if (resource == -1) //SENTINEL
