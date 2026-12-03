@@ -24,15 +24,20 @@ public class Blueprint : ScriptableObject
     [SerializeField] private Item[] itemRequirements;
     [SerializeField] private int sortingOrder;
 
-    public bool CanCraft()
+    public bool CanCraft() => !AtMaxStack() && FufillsIngredientRequirements() && FufillsItemRequirements();
+
+    public bool AtMaxStack()
+    {
+        if (result != null && !result.UnlimitedStackSize && Inventory.Instance.GetItemAmount(result) >= result.MaxStackSize)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public bool FufillsIngredientRequirements()
     {
         Inventory inv = Inventory.Instance;
-
-        if (result != null && !result.UnlimitedStackSize && inv.GetItemAmount(result) >= result.MaxStackSize)
-        {
-            return false;
-        }
-
         // Fufill every ingredient requirement
         foreach (var ingredient in ingredients)
         {
@@ -42,13 +47,16 @@ public class Blueprint : ScriptableObject
                 return false;
             }
         }
+        return true;
+    }
 
-        // Fufill every item requirement
+    public bool FufillsItemRequirements()
+    {
         if (ItemRequirements != null)
         {
             foreach (var item in itemRequirements)
             {
-                if (!inv.HasItem(item))
+                if (!Inventory.Instance.HasItem(item))
                 {
                     return false;
                 }

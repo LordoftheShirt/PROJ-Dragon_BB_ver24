@@ -45,7 +45,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   startingItems: []
-  blueprintsUnlocked:
-  - {fileID: 11400000, guid: da4c0846a62a85e4a81f34e9b603b5e7, type: 2}
-  - {fileID: 11400000, guid: 198f58c0930dd7c44a36491461fe13bc, type: 2}
-  - {fileID: 11400000, guid: 33d36fafd301c9e4d91187e90e41f7ec, type: 2}
+  blueprintsLocked:
+  - {fileID: 11400000, guid: 41fadfbbfa11e344bb67bd60ac3e8356, type: 2}
+  - {fileID: 11400000, guid: 80025b1692f4e4f4ebb76960ac77c054, type: 2}
+  - {fileID: 11400000, guid: 594582ff7f9e57c41af3bdc03a8d3186, type: 2}
+  - {fileID: 11400000, guid: e3c0e5ddba8ab5540ab2ec286bf69645, type: 2}
+  - {fileID: 11400000, guid: c40ebfb07ca38704e932b41a5295d1aa, type: 2}
+  - {fileID: 11400000, guid: 3f23b710d3c7ddf40a6ebed8559c178b, type: 2}

@@ -1,11 +1,13 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class CraftingUIInspector : MonoBehaviour
 {
+    public Action OnCraft { get; set; }
+
     public Button CraftButton => craftButton;
 
     [SerializeField] private GameObject noBlueprintView;
@@ -13,25 +15,31 @@ public class CraftingUIInspector : MonoBehaviour
 
     [Space]
     [SerializeField] private Image icon;
+    [SerializeField] private GameObject questionMarkIcon;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text descriptionText;
     //[SerializeField] private TMP_Text requirementsText;
     [SerializeField] private TMP_Text amountText;
+    private string _amountTextFormat;
 
     [Space]
     [SerializeField] private CraftingUIRequirement requirementTemplate;
     [SerializeField] private Button craftButton;
+    [SerializeField] private TMP_Text craftButtonText;
 
     private List<CraftingUIRequirement> _requirements = new();
     private Blueprint _currentBlueprint;
+    private bool _unknown;
 
     private void Awake()
     {
+        _amountTextFormat = amountText.text;
         requirementTemplate.gameObject.SetActive(false);
     }
 
-    public void SelectBlueprint(Blueprint blueprint, bool forced = false)
+    public void SelectBlueprint(CraftingUIBlueprint blueprintUI, bool forced = false)
     {
+        Blueprint blueprint = blueprintUI == null ? null : blueprintUI.Blueprint;
         if (!forced && blueprint == _currentBlueprint) return;
 
         foreach (var requirement in _requirements)
@@ -49,13 +57,30 @@ public class CraftingUIInspector : MonoBehaviour
             return;
         }
 
+        _unknown = blueprintUI.State == CraftingUIBlueprint.UIState.Unknown;
+
         noBlueprintView.SetActive(false);
         normalView.SetActive(true);
         
         Item item = blueprint.Result;
-        icon.sprite = item == null ? null : item.Icon;
-        nameText.text = item == null ? blueprint.name : item.Name;
-        descriptionText.text = item == null ? "<MISSING DESCRIPTION>" : item.Description;
+
+        if (_unknown)
+        {
+            icon.gameObject.SetActive(false);
+            questionMarkIcon.SetActive(true);
+
+            nameText.text = "Unknown blueprint";
+            descriptionText.text = "Explore the wilderness to recover this blueprint and reveal its recipe";
+        }
+        else
+        {
+            icon.gameObject.SetActive(true);
+            questionMarkIcon.SetActive(false);
+
+            icon.sprite = item == null ? null : item.Icon;
+            nameText.text = item == null ? blueprint.name : item.Name;
+            descriptionText.text = item == null ? "<MISSING DESCRIPTION>" : item.Description;
+        }
 
         CraftingUIRequirement CreateRequirement()
         {
@@ -67,27 +92,44 @@ public class CraftingUIInspector : MonoBehaviour
             return requirement;
         }
 
-        foreach (var pair in blueprint.Ingredients)
-        {
-            var requirement = CreateRequirement();
-
-            ResourceType type = pair.Type;
-            requirement.Name = type.GetDisplayString(pair.Amount != 1);
-            requirement.Type = type;
-            requirement.Icon = EnumStyle.GetResourceIcon(type);
-            requirement.RequiredAmount = pair.Amount;
-        }
-
         if (blueprint.ItemRequirements != null)
         {
             foreach (var itemRequirement in blueprint.ItemRequirements)
             {
                 var requirement = CreateRequirement();
 
-                requirement.Name = itemRequirement.Name;
-                requirement.Item = itemRequirement;
-                requirement.Icon = itemRequirement.Icon;
+                requirement.Unknown = _unknown;
                 requirement.RequiredAmount = 1;
+                if (_unknown)
+                {
+                    requirement.Name = "???";
+                }
+                else
+                {
+                    requirement.Name = itemRequirement.Name;
+                    requirement.Item = itemRequirement;
+                    requirement.Icon = itemRequirement.Icon;
+                }
+            }
+        }
+
+        foreach (var pair in blueprint.Ingredients)
+        {
+            var requirement = CreateRequirement();
+
+            ResourceType type = pair.Type;
+            requirement.Unknown = _unknown;
+
+            if (_unknown)
+            {
+                requirement.Name = "???";
+            }
+            else
+            {
+                requirement.Name = type.GetDisplayString(pair.Amount != 1);
+                requirement.Type = type;
+                requirement.Icon = EnumStyle.GetResourceIcon(type);
+                requirement.RequiredAmount = pair.Amount;
             }
         }
 
@@ -112,6 +154,8 @@ public class CraftingUIInspector : MonoBehaviour
         UpdateInteractable();
 
         if (UIHighlighter.UsingNavigation) craftButton.Select();
+
+        OnCraft?.Invoke();
     }
 
     private void UpdateInteractable()
@@ -148,8 +192,53 @@ public class CraftingUIInspector : MonoBehaviour
         }
 
         Item result = _currentBlueprint.Result;
-        amountText.text = result == null || result.UnlimitedStackSize ? "" : $"You have:\n{inv.GetItemAmount(result)}/{result.MaxStackSize}";
 
-        craftButton.interactable = _currentBlueprint.CanCraft();
+        if (result == null || result.UnlimitedStackSize)
+        {
+            amountText.gameObject.SetActive(false);
+        }
+        else
+        {
+            amountText.gameObject.SetActive(true);
+            amountText.text = string.Format(_amountTextFormat, inv.GetItemAmount(result), result.MaxStackSize);
+        }
+        
+        // Set craft button
+        if (_unknown)
+        {
+            craftButton.interactable = false;
+            craftButtonText.text = "Blueprint missing";
+        }
+        else
+        {
+            bool atMaxStack = _currentBlueprint.AtMaxStack();
+            bool isConsumable = _currentBlueprint.Result != null && _currentBlueprint.Result.Consumable;
+            bool fufillsIngredientRequirements = _currentBlueprint.FufillsIngredientRequirements();
+            bool fufillsItemRequirements = _currentBlueprint.FufillsItemRequirements();
+            bool canCraft = !atMaxStack && fufillsIngredientRequirements && fufillsItemRequirements;
+
+            craftButton.interactable = canCraft;
+
+            if (canCraft)
+            {
+                craftButtonText.text = "Craft!";
+            }
+            else if (isConsumable && atMaxStack)
+            {
+                craftButtonText.text = "Capacity reached";
+            }
+            else if (!fufillsItemRequirements)
+            {
+                craftButtonText.text = "Prerequisite required";
+            }
+            else if (!fufillsIngredientRequirements)
+            {
+                craftButtonText.text = "Insufficient resources";
+            }
+            else
+            {
+                craftButtonText.text = "Cannot craft";
+            }
+        }
     }
 }

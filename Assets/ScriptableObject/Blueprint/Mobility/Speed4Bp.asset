@@ -20,7 +20,7 @@ MonoBehaviour:
   - type: 3
     amount: 10
   - type: 4
-    amount: 5
+    amount: 7
   - type: 5
     amount: 1
   itemRequirements:
