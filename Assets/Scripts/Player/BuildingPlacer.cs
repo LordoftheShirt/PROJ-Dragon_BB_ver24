@@ -42,11 +42,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
     private float holdToPlaceSec = 1f;
     
     private InputAction confirmBuildAction;
-    /* Input handling has been moved to Hotbar script
-    private InputAction placeFireKitAction;
-    private InputAction placeTentAction;
-    private InputAction placeFlagAction;
-    */
     private InputAction cancelBuildAction;
 
     private bool isHoldingBuild = false;
@@ -64,12 +59,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
         base.Awake();
 
         confirmBuildAction = InputSystem.actions["Confirm"];
-
-        /* Input handling has been moved to Hotbar script
-        placeFireKitAction = InputSystem.actions["Place Fire"];
-        placeTentAction = InputSystem.actions["Place Tent"];
-        placeFlagAction = InputSystem.actions["Place Flag"];
-        */
 
         cancelBuildAction = InputSystem.actions["Cancel Build"];
 
@@ -157,17 +146,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
         }
     }
 
-    /*
-    // Place the flag instantly.
-    public void PlaceFlag()
-    {
-        RemoveGhost();
-
-        if (PlaceBuild(flagPrefab, Consumables.GetCurrentFlags()) != null)
-            Consumables.UseFlag();
-    }
-    */
-
     // Flag has a ghost but is placed down instantly and doesn't need to be held down unlike the other builds
     public void SetGhostToFlag()
     {
@@ -197,7 +175,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
             Ray placementRange = new Ray(builderSource.position, builderSource.forward);
 
             // CURRENT BUG 1: must prevent the ghost mesh from clipping into walls.
-            // CURRENT BUG 2: must prevent object stacking (need a way to tell "whatIsGround"); this is a problem for the placeBuild() function as well.
             if (Physics.Raycast(placementRange, out RaycastHit hitinfo, buildRange))
             {
                 float surfaceAngle = Vector3.Angle(Vector3.up, hitinfo.normal);
@@ -377,14 +354,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
 
     private void OnEnable()
     {
-        /* Input handling has been moved to Hotbar script
-        placeFlagAction.performed += OnPlaceFlagKey;
-
-        placeFireKitAction.performed += OnPlaceFireKitKey;
-
-        placeTentAction.performed += (context) => UpdateCurrentGhost(tentGhostPrefab, Consumables.GetCurrentTents());
-        */
-
         confirmBuildAction.started += OnConfirmBuild;
         confirmBuildAction.canceled += OnConfirmBuild;
 
@@ -393,13 +362,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
 
     private void OnDisable()
     {
-        /* Input handling has been moved to Hotbar script
-        placeFlagAction.performed -= OnPlaceFlagKey;
-
-        placeFireKitAction.performed -= OnPlaceFireKitKey;
-
-        placeTentAction.performed -= (context) => UpdateCurrentGhost(tentGhostPrefab, Consumables.GetCurrentTents());
-        */
         confirmBuildAction.started += OnConfirmBuild;
         confirmBuildAction.canceled += OnConfirmBuild;
 
