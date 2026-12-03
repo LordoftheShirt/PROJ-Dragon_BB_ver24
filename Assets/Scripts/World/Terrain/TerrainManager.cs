@@ -4,16 +4,8 @@ using System.Collections;
 
 public class TerrainManager : MonoBehaviour
 {
-
     //the script which manages all of the terrain generation
 
-    //places the house on the correct position
-    //places the research station
-    //places the POIs
-
-    public bool placePOIANDRESOURCES = false;
-
-    
     private ChunkHandler chunkHandler;
     private BiomeHandler biomeHandler;
     private ResourceHandler resourceHandler;
@@ -50,18 +42,12 @@ public class TerrainManager : MonoBehaviour
 
         InitTerrainGeneration();
     }
-    private void Update()
-    {
-        if(placePOIANDRESOURCES)
-        {
-
-        }
-    }
 
     //initializes all values and things needed for all terrain generations this session
     private void InitTerrainGeneration()
     {
         biomeHandler.InitBiomeBlendingMatrix();
+        terrainSize = chunkCount * chunkSize;
         PlaceInvisibleWalls();
         PickResearchStationPosition();
     }
@@ -122,7 +108,9 @@ public class TerrainManager : MonoBehaviour
         //place fixed structures
         PlaceResearchStation();
         PlaceHouse();
-        placePOIANDRESOURCES = false;
+
+        //TEMPORARY SOLUTION for player falling through the terrain
+        ReferenceManager.Instance.gameManager.ResetPlayer();
     }
 
     private void CentreTerrain()
