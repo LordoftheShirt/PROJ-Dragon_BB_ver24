@@ -1,0 +1,195 @@
+using UnityEngine;
+using System;
+
+public class ResourceHandler : MonoBehaviour
+{
+    //FOR RESOURCES
+    private ResourceClusterSpawner resourceClusterSpawner;
+    private TerrainInfo terrainInfo;
+
+    //FOR POINTS OF INTEREST
+    [SerializeField]
+    GameObject POI;
+    int poiRange = 200;
+    int poiVariation = 20;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+
+    public void Init(TerrainInfo terrainInfo)
+    {
+        resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
+        this.terrainInfo = terrainInfo;
+        //apply seed
+        UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
+    }
+
+    int GetWeightedResource(Biome b)
+    {
+        int maxChance = b.GetTotal();
+        int rand = UnityEngine.Random.Range(0, maxChance);
+
+        if (rand < b.chanceForScrapMetal)
+        {
+            return 0;
+        }
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks)
+        {
+            return 1;
+        }
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric)
+        {
+            return 2;
+        }
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets)
+        {
+            return 3;
+        }
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets + b.chanceForElectronics)
+        {
+            return 4;
+        }
+        else if (rand < b.chanceForScrapMetal + b.chanceForPlanks + b.chanceForFabric + b.chanceForMagnets + b.chanceForElectronics + b.chanceForThermalCrystals)
+        {
+            return 5;
+        }
+        return -1;
+    }
+
+    public void PlaceResources()
+    {
+        if (resourceClusterSpawner == null)
+        {
+            Debug.LogError("resourceClusterSpawner on " + this.name + " is unnassigned, put the resourceclusterspawner-script on the terrain gameobject!");
+            return;
+        }
+
+        //Destroy(resourceContainer);
+        //resourceContainer = new GameObject("Resource Container");
+
+        EnsureCriticalResourcesNearCentre();
+
+
+        //go through the biome origin points
+        foreach (Vector2Int pos in terrainInfo.PointPositions)
+        {
+            //create an array with the resource types that should be spawned at the current point
+            int amountOfResourceClustersToSpawn = UnityEngine.Random.Range(1, 3);
+            ResourceType[] resourcesToSpawn = new ResourceType[amountOfResourceClustersToSpawn];
+
+
+            int i = (terrainInfo.TerrainSize * pos.y) + pos.x;
+            Vector3 vecPos = new Vector3(pos.x - terrainInfo.TerrainSize / 2, 0, pos.y - terrainInfo.TerrainSize / 2);
+            for (int j = 0; j < amountOfResourceClustersToSpawn; j++)
+            {
+                int resource = -1;
+
+                Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
+                resource = GetWeightedResource(biome);
+
+                if (resource == -1) //SENTINEL
+                { continue; }
+
+                resourcesToSpawn[j] = (ResourceType)resource;
+            }
+            resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(resourcesToSpawn, vecPos, transform);
+        }
+    }
+
+    private void EnsureCriticalResourcesNearCentre()
+    {
+        ResourceType[] criticalResourcesToSpawn = new ResourceType[2];
+        criticalResourcesToSpawn[0] = ResourceType.Wood;
+        criticalResourcesToSpawn[1] = ResourceType.Wood;
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(20, 20, 10), transform);
+
+        criticalResourcesToSpawn[0] = ResourceType.Scrap;
+        criticalResourcesToSpawn[1] = ResourceType.Scrap;
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-20, 20, -10), transform);
+
+        criticalResourcesToSpawn = new ResourceType[1];
+        criticalResourcesToSpawn[0] = ResourceType.Fabric;
+        resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-75, 75, -10), transform);
+    }
+
+
+
+    public void PlacePointsOfInterest()
+    {
+        float randomAngle = 0;
+        int range = 0;
+        Blueprint blueprint = null;
+
+        //place poi in outer biome circles
+        for (int i = 3; i < 9; i++)
+        {
+            if (i % 3 == 0)
+            {
+                range += poiRange;
+                randomAngle = UnityEngine.Random.value * 6.28f;
+                //blueprint = //something depending on i%3
+                //if player already has unlocked this bp, keep bp as null, so the player gets an item instead
+            }
+            else
+            {
+                //add 120 degrees in radians, so the poi's are regularly spaced
+                randomAngle += ((2 * Mathf.PI) / 3);
+            }
+
+            // determine position
+            float cX = Mathf.Sin(randomAngle);
+            float cZ = Mathf.Cos(randomAngle);
+
+            Vector2 direction = new Vector2(cX, cZ);
+
+            direction *= UnityEngine.Random.Range(range, range + poiVariation);
+            CreatePOI(direction, blueprint);
+        }
+
+        //specific code to place a singular poi in the first biome
+        float x = Mathf.Sin(randomAngle);
+        float z = Mathf.Cos(randomAngle);
+
+        Vector2 dir = new Vector2(x, z);
+
+        dir *= UnityEngine.Random.Range(poiRange / 2, poiRange / 2 + poiVariation);
+        CreatePOI(dir, null);
+    }
+
+    private void CreatePOI(Vector3 dir, Blueprint bp)
+    {
+        Tuple<Vector3, Transform> hit = RaycastForHeightPos(new Vector3(dir.x, 200, dir.y));
+        Vector3 pos = hit.Item1;
+        GameObject obj = Instantiate(POI, pos, transform.rotation, hit.Item2);
+        POIChest script = obj.GetComponent<POIChest>();
+
+        if (bp != null)
+            script.SetBlueprint(bp);
+        else
+            script.SetItem(script.possibleItems[UnityEngine.Random.Range(0, script.possibleItems.Length - 1)]);
+
+    }
+
+
+    private Tuple<Vector3, Transform> RaycastForHeightPos(Vector3 pos)
+    {
+        Tuple<Vector3, Transform> result = null;
+        int layer_mask = LayerMask.GetMask("Terrain");
+        //Raycast(Vector3 origin, Vector3 direction, out RaycastHit hitInfo, float maxDistance, int layerMask)
+        if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 400, layer_mask))
+        {
+            result = new Tuple<Vector3, Transform>(hit.point, hit.transform);
+        }
+
+        return result;
+    }
+
+}
