@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class CraftingUIInspector : MonoBehaviour
@@ -109,6 +110,8 @@ public class CraftingUIInspector : MonoBehaviour
         inv.AddItem(_currentBlueprint.Result, _currentBlueprint.ResultAmount);
 
         UpdateInteractable();
+
+        if (UIHighlighter.UsingNavigation) craftButton.Select();
     }
 
     private void UpdateInteractable()
