@@ -1,7 +1,7 @@
 using Unity.Mathematics;
 using UnityEngine;
 
-
+// menial comment to modify file and possibly get it pushable to main
 public enum NoiseType
 {
     None,

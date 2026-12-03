@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// menial comment to modify file and possibly get it pushable to main
 public class SeedManager : MonoBehaviour
 {
     [SerializeField]

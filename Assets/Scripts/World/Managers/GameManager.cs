@@ -4,6 +4,7 @@ using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// menial comment to modify file and possibly get it pushable to main
 public class GameManager : MonoBehaviour
 {
     public static int DayNumber { get; private set; } = 1;

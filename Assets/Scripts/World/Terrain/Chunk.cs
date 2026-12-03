@@ -2,6 +2,7 @@ using TreeEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+// menial comment to modify file and possibly get it pushable to main
 public class Chunk : MonoBehaviour
 {
     //position in chunk grid
