@@ -84,6 +84,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f21532e9075025d41a52ad43d67de9f7, type: 2}
     - target: {fileID: 919132149155446097, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
       propertyPath: m_Name
       value: Tent
@@ -95,6 +99,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4594182958283911531}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 762828240961022470}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4013780938470589746}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1446151165626448714}
   m_SourcePrefab: {fileID: 100100000, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
 --- !u!4 &3532397108068811520 stripped
 Transform:
@@ -127,4 +140,48 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: -2989305052099074096, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
+  m_Mesh: {fileID: 8385836491182413749, guid: d906b0d44c67e014191c8b4ddfcb871e, type: 3}
+--- !u!114 &762828240961022470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4201375598334925242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de9feacc84c0ddd42a9e939b8301bf27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tent
+  usedMesh: {fileID: 5764103728790990779, guid: 94d60eea62f64b54f80b2259a1b886a9, type: 3}
+--- !u!114 &4013780938470589746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4201375598334925242}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 658498da2c818c145844096baf63cb0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: QuickOutline::QuickOutline.Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 10
+  widthDependsOnDistance: 0
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &1446151165626448714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4201375598334925242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cee25b0ebb642624fbc8dd3c1e8764d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquashAndStretch
