@@ -12,14 +12,9 @@ public class ResourceNode : MonoBehaviour, IInteractable
     private int resourceAmount = 100;
     private ResourceType resourceType;
 
-    private void Start()
+    private void Awake()
     {
         ReferenceManager.Instance.mapManager.AddMapObject(gameObject);
-    }
-
-    private void OnDestroy()
-    {
-        //ReferenceManager.Instance.mapManager.RemoveMapObject(gameObject);
     }
 
     public void SetResourceType(ResourceType newResourceType, int newResourceAmount)

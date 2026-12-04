@@ -48,7 +48,7 @@ public class MiniMapManager : MonoBehaviour
         if(ReferenceManager.Instance.playerCameraRoot)
             playerCamera = ReferenceManager.Instance.playerCameraRoot;
         else
-            Debug.LogError("Player camera root is not assigned in ReferenceManager.");
+            Debug.LogWarning("Player camera root is not assigned in ReferenceManager.");
     }
 
     private void OnItemChanged(Item item, int count, int change)
@@ -110,7 +110,6 @@ public class MiniMapManager : MonoBehaviour
         ClearMapOfObjects();
         Instantiate(cabbinTokenPrefab, playerMap.position, playerMap.rotation, playerMap);
 
-
         foreach (GameObject mapObject in mapObjects)
         {
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.1f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
@@ -120,6 +119,7 @@ public class MiniMapManager : MonoBehaviour
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
                 Instantiate(mapObjectTokenPrefabs[(int)node.GetResourceType()], mapObjectPosition, playerMap.rotation, playerMap);
         }
+
         ViewMap(false);
         mapObjects.Clear();
     }
@@ -156,7 +156,7 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    public void AddMapObject(GameObject mapObject) { if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
+    public void AddMapObject(GameObject mapObject) {if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
 
     public void RemoveMapObject(GameObject mapObject)
     {
