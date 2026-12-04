@@ -14,6 +14,7 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public PlayerMeter playerMeter;
     public Transform playerCameraRoot;
     public SleepNewWorld sleepNewWorld;
+    public SleepAnimation sleepAnimation;
 
     public GameManager gameManager;
     public GameObject cabbin;
