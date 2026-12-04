@@ -35,7 +35,7 @@ public class WarmthEmitter : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             warmthMeter = other.gameObject.GetComponent<PlayerMeter>();
-            warmthMeter.isFreezing = false;
+            warmthMeter.IsFreezing = false;
         }
     }
 
@@ -43,7 +43,7 @@ public class WarmthEmitter : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            warmthMeter.isFreezing = true;
+            warmthMeter.IsFreezing = true;
             warmthMeter = null;
         }
     }

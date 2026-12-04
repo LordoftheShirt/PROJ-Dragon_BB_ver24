@@ -1,4 +1,5 @@
 using DebugTools;
+using FMODUnity;
 using StarterAssets;
 using System;
 using UnityEngine;
@@ -6,7 +7,6 @@ using UnityEngine.Rendering;
 
 public class PlayerMeter : MonoBehaviour
 {
-    public bool isFreezing { get; set; } = true;
     public static bool GodMode { get; set; } = false;
 
     private float maxWarmth = 100f;
@@ -15,12 +15,13 @@ public class PlayerMeter : MonoBehaviour
     private float currentHealth;
 
     private float coldDamageTimer = 0;
+    private float maxDamageWeightTimer = 0;
     private float healthAtTickStart;
     private float healthAfterTick;
 
 
     [Header("Health loss with each tick  - MAX HP: 100")]
-    [SerializeField] private float HealthDecayRate =10f;
+    [SerializeField] private float HealthDecayRate = 10f;
 
     [Header("Freeze Tick rate (seconds)")]
     [SerializeField] private float coldDamageInterval = 1f;
@@ -39,28 +40,62 @@ public class PlayerMeter : MonoBehaviour
     [SerializeField] private Volume heatEffect;
     [SerializeField] private AnimationCurve effectRate;
 
-    [Header("Vignette Settings")]
+    [Header("Heat Vignette")]
     [SerializeField] private float heatWeightRestValue = 0.8f;
     [SerializeField] private float heatPeakWeight = 1.0f;
-    private float lastFreezeBarPercent = 0.15f;
-    private float lastFreezeFreezeBarWeight = 1.0f;
-    private float midFreezeBarPercent = 0.35f;
-    private float midFreezeFreezeBarWeight = 0.7f;
-    private float firstFreezeBarPercent = 0.5f;
-    private float firstFreezeFreezeBarWeight = 0.45f;
-    private float damageWeightRestValue = 0.8f;
-    private float damagePeakWeight = 1.0f;
 
-    [Header("Transition Speeds")]
+    [Header("Freeze Vignette")]
+    [SerializeField] private float lastFreezeBarPercent = 0.15f;
+    [SerializeField] private float lastFreezeFreezeBarWeight = 1.0f;
+    [SerializeField] private float midFreezeBarPercent = 0.35f;
+    [SerializeField] private float midFreezeFreezeBarWeight = 0.7f;
+    [SerializeField] private float firstFreezeBarPercent = 0.5f;
+    [SerializeField] private float firstFreezeFreezeBarWeight = 0.45f;
+    private float previousFreezeWeight = 1;
+
+    [Header("Damage Vignette")]
+    [SerializeField] private float damagePeakWeight = 1.0f;
+    [SerializeField] private float damageBarPercent = 0.25f;
+    [SerializeField] private float damageWeightRestValue = 0.8f;
+    [SerializeField] private float maxDamageVignetteInterval = 0.2f;
+
+
+    [Header("Vignette Transition Speeds")]
     [SerializeField] private float heatBuildupSpeed = 2.5f;
     [SerializeField] private float heatDecaySpeed = 0.8f;
-    private float freezeDecaySpeed = 2.5f;
-    private float freezeBuildupSpeed = 0.8f;
+    [SerializeField] private float freezeBuildupSpeed = 0.8f;
+    [SerializeField] private float freezeDecaySpeed = 2.5f;
+    [SerializeField] private float damageBuildupSpeed = 4f;
+    [SerializeField] private float damageDecaySpeed = 2f;
 
     private float freezeCurrentLinearWeight = 0f;
     private float heatCurrentLinearWeight = 0f;
+    private float damageCurrentLinearWeight = 0f;
     private float previousWarmth = 0f;
 
+    [Header("SFX - har skapat metoder för deras oneshot logik at placeras in i, och så borde det funka.")]
+    [SerializeField] private EventReference damageSFX;
+    [SerializeField] private EventReference walkedIntoHeatZoneSFX;
+    [SerializeField] private EventReference freezingLittleSFX;
+    [SerializeField] private EventReference freezingSomeSFX;
+    [SerializeField] private EventReference freezingCriticalSFX;
+
+    public event Action<bool> OnStoppedFreezing;
+
+    private bool isFreezing = true;
+    public bool IsFreezing
+    {
+        get => isFreezing;
+        set
+        {
+            if (isFreezing != value)
+            {
+                isFreezing = value;
+                OnStoppedFreezing?.Invoke(isFreezing);
+            }
+        }
+
+    }
     private float playerFallSpeed = 0;
     private bool WasGrounded = true;
     private float minFloorNormalY = 0.7f;
@@ -114,7 +149,7 @@ public class PlayerMeter : MonoBehaviour
         if (freezingEffect != null)
             UpdateFreezeVignette(isWarming);
 
-        if(damageEffect != null && 1 == 2)
+        if(damageEffect != null)
             UpdateHealthVignette();
 
         previousWarmth = currentWarmth;
@@ -151,21 +186,30 @@ public class PlayerMeter : MonoBehaviour
     {
         float targetWeight = 0f;
 
-        if (currentHealth <= 0.05f)
+        
+        if (maxDamageWeightTimer > 0)
         {
-            // Fully damaged: sink to and hold at rest value.
-            targetWeight = damageWeightRestValue;
-        }
-        else if (currentHealth < maxHealth)
-        {
-            // Health is actively decreasing.
             targetWeight = damagePeakWeight;
-        }
+            maxDamageWeightTimer -= Time.fixedDeltaTime;
+        } 
+        else if (currentHealth <= maxHealth * damageBarPercent)
+        {
+            targetWeight = damageWeightRestValue;
+        } 
         else
         {
-            // Not damaging and above min threshold: decrease
-            targetWeight = 0f;
+            targetWeight = 0;
         }
+
+
+        float activeSpeed = (targetWeight > damageCurrentLinearWeight) ? damageBuildupSpeed : damageDecaySpeed;
+
+        damageCurrentLinearWeight = Mathf.MoveTowards(damageCurrentLinearWeight, targetWeight, activeSpeed * Time.fixedDeltaTime);
+
+        damageEffect.weight = effectRate.Evaluate(damageCurrentLinearWeight);
+        
+
+
     }
 
     private void UpdateFreezeVignette(bool isWarming)
@@ -203,9 +247,11 @@ public class PlayerMeter : MonoBehaviour
         freezeCurrentLinearWeight = Mathf.MoveTowards(freezeCurrentLinearWeight, targetWeight, activeSpeed * Time.fixedDeltaTime);
 
         freezingEffect.weight = effectRate.Evaluate(freezeCurrentLinearWeight);
+
+        PlayFreezingSFX(targetWeight);
     }
 
-    public void ManageFallDamage()
+    private void ManageFallDamage()
     {
         bool IsGrounded = _firstPersonController.Grounded;
 
@@ -226,6 +272,7 @@ public class PlayerMeter : MonoBehaviour
                         int finalDamage = Mathf.RoundToInt(excessSpeed * fallDamageMultiplier);
 
                         TakeDamage(finalDamage);
+                        PlayDamageSFX();
 
                         Debug.Log($"FALL DAMAGE: {finalDamage} (Impact Speed: {impactSpeed:F1})");
                     }
@@ -239,8 +286,11 @@ public class PlayerMeter : MonoBehaviour
         playerFallSpeed = _firstPersonController.VerticalVelocity;
     }
 
+    // only used for fall damage atm; wouldn't have fit with Decay.
     public void TakeDamage(float damage)
     {
+        maxDamageWeightTimer = maxDamageVignetteInterval;
+
         if (GodMode) return;
 
         currentHealth -= damage;
@@ -275,6 +325,9 @@ public class PlayerMeter : MonoBehaviour
 
             if (coldDamageTimer <= 0)
             {
+                maxDamageWeightTimer = maxDamageVignetteInterval;
+                PlayDamageSFX();
+
                 coldDamageTimer = coldDamageInterval; // Reset the timer
 
                 healthAtTickStart = currentHealth;
@@ -312,6 +365,8 @@ public class PlayerMeter : MonoBehaviour
     public void Die()
     {
         if (GodMode || respawning) return;
+
+        maxDamageWeightTimer = 99;
         respawning = true;
         ReferenceManager.Instance.sleepNewWorld.HomeSleep();
         ReferenceManager.Instance.gameManager.ResetTemporaryResources();
@@ -336,5 +391,64 @@ public class PlayerMeter : MonoBehaviour
     {
         GodMode = !GodMode;
         Debug.Log("Turned GodMode " + (GodMode ? "on" : "off"));
+    }
+
+
+    private void OnEnable()
+    {
+        OnStoppedFreezing += PlayHeatSFX;
+    }
+
+    private void OnDisable()
+    {
+        OnStoppedFreezing -= PlayHeatSFX;
+    }
+
+    private void PlayDamageSFX()
+    {
+        if (currentHealth > 0)
+        {
+            // damageSFX oneshot; kallas både vid fall damage och vid cold damage.
+        }
+        else
+        {
+            // die?
+        }
+    }
+
+    private void PlayHeatSFX(bool freezeBarMoving)
+    {
+        //Debug.Log("PlayHeatSFX called with freezeBarMoving: " + freezeBarMoving);
+        if (!freezeBarMoving)
+        {
+            // oneshot: just walked into a heat radius, and is being warmed up. Kallas via event varje gång isFreezing bool ändras.
+        }
+    }
+
+    private void PlayFreezingSFX(float currentFreezeThreshold)
+    {
+        if (currentFreezeThreshold == firstFreezeFreezeBarWeight && previousFreezeWeight != firstFreezeFreezeBarWeight && previousFreezeWeight == 0)
+        {
+            Debug.Log("FreezingLittle");
+
+            //freezingLittleSFX
+            // oneshot: just entered the first freeze bar threshold. The Player is freezing a little bit, but is not in danger.
+        } 
+        else if (currentFreezeThreshold == midFreezeFreezeBarWeight && previousFreezeWeight != midFreezeFreezeBarWeight && previousFreezeWeight == firstFreezeFreezeBarWeight)
+        {
+            Debug.Log("FreezingSome");
+
+            //freezingSomeSFX
+            // oneshot: just entered the second freeze bar threshold. The Player is freezing, and is in danger.
+        }
+        else if (currentFreezeThreshold == lastFreezeFreezeBarWeight && previousFreezeWeight != lastFreezeFreezeBarWeight && previousFreezeWeight == midFreezeFreezeBarWeight)
+        {
+            Debug.Log("FreezingCritical");
+
+            //freezingCriticalSFX
+            // oneshot: just entered the final freeze bar threshold. The Player is freezing, and is in critical danger; mere seconds away from taking damage.
+        }
+
+        previousFreezeWeight = currentFreezeThreshold;
     }
 }
