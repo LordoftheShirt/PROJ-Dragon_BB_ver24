@@ -5,7 +5,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class PlayerMeter : MonoBehaviour
+public class PlayerMeter : Singleton<PlayerMeter>
 {
     public static bool GodMode { get; set; } = false;
 
@@ -52,6 +52,11 @@ public class PlayerMeter : MonoBehaviour
     [SerializeField] private float firstFreezeBarPercent = 0.5f;
     [SerializeField] private float firstFreezeFreezeBarWeight = 0.45f;
     private float previousFreezeWeight = 1;
+
+    public float LastFreezePercent => lastFreezeBarPercent;
+    public float MidFreezePercent => midFreezeBarPercent;
+    public float FirstFreezePercent => firstFreezeBarPercent;
+    public float DamagePercent => damageBarPercent;
 
     [Header("Damage Vignette")]
     [SerializeField] private float damagePeakWeight = 1.0f;
