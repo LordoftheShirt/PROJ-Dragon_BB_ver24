@@ -217,6 +217,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceHandler
   POI: {fileID: 2029477168497589526, guid: 28b1a74ccf6d4b647a966010720641e1, type: 3}
+  lockedBlueprints:
+  - {fileID: 11400000, guid: 2992f0afcee6c1744bd4fccf8b54a66f, type: 2}
+  - {fileID: 11400000, guid: c40ebfb07ca38704e932b41a5295d1aa, type: 2}
+  - {fileID: 11400000, guid: 594582ff7f9e57c41af3bdc03a8d3186, type: 2}
+  - {fileID: 11400000, guid: 3f23b710d3c7ddf40a6ebed8559c178b, type: 2}
+  - {fileID: 11400000, guid: 80025b1692f4e4f4ebb76960ac77c054, type: 2}
+  - {fileID: 11400000, guid: e3c0e5ddba8ab5540ab2ec286bf69645, type: 2}
+  - {fileID: 11400000, guid: 41fadfbbfa11e344bb67bd60ac3e8356, type: 2}
+  poiRange: 50
+  poiVariation: 20
 --- !u!114 &182051275
 MonoBehaviour:
   m_ObjectHideFlags: 0

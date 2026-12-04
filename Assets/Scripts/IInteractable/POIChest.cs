@@ -1,10 +1,14 @@
 using DG.Tweening;
+using QuickOutline;
 using UnityEngine;
 
 public class POIChest : MonoBehaviour, IInteractable
 {
     [SerializeField] private Transform chestRoof;
     private bool hasInteracted = false;
+
+    [SerializeField] GameObject blueprintObject;
+    [SerializeField] GameObject itemObject;
 
     [SerializeField]
     public Item[] possibleItems;
@@ -14,11 +18,29 @@ public class POIChest : MonoBehaviour, IInteractable
     public void SetBlueprint(Blueprint blueprint)
     {
         this.blueprint = blueprint;
+        SetObject();
+
     }
 
     public void SetItem(Item item)
     {
         this.item = item;
+        SetObject();
+
+    }
+
+    private void SetObject()
+    {
+        GameObject obj = Instantiate(blueprint == null ? itemObject : blueprintObject, transform.position + new Vector3(0,0.3f,0), Quaternion.Euler(new Vector3(0,90,0)),transform);
+        PickupableObject po = obj.GetComponent<PickupableObject>();
+        po.item = item;
+        po.blueprint = blueprint;
+
+        if(item != null)
+        {
+            obj.GetComponent<MeshFilter>().sharedMesh = item.GetItemComponent<PickupableComponent>().Mesh;
+            obj.GetComponent<MeshCollider>().sharedMesh = item.GetItemComponent<PickupableComponent>().Mesh;
+        }
     }
 
 
@@ -30,6 +52,9 @@ public class POIChest : MonoBehaviour, IInteractable
             chestRoof.DOKill();
             chestRoof.DOLocalRotateQuaternion(Quaternion.Euler(-180, 0, 0), 1).SetEase(Ease.OutSine).SetUpdate(true);
 
+            DeActivate();
+
+            /*
             Inventory inv = Inventory.Instance;
 
             if(item != null)
@@ -38,7 +63,8 @@ public class POIChest : MonoBehaviour, IInteractable
             if(blueprint != null )
             {
                 //get blueprint
-            }
+                Inventory.BlueprintsUnlocked.Add(blueprint);
+            }*/
 
         }
     }
@@ -47,5 +73,12 @@ public class POIChest : MonoBehaviour, IInteractable
     public string GetDescription()
     {
         return "Open chest";
+    }
+
+    private void DeActivate()
+    {
+        gameObject.GetComponent<Outline>().OutlineMode = Outline.Mode.OutlineHidden;
+        gameObject.GetComponent<BoxCollider>().enabled = false;
+        Destroy(this);
     }
 }

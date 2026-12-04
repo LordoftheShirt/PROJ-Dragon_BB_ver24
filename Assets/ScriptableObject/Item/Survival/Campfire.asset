@@ -1,5 +1,22 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1188482690771376949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58e3db8485a004048a06220089508df0, type: 3}
+  m_Name: PickupableComponent
+  m_EditorClassIdentifier: Assembly-CSharp::PickupableComponent
+  expandedInEditor: 1
+  orderInEditor: 1
+  item: {fileID: 11400000}
+  disableOnStart: 0
+  mesh: {fileID: 7468015023165876698, guid: ceeea9beb0b9c5843915ebc84bd903c8, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21,6 +38,7 @@ MonoBehaviour:
   consumable: 1
   itemComponents:
   - {fileID: 8879471440412955595}
+  - {fileID: -1188482690771376949}
 --- !u!114 &8879471440412955595
 MonoBehaviour:
   m_ObjectHideFlags: 0
