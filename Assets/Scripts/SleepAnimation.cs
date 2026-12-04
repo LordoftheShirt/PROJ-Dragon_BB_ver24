@@ -1,3 +1,4 @@
+using StarterAssets;
 using System;
 using UnityEngine;
 
@@ -16,9 +17,16 @@ public class SleepAnimation : MonoBehaviour
     {
         if (sleeping) return;
 
-        OnSleepAction = action;
         //godmode on - so player cant die during the animation
         PlayerMeter.GodMode = true;
+        ReferenceManager.Instance.player.GetComponent<Interactor>().enabled = false;
+        ReferenceManager.Instance.player.GetComponent<FirstPersonController>().enabled = false;
+        ReferenceManager.Instance.player.GetComponent<CharacterController>().enabled = false;
+
+        OnSleepAction = action;
+
+        
+        
 
         sleepAnimationTime = 0;
         inAnimation = true;
@@ -48,6 +56,9 @@ public class SleepAnimation : MonoBehaviour
                 OnSleepAction();
                 //godmode off
                 PlayerMeter.GodMode = false;
+                ReferenceManager.Instance.player.GetComponent<CharacterController>().enabled = true;
+                ReferenceManager.Instance.player.GetComponent<FirstPersonController>().enabled = true;
+                ReferenceManager.Instance.player.GetComponent<Interactor>().enabled = true;
             }
         }
         else

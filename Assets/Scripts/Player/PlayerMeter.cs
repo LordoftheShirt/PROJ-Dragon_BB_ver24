@@ -373,7 +373,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
         maxDamageWeightTimer = 99;
         respawning = true;
-        ReferenceManager.Instance.sleepNewWorld.HomeSleep();
+        ReferenceManager.Instance.sleepAnimation.Sleep(ReferenceManager.Instance.gameManager.ResetWorld);
         ReferenceManager.Instance.gameManager.ResetTemporaryResources();
     }
 
