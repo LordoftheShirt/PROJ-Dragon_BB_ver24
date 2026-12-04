@@ -4,6 +4,9 @@ using System.Collections;
 
 public class TerrainManager : MonoBehaviour
 {
+
+    public bool chunkloading;
+
     //the script which manages all of the terrain generation
 
     private ChunkHandler chunkHandler;
@@ -32,6 +35,11 @@ public class TerrainManager : MonoBehaviour
     [SerializeField]
     private int researchStationSpawningMaxRadius = 250;
 
+
+    public TerrainInfo TerrainInfo
+    {  get { return terrainInfo; } }
+
+
     #region setup methods
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +49,15 @@ public class TerrainManager : MonoBehaviour
         resourceHandler = GetComponent<ResourceHandler>();
 
         InitTerrainGeneration();
+    }
+
+    private void Update()
+    {
+        if(chunkloading)
+        {
+            chunkHandler.DoChunkLoading = !chunkHandler.DoChunkLoading;
+            chunkloading = false;
+        }
     }
 
     //initializes all values and things needed for all terrain generations this session
