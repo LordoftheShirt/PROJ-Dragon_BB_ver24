@@ -5,6 +5,7 @@ using UnityEngine;
 public class ReferenceManager : Singleton<ReferenceManager>
 {
     public MiniMapManager mapManager;
+    public Material mapBiomeMaterial;
     public DayNightManager dayNightManager;
     public TerrainManager terrainManager;
     public SeedManager seedManager;
