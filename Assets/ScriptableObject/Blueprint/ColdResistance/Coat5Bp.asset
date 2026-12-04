@@ -15,15 +15,16 @@ MonoBehaviour:
   result: {fileID: 11400000, guid: 52a803d607bf19f4c96e082b0d359b6c, type: 2}
   resultAmount: 1
   category: 1
+  subCategory: 
   ingredients:
   - type: 2
-    amount: 20
+    amount: 15
   - type: 3
     amount: 5
   - type: 4
     amount: 3
   - type: 5
-    amount: 3
+    amount: 7
   itemRequirements:
   - {fileID: 11400000, guid: 453ac28a111f7644dbcda8f85bee2c3a, type: 2}
   sortingOrder: 20

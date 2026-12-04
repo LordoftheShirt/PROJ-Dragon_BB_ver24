@@ -4,15 +4,34 @@ using UnityEngine.UI;
 
 public class CraftingUIRequirement : MonoBehaviour
 {
+    public bool Unknown
+    {
+        get => _unknown;
+        set
+        {
+            _unknown = value;
+
+            icon.gameObject.SetActive(!value);
+            questionMarkIcon.SetActive(value);
+        }
+    }
+    private bool _unknown;
+
     [SerializeField] private Color defaultColor = Color.white;
     [SerializeField] private Color defaultBackgroundColor = Color.white;
 
     [Space]
     [SerializeField] private Color inactiveColor = Color.white;
     [SerializeField] private Color inactiveBackgroundColor = Color.white;
+    /*
+    [Space]
+    [SerializeField] private Color unknownColor = Color.white;
+    [SerializeField] private Color unknownBackgroundColor = Color.white;
+    */
 
     [Space]
     [SerializeField] private Image icon;
+    [SerializeField] private GameObject questionMarkIcon;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text countText;
     private string _countTextFormat = null;
@@ -52,11 +71,29 @@ public class CraftingUIRequirement : MonoBehaviour
     {
         if (_countTextFormat == null) _countTextFormat = countText.text;
 
-        Inventory inv = Inventory.Instance;
-        int count = Item != null ? inv.GetItemAmount(Item) : inv.GetResource(Type);
-        countText.text = string.Format(_countTextFormat, count, RequiredAmount);
+        if (Unknown)
+        {
+            countText.text = "???";
+            //SetColor(unknownColor, unknownBackgroundColor);
+            SetColor(EnumStyle.DisabledColor, EnumStyle.DisabledBackgroundColor);
+            check.SetActive(false);
+            return;
+        }
 
+        Inventory inv = Inventory.Instance;
+
+        int count = Item != null ? inv.GetItemAmount(Item) : inv.GetResource(Type);
         bool hasEnough = count >= RequiredAmount;
+
+        if (Item != null && RequiredAmount == 1)
+        {
+            countText.text = hasEnough ? "Crafted" : "Not Crafted";
+        }
+        else
+        {
+            countText.text = string.Format(_countTextFormat, count, RequiredAmount);
+        }
+
         check.SetActive(hasEnough);
         //x.SetActive(!hasEnough);
 

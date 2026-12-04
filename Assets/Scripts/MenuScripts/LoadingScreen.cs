@@ -7,12 +7,10 @@ public class LoadingScreen : MonoBehaviour
 {
     [SerializeField] private CanvasGroup lodingScreen;
 
-    private int sceneToLoad = 0;
     private float fadeTime = 1;
     private float fadeTimer = 0;
     private float alpha;
-    private bool fadeIn;
-    private bool fadeing;
+    private bool fadeIn, fadeing;
 
 
     private void FixedUpdate()

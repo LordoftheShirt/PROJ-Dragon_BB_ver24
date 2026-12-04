@@ -1,7 +1,4 @@
-using System;
 using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,14 +13,24 @@ public class MiniMapManager : MonoBehaviour
     [Header("Settings")]
     [Tooltip("The scale factor for the minimap. If its a larger value, the minimap will be more zoomed out. Ex: 5 means a map in 1:5 scale")]
     [SerializeField] private float scale = 110;
-    [SerializeField] private float xRotation = 90;
     [SerializeField] private Item mapItem;
     [SerializeField] private GameObject mapPrompt;
     public bool IsUnlocked => Inventory.Instance.HasItem(mapItem);
 
     private float size = 0.9f;
+    private float degreesForTriggeringLookAtMap = 15;
 
-    private bool isOpen;
+    private float xRotationWhenlooking = -70;
+    private float yPositionWhenLooking = 0.9f;
+    private float xRotastionWhenNotLooking = -50;
+    private float yPositionWhenNotLooking = 0.2f;
+
+    private float lerpDuration = 0.5f;
+    private float lerpTimer = 0f;
+    private bool inLerp;
+
+    private bool isOpen, lookingAtMap;
+    private Transform playerCamera;
     private List<GameObject> mapObjects = new List<GameObject>();
 
     private void OnEnable()
@@ -36,12 +43,64 @@ public class MiniMapManager : MonoBehaviour
         Inventory.OnItemChanged -= OnItemChanged;
     }
 
+    private void Start()
+    {
+        if(ReferenceManager.Instance.playerCameraRoot)
+            playerCamera = ReferenceManager.Instance.playerCameraRoot;
+        else
+            Debug.LogError("Player camera root is not assigned in ReferenceManager.");
+    }
+
     private void OnItemChanged(Item item, int count, int change)
     {
         if (item == mapItem && change > 0)
         {
             mapPrompt.SetActive(true);
         }
+    }
+
+    private void FixedUpdate()
+    {
+        if (!IsUnlocked || !isOpen || !playerCamera) return;
+
+        if(inLerp)
+        {
+            lerpTimer += Time.fixedDeltaTime / lerpDuration;
+            if (lookingAtMap)
+                LerpMapPositionAndRotation(xRotationWhenlooking, yPositionWhenLooking, lerpTimer);
+            else
+                LerpMapPositionAndRotation(xRotastionWhenNotLooking, yPositionWhenNotLooking, lerpTimer);
+
+            return;
+        }
+
+        if (playerCamera.transform.localRotation.eulerAngles.x < degreesForTriggeringLookAtMap || playerCamera.transform.localRotation.eulerAngles.x > 270)
+        {
+            if(lookingAtMap)
+            {
+                lookingAtMap = false;
+                StartlerpingOfMapPositionAndRotation();
+            }
+        }
+        else if (!lookingAtMap)
+        {
+            lookingAtMap = true;
+            StartlerpingOfMapPositionAndRotation();
+        }
+    }
+
+    private void StartlerpingOfMapPositionAndRotation()
+    {
+        inLerp = true;
+        lerpTimer = 0;
+    }
+
+    private void LerpMapPositionAndRotation(float xRotation, float yPosition, float timer)
+    {
+        playerMap.localRotation = Quaternion.Lerp(playerMap.localRotation, Quaternion.Euler(xRotation, playerMap.localRotation.y, playerMap.localRotation.z), timer);
+        playerMap.localPosition = Vector3.Lerp(playerMap.localPosition, new Vector3(playerMap.localPosition.x, yPosition, playerMap.localPosition.z), timer);
+        if(timer >= 1)
+            inLerp = false;
     }
 
     public void CreateMap()
@@ -68,7 +127,6 @@ public class MiniMapManager : MonoBehaviour
     public void ActiveteOrDeactivateMap(InputAction.CallbackContext context)
     {
         if (!IsUnlocked) return;
-        Debug.Log("pressed map");
 
         mapPrompt.SetActive(false);
 
@@ -88,7 +146,7 @@ public class MiniMapManager : MonoBehaviour
     {
         if (showMap)
         {
-            playerMap.localRotation = Quaternion.Euler(xRotation, playerMap.rotation.y, playerMap.rotation.z);
+            playerMap.localRotation = Quaternion.Euler(xRotationWhenlooking, playerMap.rotation.y, playerMap.rotation.z);
             playerMap.gameObject.SetActive(showMap);
         }
         else

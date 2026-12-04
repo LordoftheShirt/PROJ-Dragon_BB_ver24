@@ -18,11 +18,11 @@ MonoBehaviour:
   subCategory: Speed
   ingredients:
   - type: 1
-    amount: 20
+    amount: 10
   - type: 0
     amount: 10
   - type: 3
-    amount: 3
+    amount: 8
   - type: 4
     amount: 5
   itemRequirements:

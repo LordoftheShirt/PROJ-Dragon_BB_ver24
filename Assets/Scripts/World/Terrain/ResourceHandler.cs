@@ -1,5 +1,6 @@
-using UnityEngine;
+using Mono.Cecil;
 using System;
+using UnityEngine;
 
 // menial comment to modify file and possibly get it pushable to main
 public class ResourceHandler : MonoBehaviour
@@ -14,20 +15,15 @@ public class ResourceHandler : MonoBehaviour
     int poiRange = 200;
     int poiVariation = 20;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
+        if (resourceClusterSpawner == null)
+            Debug.LogError("A resource cluster spawner is missing on " + gameObject.name + " fix this by adding the resourceClusterSpawner script to " + gameObject.name + "!");
     }
 
     public void Init(TerrainInfo terrainInfo)
     {
-        resourceClusterSpawner = this.GetComponent<ResourceClusterSpawner>();
         this.terrainInfo = terrainInfo;
         //apply seed
         UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
@@ -73,11 +69,7 @@ public class ResourceHandler : MonoBehaviour
             return;
         }
 
-        //Destroy(resourceContainer);
-        //resourceContainer = new GameObject("Resource Container");
-
         EnsureCriticalResourcesNearCentre();
-
 
         //go through the biome origin points
         foreach (Vector2Int pos in terrainInfo.PointPositions)
@@ -95,7 +87,6 @@ public class ResourceHandler : MonoBehaviour
 
                 Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
                 resource = GetWeightedResource(biome);
-
                 if (resource == -1) //SENTINEL
                 { continue; }
 
@@ -168,6 +159,8 @@ public class ResourceHandler : MonoBehaviour
     private void CreatePOI(Vector3 dir, Blueprint bp)
     {
         Tuple<Vector3, Transform> hit = RaycastForHeightPos(new Vector3(dir.x, 200, dir.y));
+        if (hit == null) return;
+
         Vector3 pos = hit.Item1;
         GameObject obj = Instantiate(POI, pos, transform.rotation, hit.Item2);
         POIChest script = obj.GetComponent<POIChest>();
@@ -184,8 +177,9 @@ public class ResourceHandler : MonoBehaviour
     {
         Tuple<Vector3, Transform> result = null;
         int layer_mask = LayerMask.GetMask("Terrain");
+
         //Raycast(Vector3 origin, Vector3 direction, out RaycastHit hitInfo, float maxDistance, int layerMask)
-        if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 400, layer_mask))
+        if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 300, layer_mask))
         {
             result = new Tuple<Vector3, Transform>(hit.point, hit.transform);
         }

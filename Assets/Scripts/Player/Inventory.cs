@@ -14,9 +14,10 @@ public class Inventory : SingletonPersistent<Inventory>
     private static readonly ResourceDictionary _temporaryResources = new();
     private static readonly ResourceDictionary _permanentResources = new();
     public static readonly Dictionary<Item, int> Items = new();
-    public static List<Blueprint> BlueprintsUnlocked => Instance.blueprintsUnlocked;
+    public static List<Blueprint> BlueprintsUnlocked => Instance._blueprintsUnlocked;
     [SerializeField] private List<SerializableItemAndAmount<Item>> startingItems = new();
-    [SerializeField] private List<Blueprint> blueprintsUnlocked = new();
+    [SerializeField] private List<Blueprint> blueprintsLocked = new();
+    private List<Blueprint> _blueprintsUnlocked = new();
 
     #region Resources
     public static ChangeDelegate<ResourceType> OnResourceTemporaryChanged { get => _temporaryResources.OnChanged; set => _temporaryResources.OnChanged = value; }
@@ -252,7 +253,7 @@ public class Inventory : SingletonPersistent<Inventory>
             return;
         }
 
-        blueprintsUnlocked.Add(blueprint);
+        _blueprintsUnlocked.Add(blueprint);
         Debug.Log($"Blueprint \"{blueprint.name}\" unlocked!");
 
         OnUnlockBlueprint?.Invoke(blueprint);
@@ -267,7 +268,7 @@ public class Inventory : SingletonPersistent<Inventory>
             return;
         }
 
-        blueprintsUnlocked.Remove(blueprint);
+        _blueprintsUnlocked.Remove(blueprint);
         Debug.Log($"Blueprint \"{blueprint.name}\" locked!");
 
         OnLockBlueprint?.Invoke(blueprint);
@@ -275,7 +276,7 @@ public class Inventory : SingletonPersistent<Inventory>
 
     public bool HasBlueprint(Blueprint blueprint)
     {
-        return blueprintsUnlocked.Contains(blueprint);
+        return _blueprintsUnlocked.Contains(blueprint);
     }
     #endregion
 
@@ -289,6 +290,13 @@ public class Inventory : SingletonPersistent<Inventory>
             int count = pair.Count;
 
             AddItem(item, count);
+        }
+
+        foreach (Blueprint blueprint in AssetStorage.GetAssetsOfType<Blueprint>())
+        {
+            if (blueprintsLocked.Contains(blueprint)) continue;
+
+            _blueprintsUnlocked.Add(blueprint);
         }
     }
 
