@@ -42,9 +42,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6708723626403325823}
-  - component: {fileID: 4351494744441980902}
   - component: {fileID: 8289787152666965601}
   - component: {fileID: 1920581593914483748}
+  - component: {fileID: -1337826902784469562}
   m_Layer: 0
   m_Name: Chest
   m_TagString: Untagged
@@ -68,27 +68,6 @@ Transform:
   - {fileID: 9027392055565721485}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &4351494744441980902
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2029477168497589526}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.97, y: 2, z: 2}
-  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!114 &8289787152666965601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102,10 +81,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::POIChest
   chestRoof: {fileID: 4347460949356041685}
+  blueprintObject: {fileID: 3192495671247293158, guid: 9ca358fa0ed34da4883814bf6a1cc671, type: 3}
+  itemObject: {fileID: 3192495671247293158, guid: 5c51360501f95714bae72442002510da, type: 3}
   possibleItems:
   - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
-  - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
   - {fileID: 11400000, guid: 6b57f17ab53110e4ba77951943a7b226, type: 2}
+  - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
 --- !u!114 &1920581593914483748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,6 +106,27 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!65 &-1337826902784469562
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029477168497589526}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.1, y: 2.1, z: 2.1}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1 &4065666199047570732
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,6 +138,7 @@ GameObject:
   - component: {fileID: 4347460949356041685}
   - component: {fileID: 337530294042846984}
   - component: {fileID: 4762615576186599837}
+  - component: {fileID: 199402024059510432}
   m_Layer: 0
   m_Name: ChestRoof
   m_TagString: Untagged
@@ -215,6 +218,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &199402024059510432
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4065666199047570732}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1529826834719758498, guid: eba9b85ac04f54248869079c7469ed36, type: 3}
 --- !u!1 &7026011375662265588
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,6 +251,7 @@ GameObject:
   - component: {fileID: 517841195652809899}
   - component: {fileID: 421006350564277153}
   - component: {fileID: 3809508776527681765}
+  - component: {fileID: 8993588676399333500}
   m_Layer: 0
   m_Name: ChestBase
   m_TagString: Untagged
@@ -306,3 +332,25 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8993588676399333500
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7026011375662265588}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4323299366259811211, guid: eba9b85ac04f54248869079c7469ed36, type: 3}

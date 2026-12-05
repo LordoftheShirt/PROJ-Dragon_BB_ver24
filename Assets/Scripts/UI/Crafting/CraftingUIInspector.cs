@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -27,6 +28,16 @@ public class CraftingUIInspector : MonoBehaviour
     [SerializeField] private Button craftButton;
     [SerializeField] private TMP_Text craftButtonText;
 
+    [Header("Bookmark")]
+    [SerializeField] private Button bookmarkButton;
+    [SerializeField] private Image bookmarkButtonBg;
+    [SerializeField] private Image bookmarkIcon;
+    [SerializeField] private Sprite bookmarkFilledSprite;
+    private Sprite _bookmarkSprite;
+    [SerializeField] private TMP_Text bookmarkButtonText;
+    [SerializeField] private Color bookmarkHighlightedColor = Color.white;
+    private Color _bookmarkNormalColor;
+
     private List<CraftingUIRequirement> _requirements = new();
     private Blueprint _currentBlueprint;
     private bool _unknown;
@@ -35,6 +46,9 @@ public class CraftingUIInspector : MonoBehaviour
     {
         _amountTextFormat = amountText.text;
         requirementTemplate.gameObject.SetActive(false);
+
+        _bookmarkNormalColor = bookmarkButtonBg.color;
+        _bookmarkSprite = bookmarkIcon.sprite;
     }
 
     public void SelectBlueprint(CraftingUIBlueprint blueprintUI, bool forced = false)
@@ -70,7 +84,7 @@ public class CraftingUIInspector : MonoBehaviour
             questionMarkIcon.SetActive(true);
 
             nameText.text = "Unknown blueprint";
-            descriptionText.text = "Explore the wilderness to recover this blueprint and reveal its recipe";
+            descriptionText.text = "Explore the wilderness to recover this blueprint";
         }
         else
         {
@@ -150,6 +164,9 @@ public class CraftingUIInspector : MonoBehaviour
         }
 
         inv.AddItem(_currentBlueprint.Result, _currentBlueprint.ResultAmount);
+
+        BlueprintTracker.RemoveBlueprint(_currentBlueprint);
+        UpdateBookmarkButton(false);
 
         UpdateInteractable();
 
@@ -240,5 +257,35 @@ public class CraftingUIInspector : MonoBehaviour
                 craftButtonText.text = "Cannot craft";
             }
         }
+
+        UpdateBookmarkButton(BlueprintTracker.IsTracking(_currentBlueprint));
+    }
+
+    public void Bookmark()
+    {
+        if (_currentBlueprint == null || !Inventory.Instance.HasBlueprint(_currentBlueprint)) return;
+
+        bool bookmarked = BlueprintTracker.IsTracking(_currentBlueprint);
+
+        if (bookmarked)
+        {
+            BlueprintTracker.RemoveBlueprint(_currentBlueprint);
+        }
+        else
+        {
+            BlueprintTracker.AddBlueprint(_currentBlueprint);
+        }
+
+        // Inverted
+        UpdateBookmarkButton(!bookmarked);
+    }
+
+    private void UpdateBookmarkButton(bool bookmarked)
+    {
+        bookmarkButtonBg.DOKill();
+        bookmarkButtonBg.DOColor(bookmarked ? bookmarkHighlightedColor : _bookmarkNormalColor, 0.1f).SetUpdate(true);
+
+        bookmarkIcon.sprite = bookmarked ? bookmarkFilledSprite : _bookmarkSprite;
+        bookmarkButtonText.text = bookmarked ? "Untrack Blueprint" : "Track Blueprint";
     }
 }

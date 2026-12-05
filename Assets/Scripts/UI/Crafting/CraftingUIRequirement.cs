@@ -46,8 +46,14 @@ public class CraftingUIRequirement : MonoBehaviour
 
     public string Name
     {
-        get => nameText.text;
-        set => nameText.text = value;
+        get => nameText == null ? null : nameText.text;
+        set
+        {
+            if (nameText != null)
+            {
+                nameText.text = value;
+            }
+        }
     }
     public int RequiredAmount { get; set; }
     public ResourceType Type { get; set; }

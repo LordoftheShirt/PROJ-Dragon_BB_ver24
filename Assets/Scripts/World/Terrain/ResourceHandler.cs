@@ -1,5 +1,7 @@
 using Mono.Cecil;
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // menial comment to modify file and possibly get it pushable to main
@@ -11,9 +13,14 @@ public class ResourceHandler : MonoBehaviour
 
     //FOR POINTS OF INTEREST
     [SerializeField]
-    GameObject POI;
-    int poiRange = 200;
-    int poiVariation = 20;
+    private GameObject POI;
+    [SerializeField] 
+    private List<Blueprint> lockedBlueprints = new();
+    private List<Blueprint> spawnedBlueprints = new();
+    [SerializeField]
+    private int poiRange = 200;
+    [SerializeField]
+    private int poiVariation = 20;
 
     private void Start()
     {
@@ -116,19 +123,18 @@ public class ResourceHandler : MonoBehaviour
 
     public void PlacePointsOfInterest()
     {
+        spawnedBlueprints.Clear();
         float randomAngle = 0;
         int range = 0;
-        Blueprint blueprint = null;
-
+        int blueprintPos = 0; //keeps track of which poi blueprints to place where
         //place poi in outer biome circles
         for (int i = 3; i < 9; i++)
         {
+            blueprintPos++;
             if (i % 3 == 0)
             {
                 range += poiRange;
-                randomAngle = UnityEngine.Random.value * 6.28f;
-                //blueprint = //something depending on i%3
-                //if player already has unlocked this bp, keep bp as null, so the player gets an item instead
+                randomAngle = UnityEngine.Random.value * 6.28f; 
             }
             else
             {
@@ -143,7 +149,7 @@ public class ResourceHandler : MonoBehaviour
             Vector2 direction = new Vector2(cX, cZ);
 
             direction *= UnityEngine.Random.Range(range, range + poiVariation);
-            CreatePOI(direction, blueprint);
+            CreatePOI(direction, SelectBlueprint(blueprintPos));
         }
 
         //specific code to place a singular poi in the first biome
@@ -153,7 +159,28 @@ public class ResourceHandler : MonoBehaviour
         Vector2 dir = new Vector2(x, z);
 
         dir *= UnityEngine.Random.Range(poiRange / 2, poiRange / 2 + poiVariation);
-        CreatePOI(dir, null);
+        CreatePOI(dir, SelectBlueprint(0));
+    }
+
+    private Blueprint SelectBlueprint(int index)
+    {
+        Blueprint blueprint = null;
+
+        if(lockedBlueprints != null)
+        {
+            blueprint = lockedBlueprints[index];
+            if (spawnedBlueprints.Contains(blueprint))
+                return null;
+            spawnedBlueprints.Add(blueprint);
+        }
+        //if player already has unlocked this bp, keep bp as null, so the player gets an item instead
+        if (Inventory.Instance.HasBlueprint(blueprint))
+        {
+            Debug.Log("Player already has: " +  blueprint);
+            return null;
+        }
+            
+        return blueprint;
     }
 
     private void CreatePOI(Vector3 dir, Blueprint bp)
@@ -168,7 +195,7 @@ public class ResourceHandler : MonoBehaviour
         if (bp != null)
             script.SetBlueprint(bp);
         else
-            script.SetItem(script.possibleItems[UnityEngine.Random.Range(0, script.possibleItems.Length - 1)]);
+            script.SetItem(script.possibleItems[UnityEngine.Random.Range(0, script.possibleItems.Length)]);
 
     }
 
