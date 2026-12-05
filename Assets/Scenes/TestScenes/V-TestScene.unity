@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc6030b9fd52f5742b067fd88fe2453c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BiomeHandler
-  biomeBlendRadius: 5
+  biomeBlendRadius: 0
   biomeInnerRadius: 200
   biomeMiddleRadius: 350
   voronoiGridSize: 8
@@ -1342,7 +1342,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 881193398301843028, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -59.99945
+      value: -59.99951
       objectReference: {fileID: 0}
     - target: {fileID: 1593804173212233310, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_SizeDelta.x

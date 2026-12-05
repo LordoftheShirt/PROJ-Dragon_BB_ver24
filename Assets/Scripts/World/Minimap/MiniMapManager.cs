@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.PlayerSettings;
 using static UnityEditor.Searcher.SearcherWindow.Alignment;
 using static UnityEngine.TerrainTools.PaintContext;
 
@@ -45,6 +46,7 @@ public class MiniMapManager : MonoBehaviour
     private TerrainManager terrainManager;
     private GameObject biomeGameObject;
     private Mesh biomeMesh;
+    private int biomeMapResolution = 4;
     private Vector3[] vertices;
     private int[] triangles;
     private Vector2[] uvs;
@@ -62,7 +64,6 @@ public class MiniMapManager : MonoBehaviour
         else
             Debug.LogWarning("Terrain manager is not assigned in ReferenceManager.");
 
-        biomeGameObject = new GameObject("BiomeMap");
         biomeMesh = new Mesh();
     }
 
@@ -140,8 +141,16 @@ public class MiniMapManager : MonoBehaviour
     private void CreateBiomeMap()
     {
         biomeMesh.Clear();
-        
-        biomeSize = terrainManager.TerrainInfo.TerrainSize;
+
+        //Create the biome map gameobject and assign the mesh to it
+        biomeGameObject = new GameObject("BiomeMap");
+        biomeGameObject.transform.parent = playerMap;
+        biomeGameObject.transform.localPosition = new Vector3(-4.5f,0.001f,-4.5f);
+        biomeGameObject.transform.rotation = playerMap.rotation;
+        biomeGameObject.transform.localScale = new Vector3((1 / scale) * biomeMapResolution, 1, (1 / scale) * biomeMapResolution);
+
+        biomeSize = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution; 
+        biomeMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
 
         //Assign varibles
         CreateBiomeMeshShape();
@@ -158,11 +167,10 @@ public class MiniMapManager : MonoBehaviour
         biomeMesh.colors = colors;
 
         Debug.Log("Biome map created with " + vertices.Length + " vertices and " + triangles.Length / 3 + " triangles." + "\nWith uv: " + uvs.Length + " and colors: " + colors.Length);
+                
 
-        //Create the biome map gameobject and assign the mesh to it
-        GameObject biomOBJ = Instantiate(biomeGameObject, playerMap.position, playerMap.rotation, playerMap);
-        biomOBJ.AddComponent<MeshFilter>().mesh = biomeMesh; 
-        biomOBJ.AddComponent<MeshRenderer>().material = ReferenceManager.Instance.mapBiomeMaterial;
+        biomeGameObject.AddComponent<MeshFilter>().mesh = biomeMesh;
+        biomeGameObject.AddComponent<MeshRenderer>().material = ReferenceManager.Instance.mapBiomeMaterial;
 
     }
 
@@ -172,15 +180,14 @@ public class MiniMapManager : MonoBehaviour
 
         for (int i = 0, z = 0; z <= biomeSize; z++)
         {
-            for (int x = 0; x <= biomeSize; x++)
+            for (int x = 0; x <= biomeSize; x ++)
             {
-                int pos = ((z) * terrainManager.TerrainInfo.TerrainSize) + x;
+                int pos = (z * biomeSize) + x;
 
                 float y = 0;
 
-
                 vertices[i] = new Vector3(x, y, z);
-                i++;
+                i ++;
             }
         }
     }
@@ -216,19 +223,35 @@ public class MiniMapManager : MonoBehaviour
         colors = new Color[vertices.Length];
         uvs = new Vector2[vertices.Length];
 
-        for (int i = 0, z = 0; z <= size; z++)
+        for (int i = 0, z = 0; z <= biomeSize; z++)
         {
-            for (int x = 0; x <= size; x++)
+            for (int x = 0; x <= biomeSize; x++)
             {
-                uvs[i] = new Vector2((float)x / size, (float)z / size);
+                uvs[i] = new Vector2((float)x / biomeSize, (float)z / biomeSize);
+                int pos = (z * biomeMapResolution* biomeMapResolution * biomeSize) + (x * biomeMapResolution);
+                int biome = terrainManager.TerrainInfo.BiomeMap[pos];
+
+                //if (biome != null)
+                colors[i] = new Color(1, 0, 0);
+                //Debug.Log("Biome at position " + pos + " is " + biome.name + " with color " + colors[i]);
+
+                switch(biome)
+                {   
+                    case 0:
+                        colors[i] = new Color(1, 0, 0);
+                        break;
+                    case 1:
+                        colors[i] = new Color(0, 1, 0);
+                        break;
+                    case 2:
+                        colors[i] = new Color(0, 0, 1);
+                        break;
+                    default:
+                        colors[i] = new Color(1, 0, 0);
+                        break;
+                }   
 
 
-                int pos = ((z + (z * biomeSize)) * terrainManager.TerrainInfo.TerrainSize) + (x + (x * biomeSize));
-                NormalizedBiomeWeights bp = terrainManager.TerrainInfo.BiomeMapNormalized[pos];
-                //This is a crude implementation and only allows for using 3 different biomes (4 if alpha is also used)
-                //The aim is to change this to something that allows for a larger number of biomes
-                if (bp != null)
-                    colors[i] = new Color(bp.weights[0], bp.weights[1], bp.weights[2], 0.5f);
                 i++;
             }
         }
