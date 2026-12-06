@@ -39,16 +39,60 @@ public class TerrainManager : MonoBehaviour
     public TerrainInfo TerrainInfo
     {  get { return terrainInfo; } }
 
+    #region Current Biome Checking
+    public bool doCurrentBiomeChecks = true;
+    private float checkBiomeInterval = 1f;
+    private float currentBiomeTimer;
+
+    public delegate void EventHandler();
+    public static event EventHandler OnCurrentBiomeChanged;
+    private Biome currentBiome;
+    public Biome CurrentBiome
+    {
+        get { return currentBiome; }
+        set
+        {
+            if(value != currentBiome)
+            {
+                currentBiome = value;
+                OnCurrentBiomeChanged();
+            }
+        }
+    }
+    public Biome GetCurrentBiome()
+    {
+        Vector3 playerPos = ReferenceManager.Instance.player.transform.position;
+        int half = (terrainSize / 2);
+        int x = (int)playerPos.x + half;
+        int z = (int)playerPos.z + half;
+
+        if (x > terrainSize || z > terrainSize)
+            return null;
+
+        int i = (z * terrainSize) + x;
+        Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
+        return biome;
+    }
+    #endregion
+
+
 
     #region setup methods
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        OnCurrentBiomeChanged += this.Test;
+
         chunkHandler = GetComponent<ChunkHandler>();
         biomeHandler = GetComponent<BiomeHandler>();
         resourceHandler = GetComponent<ResourceHandler>();
 
         InitTerrainGeneration();
+    }
+
+    private void Test()
+    {
+        Debug.Log("Biome was changed!! The current biome is: " + CurrentBiome);
     }
 
     private void Update()
@@ -57,6 +101,16 @@ public class TerrainManager : MonoBehaviour
         {
             chunkHandler.DoChunkLoading = !chunkHandler.DoChunkLoading;
             chunkloading = false;
+        }
+
+        if (doCurrentBiomeChecks)// && should probably check if the player is moving
+        {
+            currentBiomeTimer += Time.deltaTime;
+            if (currentBiomeTimer >= checkBiomeInterval)
+            {
+                CurrentBiome = GetCurrentBiome();
+                currentBiomeTimer = 0;
+            }
         }
     }
 
@@ -180,22 +234,6 @@ public class TerrainManager : MonoBehaviour
         return result;
     }
 
-    #region get-methods
-    public Biome GetCurrentBiome()
-    {
-        Vector3 playerPos = ReferenceManager.Instance.player.transform.position;
-        int half = (terrainSize / 2);
-        int x = (int)playerPos.x + half;
-        int z = (int)playerPos.z + half;
 
-        if (x > terrainSize || z > terrainSize)
-            return null;
-
-        int i = (z * terrainSize) + x;
-        Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
-        Debug.Log("Current biome: " + terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]]);
-        return biome;
-    }
-    #endregion
 
 }

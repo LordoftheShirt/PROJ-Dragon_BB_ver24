@@ -12,7 +12,8 @@ public class BiomeHandler : MonoBehaviour
     public int biomeMiddleRadius = 350;
 
     [Tooltip("This determines how much the terrain will be divided for biomes. A higher number gives more detail, with many smaller biome pieces added together. 8 is a solid number for this.")]
-    public int voronoiGridSize = 8;
+    private int voronoiGridSize;
+    private int terrainSizeToVoronoiGridRatio = 125;
     private int verticesPerCell;
 
     [Tooltip("This adds randomness to the biome placement in regards to the distance from origo (0,0). For no added randomness use 0.")]
@@ -61,6 +62,7 @@ public class BiomeHandler : MonoBehaviour
     {
         this.terrainSize = terrainSize;
         this.verticesLength = (terrainSize + 1) * (terrainSize + 1);
+        voronoiGridSize = (int)(terrainSize / terrainSizeToVoronoiGridRatio);
 
         CreateBiomes();
 
