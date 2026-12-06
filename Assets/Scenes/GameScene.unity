@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc6030b9fd52f5742b067fd88fe2453c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BiomeHandler
-  biomeBlendRadius: 5
+  biomeBlendRadius: 20
   biomeInnerRadius: 200
   biomeMiddleRadius: 350
   voronoiGridSize: 8

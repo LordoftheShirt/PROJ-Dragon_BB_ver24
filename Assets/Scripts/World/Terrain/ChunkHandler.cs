@@ -42,7 +42,7 @@ public class ChunkHandler : MonoBehaviour
         this.chunkSize = chunkSize;
     }
 
-
+    
     public void CreateTerrain(TerrainInfo terrainInfo)
     {
         if (chunkCount <= 0)
@@ -50,19 +50,10 @@ public class ChunkHandler : MonoBehaviour
             Debug.LogWarning("ChunkCount is too small on " + this.gameObject.name + " it needs to be larger than 0.");
             return;
         }
-
-        System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
-        Debug.Log("Generating chunks...");
-        stopwatch.Start();
-
         //create seed
         UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
 
         GenerateChunks(terrainInfo);
-
-        stopwatch.Stop();
-        Debug.Log("Chunk-generation finished.\nTime taken to generate chunks: " + (stopwatch.Elapsed));
-        stopwatch.Reset();
     }
 
     void GenerateChunks(TerrainInfo terrainInfo)
