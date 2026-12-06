@@ -2,6 +2,8 @@ using Mono.Cecil;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 
 // menial comment to modify file and possibly get it pushable to main
@@ -85,20 +87,17 @@ public class ResourceHandler : MonoBehaviour
             int amountOfResourceClustersToSpawn = UnityEngine.Random.Range(1, 3);
             ResourceType[] resourcesToSpawn = new ResourceType[amountOfResourceClustersToSpawn];
 
-
             int i = (terrainInfo.TerrainSize * pos.y) + pos.x;
-            Vector3 vecPos = new Vector3(pos.x - terrainInfo.TerrainSize / 2, 0, pos.y - terrainInfo.TerrainSize / 2);
+            Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
             for (int j = 0; j < amountOfResourceClustersToSpawn; j++)
             {
-                int resource = -1;
-
-                Biome biome = terrainInfo.ChosenBiomes[terrainInfo.BiomeMap[i]];
-                resource = GetWeightedResource(biome);
+                int resource = GetWeightedResource(biome);
                 if (resource == -1) //SENTINEL
                 { continue; }
 
                 resourcesToSpawn[j] = (ResourceType)resource;
             }
+            Vector3 vecPos = new Vector3(pos.x - terrainInfo.TerrainSize / 2, 0, pos.y - terrainInfo.TerrainSize / 2);
             resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(resourcesToSpawn, vecPos, transform);
         }
     }
@@ -119,10 +118,11 @@ public class ResourceHandler : MonoBehaviour
         resourceClusterSpawner.SpawnResourceClusterWithSpecificResource(criticalResourcesToSpawn, new Vector3(-75, 75, -10), transform);
     }
 
-
-
     public void PlacePointsOfInterest()
     {
+        //apply seed
+        UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
+
         spawnedBlueprints.Clear();
         float randomAngle = 0;
         int range = 0;

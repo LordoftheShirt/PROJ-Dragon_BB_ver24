@@ -105,7 +105,7 @@ public class TerrainManager : MonoBehaviour
 
         //generate the chunks & terrain
         chunkHandler.InitChunkHandler(chunkCount, chunkSize);
-        chunkHandler.CreateTerrain(terrainInfo);
+        FuncTimer.TimeAction(chunkHandler.CreateTerrain, terrainInfo);
         CentreTerrain();
 
         //started from a co-routine with a delay
@@ -119,12 +119,13 @@ public class TerrainManager : MonoBehaviour
 
         //place resources & POIs
         resourceHandler.Init(terrainInfo);
-        resourceHandler.PlaceResources();
-        resourceHandler.PlacePointsOfInterest();
+        FuncTimer.TimeAction(resourceHandler.PlaceResources);
+        FuncTimer.TimeAction(resourceHandler.PlacePointsOfInterest);
 
         //place fixed structures
         PlaceResearchStation();
         PlaceHouse();
+
 
         //TEMPORARY SOLUTION for player falling through the terrain
         ReferenceManager.Instance.gameManager.ResetPlayer();

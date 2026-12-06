@@ -10,31 +10,22 @@ public class ResourceCluster : MonoBehaviour
 
     public void SpawnResources(ResourceNode resourcePrefab, ResourceType resourceType)
     {
+        int layer_mask = LayerMask.GetMask("Terrain");
         Vector3 spawnPosition;
-        //float spawnXRotation;
-        //float spawnZRotation;
+
         maxResourceAmount = -1;
 
         do
         {
-            //spawnXRotation = spawnZRotation = 0;
-
             //Selects position
             Vector2 randomPosition = Random.insideUnitCircle * clusterRadius;
 
             spawnPosition = transform.position + new Vector3(randomPosition.x, 0, randomPosition.y);
-            int layer_mask = LayerMask.GetMask("Terrain");
-
 
             if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200, layer_mask))
             {
-                float dist = Vector3.Distance(hitInfo.point, spawnPosition);
 
-                if (hitInfo.point.y <= spawnPosition.y)
-                    spawnPosition = new Vector3(spawnPosition.x, spawnPosition.y - dist, spawnPosition.z);
-                else
-                    spawnPosition = new Vector3(spawnPosition.x, spawnPosition.y + dist, spawnPosition.z);
-
+                spawnPosition = new Vector3(spawnPosition.x, hitInfo.point.y, spawnPosition.z);
 
                 ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, hitInfo.transform);
 
@@ -45,8 +36,6 @@ public class ResourceCluster : MonoBehaviour
 
                 SetResourceStats(resource, resourceType, Random.Range(resource.GetResourceMin(), resource.GetResourceMax() + 1));
             }
-
-
         }
         while (maxResourceAmount >= 0);
         

@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 // menial comment to modify file and possibly get it pushable to main
 public class BiomeHandler : MonoBehaviour
@@ -61,16 +62,10 @@ public class BiomeHandler : MonoBehaviour
         this.terrainSize = terrainSize;
         this.verticesLength = (terrainSize + 1) * (terrainSize + 1);
 
-        System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
-        Debug.Log("Generating biomes...");
-        stopwatch.Start();
-
         CreateBiomes();
-        BlendBiomes();
 
-        stopwatch.Stop();
-        Debug.Log("Biome-generation finished.\nTime taken to generate: " + (stopwatch.Elapsed));
-        stopwatch.Reset();
+        //BlendBiomes();
+        BlendBiomesParallel();
 
         Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = new Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]>(chosenBiomes, biomeMapBlended, biomeMap, pointPositions);
 
@@ -205,8 +200,6 @@ public class BiomeHandler : MonoBehaviour
     }
 
 
-
-
     private void BlendBiomes()
     {
         //create temporary map with the size of the biomeMap
@@ -274,6 +267,77 @@ public class BiomeHandler : MonoBehaviour
         biomeMapBlended = tempBiomeMap;
     }
 
+
+    private void BlendBiomesParallel()
+    {
+
+        // Parallel.For(
+        // 0, array.Length, i => { array[i] = array[i] * factor; });
+
+        //create temporary map with the size of the biomeMap
+        NormalizedBiomeWeights[] tempBiomeMap = new NormalizedBiomeWeights[biomeMap.Length];
+        biomeMapBlended = new NormalizedBiomeWeights[verticesLength];
+
+        //+1 because toMaxExclusive
+        Parallel.For(0, terrainSize+1 , x => 
+        {
+            for (int z = 0; z <= terrainSize; z++)
+            {
+                int pos = x * terrainSize + z;
+
+                float[] biomeWeights = new float[chosenBiomes.Length];
+                float divideWeight = 0;
+
+                //check the biome distribution around the current cell
+                for (int a = -biomeBlendRadius; a < biomeBlendRadius + 1; a++)
+                {
+                    for (int b = -biomeBlendRadius; b < biomeBlendRadius + 1; b++)
+                    {
+                        if (Mathf.Abs(a) + Mathf.Abs(b) > biomeBlendRadius + 2)
+                            continue;
+
+                        int tempX = x + a;
+                        int tempZ = z + b;
+                        int tempPos = (tempX * terrainSize) + tempZ;
+
+                        if (tempX < 0 || tempZ < 0 || tempPos >= biomeMap.Length)
+                        {
+                            continue;
+                        }
+
+                        //float weight = LinearBiomeWeight();
+                        //float weight = GaussianLikeBiomeWeight(a, b);
+                        float weight = GaussianLikeBiomeWeightFromMatrix(a, b);
+
+                        int biome = biomeMap[tempPos];
+
+                        biomeWeights[biome] += weight;
+                        divideWeight += weight;
+
+                    }
+                }
+
+                if (divideWeight == 0)
+                    divideWeight = 1;
+
+                //normalise weights
+                for (int i = 0; i < biomeWeights.Length; i++)
+                {
+                    biomeWeights[i] /= divideWeight;
+                }
+
+
+                //and save these values
+                NormalizedBiomeWeights biomePercent = new NormalizedBiomeWeights(chosenBiomes.Length);
+                biomePercent.weights = biomeWeights;
+
+                if (pos >= 0 && pos < biomeMap.Length)
+                    tempBiomeMap[pos] = biomePercent;
+            }
+        });
+
+        biomeMapBlended = tempBiomeMap;
+    }
 
     #region biome blending modes
     private float GaussianLikeBiomeWeightFromMatrix(int a, int b)
