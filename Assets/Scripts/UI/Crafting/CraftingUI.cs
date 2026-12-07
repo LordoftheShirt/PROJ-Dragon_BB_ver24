@@ -29,6 +29,8 @@ public class CraftingUI : Singleton<CraftingUI>
     }
     private bool _isOpen;
 
+    public HashSet<string> OpenedDropdowns { get; } = new();
+
     public CraftingUIInspector Inspector => inspector;
 
     private static readonly BlueprintComparer _blueprintComparer = new();
@@ -53,8 +55,12 @@ public class CraftingUI : Singleton<CraftingUI>
     [SerializeField] private ResourceUISlot resourceSlotTemplate;
 
     [Space]
+    [SerializeField] private List<string> startOpenDropdowns = new();
+
+    [Space]
     [SerializeField] private InputActionReference closeInput;
 
+    private BlueprintCategory[] _allCategories;
     private BlueprintCategory _currentCategory;
     private int _categoryAmount;
 
@@ -81,13 +87,13 @@ public class CraftingUI : Singleton<CraftingUI>
     private void Start()
     {
         // Create categories
-        Array array = Enum.GetValues(typeof(BlueprintCategory));
-        _categoryAmount = array.Length;
+        _allCategories = (BlueprintCategory[])Enum.GetValues(typeof(BlueprintCategory));
+        _categoryAmount = _allCategories.Length;
         _categories = new CraftingUICategory[_categoryAmount];
 
         for (int i = 0; i < _categoryAmount; i++)
         {
-            BlueprintCategory category = (BlueprintCategory)array.GetValue(i);
+            BlueprintCategory category = _allCategories[i];
 
             CraftingUICategory newCategory = Instantiate(categoryTemplate, categoryTemplate.transform.parent);
             newCategory.Category = category;
@@ -122,6 +128,11 @@ public class CraftingUI : Singleton<CraftingUI>
         mainPanel.SetActive(false);
 
         closeInput.action.performed += OnCloseInput;
+
+        foreach (var dropdown in startOpenDropdowns)
+        {
+            OpenedDropdowns.Add(dropdown);
+        }
     }
 
     private void OnDestroy()
@@ -314,6 +325,19 @@ public class CraftingUI : Singleton<CraftingUI>
 
         inspector.SelectBlueprint(null, true);
         ChangeCategory(_currentCategory, true);
+
+        // Open dropdowns
+        foreach (BlueprintCategory category in _allCategories)
+        {
+            if (!_dropdownUIMap.TryGetValue(category, out var dict)) continue;
+
+            foreach (string name in OpenedDropdowns)
+            {
+                if (!dict.TryGetValue(name, out var dropdown)) continue;
+
+                dropdown.Set(true, true);
+            }
+        }
     }
 
     public void Close()

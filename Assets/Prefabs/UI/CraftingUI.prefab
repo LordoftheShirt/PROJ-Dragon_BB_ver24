@@ -375,6 +375,8 @@ MonoBehaviour:
   arrow: {fileID: 6881760467667652161}
   content: {fileID: 5699003436733610917}
   contentGroup: {fileID: 1760748340516323682}
+  contentLayoutGroup: {fileID: 969559068068403695}
+  contentSizeFitter: {fileID: 719922310382589002}
   button: {fileID: 5951948538610207913}
   buttonOpenColor: {r: 0.15686275, g: 0.28627452, b: 0.41960785, a: 1}
   tweenDuration: 0.25
@@ -2219,6 +2221,10 @@ MonoBehaviour:
   scrollRect: {fileID: 5040587609638161568}
   inspector: {fileID: 5458049561723814201}
   resourceSlotTemplate: {fileID: 5931797787321957121}
+  startOpenDropdowns:
+  - Speed
+  - Map
+  - Supplies
   closeInput: {fileID: 5488155884945983907, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &4936833555294659698
 GameObject:

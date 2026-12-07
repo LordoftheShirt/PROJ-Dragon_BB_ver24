@@ -12,14 +12,54 @@ public class CraftingUIDropdown : MonoBehaviour
         set => nameText.text = value;
     }
 
-    public bool IsOpen { get; set; } = false;
+    public bool IsOpen
+    {
+        get => _isOpen;
+        set
+        {
+            if (_isOpen == value) return;
+
+            _isOpen = value;
+
+            if (value)
+            {
+                CraftingUI.OpenedDropdowns.Add(Name);
+            }
+            else
+            {
+                CraftingUI.OpenedDropdowns.Remove(Name);
+            }
+        }
+    }
+    private bool _isOpen;
 
     public RectTransform Content => content;
 
     public Selectable Selectable => selectable;
 
+    public RectTransform Rect
+    {
+        get
+        {
+            if (_rect == null)
+            {
+                _rect = transform as RectTransform;
+            }
+
+            return _rect;
+        }
+    }
     private RectTransform _rect;
-    private float _startHeight;
+    public float StartHeight
+    {
+        get
+        {
+            TrySetStartHeight();
+
+            return _startHeight.Value;
+        }
+    }
+    private float? _startHeight;
 
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private RectTransform arrow;
@@ -27,6 +67,8 @@ public class CraftingUIDropdown : MonoBehaviour
     [Space]
     [SerializeField] private RectTransform content;
     [SerializeField] private CanvasGroup contentGroup;
+    [SerializeField] private LayoutGroup contentLayoutGroup;
+    [SerializeField] private ContentSizeFitter contentSizeFitter;
 
     [Header("Button")]
     [SerializeField] private Image button;
@@ -39,18 +81,47 @@ public class CraftingUIDropdown : MonoBehaviour
 
     [Header("Selectable")]
     [SerializeField] private Selectable selectable;
+
+    public CraftingUI CraftingUI
+    {
+        get
+        {
+            if (_craftingUI == null)
+            {
+                _craftingUI = GetComponentInParent<CraftingUI>(true);
+            }
+
+            return _craftingUI;
+        }
+    }
     private CraftingUI _craftingUI;
 
     private void Awake()
     {
-        _rect = transform as RectTransform;
-        _startHeight = _rect.sizeDelta.y;
+        TrySetStartHeight();
 
         contentGroup.blocksRaycasts = false;
 
         _buttonCloseColor = button.color;
+    }
 
-        _craftingUI = GetComponentInParent<CraftingUI>(true);
+    private IEnumerator Start()
+    {
+        Rebuild();
+
+        Rect.sizeDelta = GetCurrentSize();
+
+        yield return null;
+
+        Rect.sizeDelta = GetCurrentSize();
+    }
+
+    private void TrySetStartHeight()
+    {
+        if (!_startHeight.HasValue)
+        {
+            _startHeight = Rect.sizeDelta.y;
+        }
     }
 
     private void OnEnable()
@@ -61,8 +132,20 @@ public class CraftingUIDropdown : MonoBehaviour
 
     private IEnumerator DelayUpdatePos()
     {
-        yield return new WaitForEndOfFrame();
+        yield return null;
         UpdatePos();
+        Rect.sizeDelta = GetCurrentSize();
+    }
+
+    private void Rebuild()
+    {
+        contentLayoutGroup.CalculateLayoutInputHorizontal();
+        contentLayoutGroup.CalculateLayoutInputVertical();
+        contentLayoutGroup.SetLayoutHorizontal();
+        contentLayoutGroup.SetLayoutVertical();
+
+        contentSizeFitter.SetLayoutHorizontal();
+        contentSizeFitter.SetLayoutVertical();
     }
 
     public void AddToContent(Transform transform)
@@ -75,35 +158,81 @@ public class CraftingUIDropdown : MonoBehaviour
         content.anchoredPosition = new Vector2(content.anchoredPosition.x, content.sizeDelta.y / 2f);
     }
 
-    public void Toggle()
+    private Vector2 GetCurrentSize() => new(Rect.sizeDelta.x, StartHeight + (IsOpen ? content.sizeDelta.y : 0));
+
+    public void Toggle() => Toggle(false);
+
+    public void Toggle(bool instant)
     {
-        IsOpen = !IsOpen;
+        Set(!IsOpen, instant);
+    }
+
+    public void Set(bool enable, bool instant = false)
+    {
+        Rebuild();
+        UpdatePos();
+
+        IsOpen = enable;
 
         button.DOKill();
-        button.DOColor(IsOpen ? buttonOpenColor : _buttonCloseColor, 0.1f).SetUpdate(true);
+        Color buttonColor = IsOpen ? buttonOpenColor : _buttonCloseColor;
 
-        _rect.DOKill();
+        if (instant)
+        {
+            button.color = buttonColor;
+        }
+        else
+        {
+            button.DOColor(buttonColor, 0.1f).SetUpdate(true);
+        }
+
+        Rect.DOKill();
+        arrow.DOKill();
+
+        Vector2 size = GetCurrentSize();
 
         // OPEN
         if (IsOpen)
         {
-            _rect.DOSizeDelta(new Vector2(_rect.sizeDelta.x, _startHeight + content.sizeDelta.y), tweenDuration).SetUpdate(true).SetEase(tweenEase).onComplete = () =>
-            {
-                contentGroup.blocksRaycasts = true;
-                _craftingUI.UpdateCurrentCategoryNavigation();
-            };
+            Vector3 arrowRot = Vector3.zero;
 
-            arrow.DORotate(Vector3.zero, tweenDuration).SetUpdate(true).SetEase(tweenEase);
+            if (instant)
+            {
+                Rect.sizeDelta = size;
+                contentGroup.blocksRaycasts = true;
+                CraftingUI.UpdateCurrentCategoryNavigation();
+                arrow.eulerAngles = arrowRot;
+            }
+            else
+            {
+                Rect.DOSizeDelta(size, tweenDuration).SetUpdate(true).SetEase(tweenEase).onComplete = () =>
+                {
+                    contentGroup.blocksRaycasts = true;
+                    CraftingUI.UpdateCurrentCategoryNavigation();
+                };
+
+                arrow.DORotate(arrowRot, tweenDuration).SetUpdate(true).SetEase(tweenEase);
+            }
         }
         // CLOSE
         else
         {
-            _rect.DOSizeDelta(new Vector2(_rect.sizeDelta.x, _startHeight), tweenDuration).SetUpdate(true).SetEase(tweenEase);
+            Vector3 arrowRot = new(0, 0, 90);
 
-            arrow.DORotate(new Vector3(0, 0, 90), tweenDuration).SetUpdate(true).SetEase(tweenEase);
+            if (instant)
+            {
+                Rect.sizeDelta = size;
+                arrow.eulerAngles = arrowRot;
+            }
+            else
+            {
+                Rect.DOSizeDelta(size, tweenDuration).SetUpdate(true).SetEase(tweenEase);
+
+                arrow.DORotate(arrowRot, tweenDuration).SetUpdate(true).SetEase(tweenEase);
+            }
 
             contentGroup.blocksRaycasts = false;
-            _craftingUI.UpdateCurrentCategoryNavigation();
+            CraftingUI.UpdateCurrentCategoryNavigation();
         }
     }
 }
