@@ -242,7 +242,7 @@ public class ResourceUISlot : MonoBehaviour
         rect.pivot = thisRect.pivot;
         rect.sizeDelta = thisRect.sizeDelta;
         rect.position = thisRect.position;
-        rect.localScale = thisRect.lossyScale;
+        rect.localScale = Vector2.one;
 
         if (sdfGraphic != null)
         {
