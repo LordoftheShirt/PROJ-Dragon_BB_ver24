@@ -13,6 +13,9 @@ using UnityEngine;
 
     public Noise noise;
 
+    public float temperatureMultiplier;
+    public int musicStyle;
+
     public Biome()
     { }
 
