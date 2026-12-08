@@ -145,9 +145,10 @@ public class MiniMapManager : MonoBehaviour
         //Create the biome map gameobject and assign the mesh to it
         biomeGameObject = new GameObject("BiomeMap");
         biomeGameObject.transform.parent = playerMap;
-        biomeGameObject.transform.localPosition = new Vector3(-4.5f,0.001f,-4.5f);
+        biomeGameObject.transform.localPosition = new Vector3(-4.5f,0.001f,-5.5f);
         biomeGameObject.transform.rotation = playerMap.rotation;
         biomeGameObject.transform.localScale = new Vector3((1 / scale) * biomeMapResolution, 1, (1 / scale) * biomeMapResolution);
+        biomeGameObject.layer = LayerMask.NameToLayer("MinimapBiomeRenderLayer");
 
         biomeSize = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution; 
         biomeMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
@@ -273,7 +274,7 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    private void ClearMapOfObjects() { foreach (Transform child in playerMap) Destroy(child.gameObject); }
+    private void ClearMapOfObjects() { foreach (Transform child in playerMap) if(child != playerMap.GetChild(0)) Destroy(child.gameObject); }
 
     public void ActiveteOrDeactivateMap(InputAction.CallbackContext context)
     {
@@ -303,7 +304,7 @@ public class MiniMapManager : MonoBehaviour
         else
         {
             playerMap.gameObject.SetActive(showMap);
-            playerMap.localRotation = Quaternion.Euler(0, 0, playerMap.rotation.z);
+            playerMap.rotation = Quaternion.Euler(0, 0, playerMap.rotation.z);
         }
     }
 
