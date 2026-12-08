@@ -5,6 +5,7 @@ public class PlayerUpgrades : Singleton<PlayerUpgrades>
 {
     public float SpeedBoost { get; set; } = 0;
     public float ColdResistBoost { get; set; } = 0;
+    public float JumpHeightBoost { get; set; } = 0;
 
     private void OnEnable()
     {

@@ -309,7 +309,7 @@ namespace StarterAssets
 
                 if (jumpPressed && _jumpTimeoutDelta <= 0.0f)
                 {
-                    _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
+                    _verticalVelocity = Mathf.Sqrt(JumpHeight * (1 + _upgrades.JumpHeightBoost) * -2f * Gravity);
                 }
 
                 if (_jumpTimeoutDelta >= 0.0f)

@@ -4422,7 +4422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5226604684357743378, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -36.265
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5242162964524723992, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
       propertyPath: m_AnchorMax.y
@@ -5122,26 +5122,22 @@ PrefabInstance:
       propertyPath: interactionText
       value: 
       objectReference: {fileID: 5525102732225790164}
-    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
-      propertyPath: JumpTimeout
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 8239986961247497026, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: heatEffect
+      value: 
+      objectReference: {fileID: 5812296120650136506}
+    - target: {fileID: 8239986961247497026, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: damageEffect
+      value: 
+      objectReference: {fileID: 5302413503606212851}
+    - target: {fileID: 8239986961247497026, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: freezingEffect
+      value: 
+      objectReference: {fileID: 2217748926343467771}
     - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: camModifier
       value: 
       objectReference: {fileID: 2526424174783658359}
-    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
-      propertyPath: RotationSpeed
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
-      propertyPath: SpeedChangeRate
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 8616685848737228371, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
-      propertyPath: GroundLayers.m_Bits
-      value: 385
-      objectReference: {fileID: 0}
     - target: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_Name
       value: PlayerCapsule
@@ -5203,22 +5199,13 @@ PrefabInstance:
       addedObject: {fileID: 2045993950105186454}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 2434912319553636542}
-    - targetCorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7327419583527311137}
   m_SourcePrefab: {fileID: 100100000, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
---- !u!1 &2595275706332628392 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
-  m_PrefabInstance: {fileID: 6021554188364178428}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2434912319553636542
+--- !u!114 &2434912319553636542 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8239986961247497026, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+  m_PrefabInstance: {fileID: 6021554188364178428}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2595275706332628392}
   m_Enabled: 1
@@ -5226,92 +5213,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c97e3cccac89bf642837c1cd14c9045f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMeter
-  HealthDecayRate: 10
-  coldDamageInterval: 1
-  damageAnimationSlideDuration: 0.75
-  HealthRegenRate: 4
-  fallDamageSpeedThreshhold: 12
-  fallDamageMultiplier: 2
-  damageEffect: {fileID: 5302413503606212851}
-  freezingEffect: {fileID: 2217748926343467771}
-  heatEffect: {fileID: 5812296120650136506}
-  effectRate:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  heatWeightRestValue: 0.9
-  heatPeakWeight: 1
-  lastFreezeBarPercent: 0.15
-  lastFreezeFreezeBarWeight: 1
-  midFreezeBarPercent: 0.35
-  midFreezeFreezeBarWeight: 0.75
-  firstFreezeBarPercent: 0.55
-  firstFreezeFreezeBarWeight: 0.55
-  damagePeakWeight: 1
-  damageBarPercent: 0.25
-  damageWeightRestValue: 0.8
-  maxDamageVignetteInterval: 0.25
-  heatBuildupSpeed: 2.5
-  heatDecaySpeed: 0.8
-  freezeBuildupSpeed: 0.8
-  freezeDecaySpeed: 2.5
-  damageBuildupSpeed: 8
-  damageDecaySpeed: 2
-  damageSFX:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  walkedIntoHeatZoneSFX:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  freezingLittleSFX:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  freezingSomeSFX:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  freezingCriticalSFX:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+--- !u!1 &2595275706332628392 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8616685848737228372, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+  m_PrefabInstance: {fileID: 6021554188364178428}
+  m_PrefabAsset: {fileID: 0}
 --- !u!136 &7327419583527311137
 CapsuleCollider:
   m_ObjectHideFlags: 0

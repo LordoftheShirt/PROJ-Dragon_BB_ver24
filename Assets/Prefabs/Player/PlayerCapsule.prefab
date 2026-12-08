@@ -154,6 +154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8997996947095583982}
+  - component: {fileID: 8239986961247497026}
   - component: {fileID: 8616685848737228382}
   - component: {fileID: 7413844506479627764}
   - component: {fileID: 5572772612424339557}
@@ -186,6 +187,104 @@ Transform:
   - {fileID: 5393215578589016641}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8239986961247497026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8616685848737228372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c97e3cccac89bf642837c1cd14c9045f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMeter
+  HealthDecayRate: 10
+  coldDamageInterval: 1
+  damageAnimationSlideDuration: 0.75
+  HealthRegenRate: 4
+  fallDamageSpeedThreshhold: 12
+  fallDamageMultiplier: 2
+  damageEffect: {fileID: 0}
+  freezingEffect: {fileID: 0}
+  heatEffect: {fileID: 0}
+  effectRate:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  heatWeightRestValue: 0.9
+  heatPeakWeight: 1
+  lastFreezeBarPercent: 0.15
+  lastFreezeFreezeBarWeight: 1
+  midFreezeBarPercent: 0.35
+  midFreezeFreezeBarWeight: 0.75
+  firstFreezeBarPercent: 0.55
+  firstFreezeFreezeBarWeight: 0.55
+  damagePeakWeight: 1
+  damageBarPercent: 0.25
+  damageWeightRestValue: 0.8
+  maxDamageVignetteInterval: 0.25
+  heatBuildupSpeed: 2.5
+  heatDecaySpeed: 0.8
+  freezeBuildupSpeed: 0.8
+  freezeDecaySpeed: 2.5
+  damageBuildupSpeed: 8
+  damageDecaySpeed: 2
+  damageSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  walkedIntoHeatZoneSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  freezingLittleSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  freezingSomeSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  freezingCriticalSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!143 &8616685848737228382
 CharacterController:
   m_ObjectHideFlags: 0
@@ -266,11 +365,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoveSpeed: 4
   SprintSpeed: 6
-  RotationSpeed: 1
-  SpeedChangeRate: 3
-  JumpHeight: 1.2
+  RotationSpeed: 0.15
+  SpeedChangeRate: 15
+  JumpHeight: 0.8
   Gravity: -15
-  JumpTimeout: 0.1
+  JumpTimeout: 0
   FallTimeout: 0.15
   Grounded: 1
   _oldGrounded: 1
@@ -278,7 +377,7 @@ MonoBehaviour:
   GroundedRadius: 0.5
   GroundLayers:
     serializedVersion: 2
-    m_Bits: 129
+    m_Bits: 385
   CinemachineCameraTarget: {fileID: 4135013735270702863}
   TopClamp: 89
   BottomClamp: -89

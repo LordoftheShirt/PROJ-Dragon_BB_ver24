@@ -19,4 +19,22 @@ MonoBehaviour:
   description: Superpowers your jumps, increasing your jump height by ??% (TODO)
   maxStackSize: 1
   consumable: 0
-  itemComponents: []
+  itemComponents:
+  - {fileID: 3355355408171858287}
+--- !u!114 &3355355408171858287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c24bc92d2b43a447b1dd98c7a19ed3c, type: 3}
+  m_Name: JumpHeightUpgrade
+  m_EditorClassIdentifier: Assembly-CSharp::JumpHeightUpgrade
+  expandedInEditor: 1
+  orderInEditor: 0
+  item: {fileID: 11400000}
+  disableOnStart: 0
+  boost: 1.1
