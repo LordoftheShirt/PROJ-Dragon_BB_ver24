@@ -33,7 +33,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Cryoshield Suit
-  description: Improves cold resistance by 35%
+  description: Adds 35% more temperature armor, for a total of 132%
   maxStackSize: 1
   consumable: 0
   itemComponents:

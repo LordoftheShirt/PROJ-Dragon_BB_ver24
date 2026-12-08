@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerUpgrades : Singleton<PlayerUpgrades>
 {
+    public static Action OnProcessUpgrades { get; set; }
+
     public float SpeedBoost { get; set; } = 0;
     public float ColdResistBoost { get; set; } = 0;
     public float JumpHeightBoost { get; set; } = 0;
@@ -52,5 +54,7 @@ public class PlayerUpgrades : Singleton<PlayerUpgrades>
                 }
             }
         }
+
+        OnProcessUpgrades?.Invoke();
     }
 }

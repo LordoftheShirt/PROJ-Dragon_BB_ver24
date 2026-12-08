@@ -16,7 +16,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Thermal Lining
-  description: Improves cold resistance by 20%
+  description: Adds 20% temperature armor. Temperature armor is a buffer that is
+    depleted before your actual temperature
   maxStackSize: 1
   consumable: 0
   itemComponents:

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using System.Collections;
 using TMPro;
@@ -8,6 +9,12 @@ using UnityEngine.UI;
 public class PlayerUI : Singleton<PlayerUI>
 {
     public const string STORM_TIME_FORMAT = "mm':'ss";
+
+    public static readonly int TIME_PROP = Shader.PropertyToID("_T");
+    /*
+    public static readonly int MSDF_A_PROP = Shader.PropertyToID("_MSDF_A");
+    public static readonly int MSDF_B_PROP = Shader.PropertyToID("_MSDF_B");
+    */
 
     [Header("Top bar")]
     [SerializeField] private TMP_Text worldTempText;
@@ -20,8 +27,25 @@ public class PlayerUI : Singleton<PlayerUI>
 
     [Space]
     [SerializeField] private Slider warmthBar;
+    [SerializeField] private Image warmthBarImg;
+    [SerializeField] private Color warmthBarWarmColor;
+    [SerializeField] private Color warmthBarColdColor;
+    /*
     [SerializeField] private TMP_Text warmthText;
     private string _warmthFormat;
+    */
+    [SerializeField] private Slider warmthArmorBar;
+    [Space]
+    [SerializeField] private Image warmthIcon;
+    //[SerializeField] private Color[] warmthIconColors;
+    /*
+    [SerializeField] private Texture2D warmthIconWarmTex;
+    [SerializeField] private Texture2D warmthIconColdTex;
+    [SerializeField] private Texture2D warmthIconShieldTex;
+    */
+    private Material _warmthIconMaterial;
+    private bool _warmthState;
+    private bool _warmthAboveMax;
     private PlayerMeter _meter;
 
     [Space]
@@ -61,8 +85,17 @@ public class PlayerUI : Singleton<PlayerUI>
 
         _worldTempFormat = worldTempText.text;
         _hpFormat = hpText.text;
-        _warmthFormat = warmthText.text;
+        //_warmthFormat = warmthText.text;
         _stormTimeFormat = stormTimeText.text;
+
+        warmthIcon.material = _warmthIconMaterial = new(warmthIcon.material);
+        //warmthIcon.color = warmthIconColors[1];
+        _warmthIconMaterial.SetFloat(TIME_PROP, 1);
+        /*
+        _warmthIconMaterial.SetTexture(MSDF_A_PROP, warmthIconWarmTex);
+        _warmthIconMaterial.SetTexture(MSDF_B_PROP, warmthIconColdTex);
+        */
+        warmthBarImg.color = warmthBarWarmColor;
 
         ResourceType[] allResourceTypes = ResourceTypeUtil.GetAllResourceTypes();
         int length = allResourceTypes.Length;
@@ -78,7 +111,6 @@ public class PlayerUI : Singleton<PlayerUI>
         resourceUISlotTemplate.gameObject.SetActive(false);
 
         hpBar.maxValue = _meter.GetMaxHealth();
-        warmthBar.maxValue = _meter.GetMaxWarmth();
 
         UpdateHP();
         UpdateWarmth();
@@ -138,9 +170,55 @@ public class PlayerUI : Singleton<PlayerUI>
 
     private void UpdateWarmth()
     {
-        float warmth = _meter.GetCurrentWarmth();
-        warmthBar.value = warmth;
-        warmthText.text = string.Format(_warmthFormat, warmth);
+        float max = _meter.GetMaxWarmth();
+        float value = _meter.GetCurrentWarmth();
+
+        float value01 = Mathf.Clamp01(value / max);
+
+        bool state = value01 < 0.5f;
+
+        if (state)
+        {
+            warmthBar.normalizedValue = (0.5f - Mathf.Min(value01, 0.5f)) * 2f;
+        }
+        else
+        {
+            warmthBar.normalizedValue = Mathf.Max(value01 - 0.5f, 0) * 2f;
+        }
+
+        //warmthText.text = string.Format(_warmthFormat, warmth);
+
+        int? warmthIconNewState = null;
+
+        if (_warmthState != state)
+        {
+            _warmthState = state;
+
+            warmthBarImg.color = state ? warmthBarColdColor : warmthBarWarmColor;
+
+            warmthIconNewState = state ? 0 : 1;
+        }
+
+        bool aboveMax = value > max;
+
+        if (_warmthAboveMax != aboveMax)
+        {
+            _warmthAboveMax = aboveMax;
+            warmthIconNewState = aboveMax ? 2 : 1;
+        }
+
+        if (warmthIconNewState.HasValue)
+        {
+            _warmthIconMaterial.DOKill();
+            _warmthIconMaterial.DOFloat(warmthIconNewState.Value, TIME_PROP, 0.25f);
+
+            /*
+            warmthIcon.DOKill();
+            warmthIcon.DOColor(warmthIconColors[warmthIconNewState.Value], 0.25f);
+            */
+        }
+
+        warmthArmorBar.value = (value - max) / max;
     }
 
     private void UpdateStormTime()
