@@ -32,6 +32,7 @@ public class ForceFieldFadeIn : MonoBehaviour
         Vector3 playerPos = ReferenceManager.Instance.player.transform.position;
         float closestDistance = GetClosestDistance(playerPos);
 
+        /*
         if (closestDistance > appearDistance)
         {
             if (targetRenderer.enabled)
@@ -40,10 +41,11 @@ public class ForceFieldFadeIn : MonoBehaviour
                 mat.SetFloat(OpacityID, farOpacity);
             }
             return;
-        }
+        } */
 
+        /*
         if (!targetRenderer.enabled)
-            targetRenderer.enabled = true;
+            targetRenderer.enabled = true; */
 
         float t = Mathf.InverseLerp(minDistance, appearDistance, closestDistance);
         float currentOpacity = Mathf.Lerp(closeOpacity, farOpacity, t);

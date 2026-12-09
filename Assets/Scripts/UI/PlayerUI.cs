@@ -30,6 +30,8 @@ public class PlayerUI : Singleton<PlayerUI>
     [SerializeField] private Image warmthBarImg;
     [SerializeField] private Color warmthBarWarmColor;
     [SerializeField] private Color warmthBarColdColor;
+    public Color WarmthBarWarmColor => warmthBarWarmColor;
+    public Color WarmthBarColdColor => warmthBarColdColor;
     /*
     [SerializeField] private TMP_Text warmthText;
     private string _warmthFormat;
