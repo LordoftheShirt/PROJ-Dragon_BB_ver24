@@ -1,12 +1,14 @@
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 // menial comment to modify file and possibly get it pushable to main
 public enum NoiseType
 {
     None,
     Perlin,
-    Simplex
+    Simplex,
+    DeformationSimplex
 }
 
 
@@ -34,6 +36,24 @@ public class Noise : ScriptableObject
                 break;
             case NoiseType.Simplex:
                 y = noise.snoise(new float2(z * zoom, x * zoom)) * strength;
+                break;
+            case NoiseType.DeformationSimplex:
+
+                float2 pos = new float2(x, z);
+                float value = noise.srnoise(pos / 5 * 1, ReferenceManager.Instance.seedManager.Seed());
+                value = value * 0.5f;// + 0.5f;
+                float absValue = Mathf.Abs(value);
+                absValue *= 5;
+                absValue += strength / 2;
+                absValue += Mathf.PerlinNoise((x) * .06f, (z) * .06f) * (strength / 4);
+                if (absValue > 15f)
+                {
+                    absValue = noise.snoise(new float2(z * .03f, x * .03f));
+                    absValue = 1;
+                }
+                float perlin = Mathf.PerlinNoise((x) * zoom, (z) * zoom) * strength;
+
+                y = perlin * absValue;
                 break;
         }
 

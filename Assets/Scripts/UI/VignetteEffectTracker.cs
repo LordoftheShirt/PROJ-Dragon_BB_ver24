@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class VignetteEffectTracker : MonoBehaviour
 {
@@ -10,44 +12,109 @@ public class VignetteEffectTracker : MonoBehaviour
     [SerializeField] private RectTransform healthBar;
     [SerializeField] private RectTransform coldBar;
 
+    [SerializeField] private Image coldBarImage;
+    private Color warmColor;
+    private float previousMaxHealth = 0;
+
+    private Image fcImage;
+    //private Image mcImage;
+    //private Image lcImage;
+
+    private bool notWorking = true;
+
 
     private void Start()
     {
-        firstColdThreshold.gameObject.SetActive(true);
-        midColdThreshold.gameObject.SetActive(true);
-        lastColdThreshold.gameObject.SetActive(true);
-        healthThreshold.gameObject.SetActive(true);
+        if (coldBarImage != null)
+        {
+            warmColor = coldBarImage.color;
+        }
+
+
+        if (firstColdThreshold != null)
+        {
+            fcImage = firstColdThreshold.GetComponent<Image>();
+            firstColdThreshold.gameObject.SetActive(true);
+        }
+        if (midColdThreshold != null)
+        {
+            //mcImage = midColdThreshold.GetComponent<Image>();
+            midColdThreshold.gameObject.SetActive(true);
+        }
+        if (lastColdThreshold != null)
+        {
+            //lcImage = lastColdThreshold.GetComponent<Image>();
+            lastColdThreshold.gameObject.SetActive(true);
+        }
+
+        if (healthThreshold != null)
+        {
+            healthThreshold.gameObject.SetActive(true);
+
+        }
     }
 
     // make this simply a start later once testing is done.
     void FixedUpdate()
     {
-        if (healthBar != null)
+        if (previousMaxHealth != PlayerMeter.Instance.GetMaxHealth())
         {
-            if (healthThreshold != null)
+            if (healthBar != null)
             {
-                MoveThresholdIndicator(PlayerMeter.Instance.DamagePercent, healthBar, healthThreshold);
+                if (healthThreshold != null)
+                {
+                    MoveThresholdIndicator(PlayerMeter.Instance.DamagePercent, healthBar, healthThreshold);
+                }
             }
+
+
+            if (coldBar != null)
+            {
+                if (firstColdThreshold != null)
+                {
+                    MoveThresholdIndicator(PlayerMeter.Instance.FirstFreezePercent, coldBar, firstColdThreshold);
+                }
+
+                if (midColdThreshold != null)
+                {
+                    MoveThresholdIndicator(PlayerMeter.Instance.MidFreezePercent, coldBar, midColdThreshold);
+                }
+
+                if (lastColdThreshold != null)
+                {
+                    MoveThresholdIndicator(PlayerMeter.Instance.LastFreezePercent, coldBar, lastColdThreshold);
+                }
+
+            }
+
+            previousMaxHealth = PlayerMeter.Instance.GetMaxHealth();
+        }
+        
+        if(notWorking == true)
+        {
+            return;
         }
 
-
-        if (coldBar != null)
+        // instead look for when armor slider is 0?
+        if (warmColor != null)
         {
-            if (firstColdThreshold != null)
+            
+            if (warmColor != coldBarImage.color)
             {
-                MoveThresholdIndicator(PlayerMeter.Instance.FirstFreezePercent, coldBar, firstColdThreshold);
-            }
+                Debug.Log("Fade in");
 
-            if (midColdThreshold != null)
+                fcImage.color = new Color(fcImage.color.r, fcImage.color.g, fcImage.color.b, Mathf.MoveTowards(fcImage.color.a, 1f, Time.fixedDeltaTime));
+            }
+            else if (warmColor == coldBarImage.color)
             {
-                MoveThresholdIndicator(PlayerMeter.Instance.MidFreezePercent, coldBar, midColdThreshold);
-            }
+                Debug.Log("Fade out");
 
-            if (lastColdThreshold != null)
+                fcImage.color = new Color(fcImage.color.r, fcImage.color.g, fcImage.color.b, Mathf.MoveTowards(fcImage.color.a, 0f, Time.fixedDeltaTime));
+            }
+            else if (1==1)
             {
-                MoveThresholdIndicator(PlayerMeter.Instance.LastFreezePercent, coldBar, lastColdThreshold);
+                Debug.Log("No change");
             }
-
         }
     }
 

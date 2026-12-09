@@ -189,7 +189,10 @@ public class ResourceHandler : MonoBehaviour
         if (hit == null) return;
 
         Vector3 pos = hit.Item1;
-        GameObject obj = Instantiate(POI, pos, transform.rotation, hit.Item2);
+        var lookPos = Vector3.zero - pos;
+        lookPos.y = 0;
+        Quaternion rot = Quaternion.LookRotation(lookPos) * Quaternion.Euler(0, UnityEngine.Random.Range(-45f, 45f), 0f);
+        GameObject obj = Instantiate(POI, pos, rot, hit.Item2);
         POIChest script = obj.GetComponent<POIChest>();
 
         if (bp != null)

@@ -12,6 +12,7 @@ using UnityEngine;
     public int chanceForThermalCrystals;
 
     public Noise noise;
+    public Color vfxColor;
 
     public float temperatureMultiplier;
     public int musicStyle;

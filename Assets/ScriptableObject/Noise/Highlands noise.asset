@@ -15,4 +15,4 @@ MonoBehaviour:
   strength: 50
   zoom: 0.012
   cutoffPoint: 0
-  type: 2
+  type: 1

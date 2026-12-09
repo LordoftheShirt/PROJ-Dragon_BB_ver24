@@ -6,6 +6,7 @@ public class DayNightManager : MonoBehaviour
     public float DayTimer => dayTimer;
     public float DayDuration => dayDuration;
     public Light DirectionalLight => directionalLight;
+    public float ColdMultiplyer => coldMultiplyer;
 
     [Header("Settings")]
     [SerializeField] private float dayDuration = 60f;
