@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 3058454260273352574}
   - component: {fileID: 5046293295825093072}
   - component: {fileID: 5479802173748843849}
+  - component: {fileID: 1150801110045472158}
+  - component: {fileID: 1541705155216180544}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -49,12 +51,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReferenceManager
   mapManager: {fileID: 3058454260273352574}
+  mapBiomeMaterial: {fileID: 2100000, guid: cea18979e92f5614c86bd1b7d3d8dd16, type: 2}
   dayNightManager: {fileID: 8243468339349818222}
-  terrainGenerator: {fileID: 0}
+  terrainManager: {fileID: 0}
+  biomeHandler: {fileID: 0}
+  seedManager: {fileID: 1150801110045472158}
   loadingScreen: {fileID: 5479802173748843849}
   player: {fileID: 0}
   playerMeter: {fileID: 0}
-  sleepNewWorld: {fileID: 0}
+  playerCameraRoot: {fileID: 0}
+  sleepAnimation: {fileID: 1541705155216180544}
   gameManager: {fileID: 5046293295825093072}
   cabbin: {fileID: 0}
   resourceClusterPrefab: {fileID: 1282608504125897185, guid: 40b62df958b81d444a0468e31be2b6a8, type: 3}
@@ -148,7 +154,6 @@ MonoBehaviour:
   - {fileID: 8927763020995527257, guid: e5e80d7e9e702764990c4e79af8c7c84, type: 3}
   - {fileID: 8927763020995527257, guid: b5dc5471b6fec2046845a412e3227169, type: 3}
   scale: 110
-  xRotation: -70
   mapItem: {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
   mapPrompt: {fileID: 0}
 --- !u!114 &5046293295825093072
@@ -176,3 +181,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadingScreen
   lodingScreen: {fileID: 0}
+--- !u!114 &1150801110045472158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7659324314623727060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e994b61077a1be94387fbf5e3af4008f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SeedManager
+  seed: 0
+--- !u!114 &1541705155216180544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7659324314623727060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88bf6cf63c6bf1948b2ee79a2b5fa04c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SleepAnimation
+  sleepAnimationGroup: {fileID: 0}
+  sleepAnimationSpeed: 2

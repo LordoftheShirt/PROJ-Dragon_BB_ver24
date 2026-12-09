@@ -17,7 +17,7 @@ public class MiniMapManager : MonoBehaviour
     [SerializeField] private GameObject[] mapObjectTokenPrefabs;
     [Header("Settings")]
     [Tooltip("The scale factor for the minimap. If its a larger value, the minimap will be more zoomed out. Ex: 5 means a map in 1:5 scale")]
-    [SerializeField] private int scale = 110;
+    private int scale;
     [SerializeField] private Item mapItem;
     [SerializeField] private GameObject mapPrompt;
     #endregion
