@@ -40,6 +40,7 @@ public class PlayerUpgrades : Singleton<PlayerUpgrades>
 
         SpeedBoost = 0;
         ColdResistBoost = 0;
+        JumpHeightBoost = 0;
 
         foreach (var item in AssetStorage.GetAssetsOfType<Item>())
         {
