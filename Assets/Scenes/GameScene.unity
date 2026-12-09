@@ -225,8 +225,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 80025b1692f4e4f4ebb76960ac77c054, type: 2}
   - {fileID: 11400000, guid: e3c0e5ddba8ab5540ab2ec286bf69645, type: 2}
   - {fileID: 11400000, guid: 41fadfbbfa11e344bb67bd60ac3e8356, type: 2}
-  poiRange: 50
-  poiVariation: 20
+  poiRange: 275
+  poiVariation: 10
 --- !u!114 &182051275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,8 +242,7 @@ MonoBehaviour:
   biomeBlendRadius: 20
   biomeInnerRadius: 200
   biomeMiddleRadius: 350
-  voronoiGridSize: 8
-  biomePlacementRandomness: 0.5
+  biomePlacementRandomness: 0.3
   possibleBiomes:
   - {fileID: 11400000, guid: 4d230428f47b04745b76c2a6b94bd1d7, type: 2}
   - {fileID: 11400000, guid: 75a1b62ea91569a4c8b3554bc9c38f19, type: 2}
@@ -273,14 +272,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainManager
   chunkloading: 0
-  chunkCount: 20
+  chunkCount: 25
   chunkSize: 50
   terrainMaterial: {fileID: 2100000, guid: 2b67d83bc55573b4faba214ccce832a1, type: 2}
   house: {fileID: 976564111}
   tree: {fileID: 5205664436387648233, guid: 2688d08625e41274b930cafb8970bd44, type: 3}
   researchStation: {fileID: 571453708}
-  researchStationSpawningMinRadius: 200
-  researchStationSpawningMaxRadius: 220
+  researchStationSpawningMinRadius: 490
+  researchStationSpawningMaxRadius: 495
+  doCurrentBiomeChecks: 1
 --- !u!4 &182051278
 Transform:
   m_ObjectHideFlags: 0
@@ -1288,7 +1288,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 881193398301843028, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -59.99939
+      value: -59.999268
       objectReference: {fileID: 0}
     - target: {fileID: 1593804173212233310, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_SizeDelta.x
