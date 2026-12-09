@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4531915430623202276}
   - component: {fileID: 3547616943255685999}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3169151404660893194}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ScrapResourceToken
   m_TagString: Untagged
   m_Icon: {fileID: 0}

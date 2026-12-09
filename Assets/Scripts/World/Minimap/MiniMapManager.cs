@@ -17,7 +17,7 @@ public class MiniMapManager : MonoBehaviour
     [SerializeField] private GameObject[] mapObjectTokenPrefabs;
     [Header("Settings")]
     [Tooltip("The scale factor for the minimap. If its a larger value, the minimap will be more zoomed out. Ex: 5 means a map in 1:5 scale")]
-    [SerializeField] private float scale = 110;
+    [SerializeField] private int scale = 110;
     [SerializeField] private Item mapItem;
     [SerializeField] private GameObject mapPrompt;
     #endregion
@@ -51,7 +51,6 @@ public class MiniMapManager : MonoBehaviour
     private int[] triangles;
     private Vector2[] uvs;
     private Color[] colors;
-    private int biomeSize;
 
     private void Start()
     {
@@ -118,8 +117,8 @@ public class MiniMapManager : MonoBehaviour
         ClearMapOfObjects();
         Instantiate(cabbinTokenPrefab, playerMap.position, playerMap.rotation, playerMap);
 
-        CreateMapObjects();
         CreateBiomeMap();
+        CreateMapObjects();
 
         mapObjects.Clear();
     }
@@ -142,15 +141,18 @@ public class MiniMapManager : MonoBehaviour
     {
         biomeMesh.Clear();
 
+        scale = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution;
+        float newBiomeScale = scale / ((float)ReferenceManager.Instance.biomeHandler.biomeMiddleRadius + ReferenceManager.Instance.terrainManager.chunkSize) / 10f;
+
         //Create the biome map gameobject and assign the mesh to it
         biomeGameObject = new GameObject("BiomeMap");
-        biomeGameObject.transform.parent = playerMap;
-        biomeGameObject.transform.localPosition = new Vector3(-4.5f,0.001f,-5.5f);
+        biomeGameObject.transform.parent = playerMap; 
+        biomeGameObject.transform.localScale = new Vector3(newBiomeScale, 1f, newBiomeScale);
         biomeGameObject.transform.rotation = playerMap.rotation;
-        biomeGameObject.transform.localScale = new Vector3((1 / scale) * biomeMapResolution, 1, (1 / scale) * biomeMapResolution);
-        biomeGameObject.layer = LayerMask.NameToLayer("MinimapBiomeRenderLayer");
+        biomeGameObject.transform.localPosition = new Vector3(-scale * newBiomeScale / 2f, 0.0001f, -scale * newBiomeScale / 2f);
 
-        biomeSize = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution; 
+        biomeGameObject.layer = LayerMask.NameToLayer("MinimapBiomeRenderLayer"); 
+
         biomeMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
 
         //Assign varibles
@@ -177,13 +179,13 @@ public class MiniMapManager : MonoBehaviour
 
     private void CreateBiomeMeshShape()
     {
-        vertices = new Vector3[(biomeSize + 1) * (biomeSize + 1)];
+        vertices = new Vector3[(scale + 1) * (scale + 1)];
 
-        for (int i = 0, z = 0; z <= biomeSize; z++)
+        for (int i = 0, z = 0; z <= scale; z++)
         {
-            for (int x = 0; x <= biomeSize; x ++)
+            for (int x = 0; x <= scale; x ++)
             {
-                int pos = (z * biomeSize) + x;
+                int pos = (z * scale) + x;
 
                 float y = 0;
 
@@ -197,21 +199,21 @@ public class MiniMapManager : MonoBehaviour
     {
         // 6 verts are used to create a square (which is 2 triangels)
 
-        triangles = new int[biomeSize * biomeSize * 6];
+        triangles = new int[scale * scale * 6];
         int vert = 0;
         int tris = 0;
 
         //loop through rows and create the triangles
-        for (int z = 0; z < biomeSize; z++)
+        for (int z = 0; z < scale; z++)
         {
-            for (int x = 0; x < biomeSize; x++)
+            for (int x = 0; x < scale; x++)
             {
                 triangles[tris + 0] = vert + 0;
-                triangles[tris + 1] = vert + biomeSize + 1;
+                triangles[tris + 1] = vert + scale + 1;
                 triangles[tris + 2] = vert + 1;
                 triangles[tris + 3] = vert + 1;
-                triangles[tris + 4] = vert + biomeSize + 1;
-                triangles[tris + 5] = vert + biomeSize + 2;
+                triangles[tris + 4] = vert + scale + 1;
+                triangles[tris + 5] = vert + scale + 2;
 
                 vert++;
                 tris += 6;
@@ -224,12 +226,12 @@ public class MiniMapManager : MonoBehaviour
         colors = new Color[vertices.Length];
         uvs = new Vector2[vertices.Length];
 
-        for (int i = 0, z = 0; z <= biomeSize; z++)
+        for (int i = 0, z = 0; z <= scale; z++)
         {
-            for (int x = 0; x <= biomeSize; x++)
+            for (int x = 0; x <= scale; x++)
             {
-                uvs[i] = new Vector2((float)x / biomeSize, (float)z / biomeSize);
-                int pos = (z * biomeMapResolution* biomeMapResolution * biomeSize) + (x * biomeMapResolution);
+                uvs[i] = new Vector2((float)x / scale, (float)z / scale);
+                int pos = (z * biomeMapResolution* biomeMapResolution * scale) + (x * biomeMapResolution);
                 int biome = terrainManager.TerrainInfo.BiomeMap[pos];
 
                 //if (biome != null)
@@ -308,7 +310,8 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    public void SetMapScale(float newScale) { scale = newScale; }
+    public void SetMapScale(int newScale) { scale = newScale; }
+
     private void OnItemChanged(Item item, int count, int change)
     {
         if (item == mapItem && change > 0)

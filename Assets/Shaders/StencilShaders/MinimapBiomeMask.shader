@@ -7,7 +7,7 @@ Shader "Custom/MinimapBiomeMask"
 
     SubShader
     {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" }
+        Tags { "RenderType" = "Transparent+1" "RenderPipeline" = "UniversalPipeline" }
 
         Pass
         {
