@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Spring-Assisted Boots
-  description: Superpowers your jumps, increasing your jump height by ??% (TODO)
+  description: Superpowers your jumps, increasing your jump height by 100%
   maxStackSize: 1
   consumable: 0
   itemComponents:
@@ -37,4 +37,4 @@ MonoBehaviour:
   orderInEditor: 0
   item: {fileID: 11400000}
   disableOnStart: 0
-  boost: 1.1
+  boost: 1

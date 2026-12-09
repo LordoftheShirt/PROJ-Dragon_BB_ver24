@@ -309,17 +309,17 @@ public class PlayerMeter : Singleton<PlayerMeter>
     {
         currentWarmth += amount;
 
-        if (currentWarmth > maxWarmth)
-            currentWarmth = maxWarmth;
+        float max = GetMaxWarmthWithUpgrades();
+
+        if (currentWarmth > max)
+            currentWarmth = max;
     }
 
 
     void Decay()
     {
-        float resistance = 1 + _upgrades.ColdResistBoost;
-
         // when DecayRate is 1, it takes 100 seconds to go from 100 to 0. when DecayRate is 2, it takes 50 seconds. when DecayRate is 0.5, it takes 200 seconds.
-        currentWarmth -= warmthDecayRate / resistance * Time.deltaTime;
+        currentWarmth -= warmthDecayRate * Time.deltaTime;
 
         // Frost damage
         if (currentWarmth <= 0)
@@ -380,13 +380,14 @@ public class PlayerMeter : Singleton<PlayerMeter>
     public void ResetMeter()
     {
         respawning = false;
-        currentWarmth = maxWarmth;
+        currentWarmth = GetMaxWarmthWithUpgrades();
         previousWarmth = currentHealth;
 
         currentHealth = maxHealth;
     }
 
     public float GetMaxWarmth() { return maxWarmth; }
+    public float GetMaxWarmthWithUpgrades() { return maxWarmth + maxWarmth * _upgrades.ColdResistBoost; }
     public float GetMaxHealth() { return maxHealth; }
     public float GetCurrentWarmth() { return currentWarmth; }
     public float GetCurrentHealth() { return currentHealth; }

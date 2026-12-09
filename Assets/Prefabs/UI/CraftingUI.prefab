@@ -2214,6 +2214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingUI
   mainPanel: {fileID: 650943577477654758}
   closeButton: {fileID: 925381066648212061}
+  startingCategory: 2
   categoryTemplate: {fileID: 7802623148465991921}
   blueprintParent: {fileID: 7552463384543630557}
   dropdownTemplate: {fileID: 6108889305998741621}

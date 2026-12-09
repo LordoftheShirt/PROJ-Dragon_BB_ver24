@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Heat-Sealed Suit
-  description: Improves cold resistance by 25%
+  description: Adds 25% more temperature armor, for a total of 67%
   maxStackSize: 1
   consumable: 0
   itemComponents:

@@ -39,6 +39,7 @@ public class CraftingUI : Singleton<CraftingUI>
     
     [Space]
     [SerializeField] private Selectable closeButton;
+    [SerializeField] private BlueprintCategory startingCategory;
     [SerializeField] private CraftingUICategory categoryTemplate;
     private CraftingUICategory[] _categories;
     [SerializeField] private RectTransform blueprintParent;
@@ -90,6 +91,7 @@ public class CraftingUI : Singleton<CraftingUI>
         _allCategories = (BlueprintCategory[])Enum.GetValues(typeof(BlueprintCategory));
         _categoryAmount = _allCategories.Length;
         _categories = new CraftingUICategory[_categoryAmount];
+        _currentCategory = startingCategory;
 
         for (int i = 0; i < _categoryAmount; i++)
         {
