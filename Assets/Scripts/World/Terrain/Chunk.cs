@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 
 // menial comment to modify file and possibly get it pushable to main
@@ -23,9 +24,10 @@ public class Chunk : MonoBehaviour
     private TerrainInfo terrainInfo;
     private bool isCentreChunk = false;
 
-
+    private float[,] heightMap;
 
     private GameObject treeContainer;
+    private GameObject decorContainer;
 
 
 
@@ -37,11 +39,16 @@ public class Chunk : MonoBehaviour
         this.chunkX = chunkX;
         this.chunkZ = chunkZ;
 
+        heightMap = new float[(size +1),(size +1)];
+
         chunkOffsetX = chunkX * size;
         chunkOffsetZ = chunkZ * size;
 
         treeContainer = new GameObject("Tree Container");
         treeContainer.transform.parent = this.transform;
+
+        decorContainer = new GameObject("Decor Container");
+        decorContainer.transform.parent = this.transform;
 
         gameObject.AddComponent<MeshFilter>();
         gameObject.AddComponent<MeshCollider>();
@@ -72,6 +79,7 @@ public class Chunk : MonoBehaviour
         UpdateMesh();
         PlaceChunk();
         PlaceTrees();
+        PlaceGrass();
     }
 
     private void CreateMeshShape()
@@ -97,8 +105,8 @@ public class Chunk : MonoBehaviour
                     y += (terrainInfo.BiomeMapNormalized[pos].weights[c] * terrainInfo.ChosenBiomes[c].GetNoise(x+ chunkOffsetX + newNoise, z + chunkOffsetZ + newNoise));
                 }
 
-
                 vertices[i] = new Vector3(x, y, z );
+                heightMap[z,x] = y;
                 i++;
             }
         }
@@ -225,4 +233,29 @@ public class Chunk : MonoBehaviour
             }
         }
     }
+
+    private void PlaceGrass()
+    {
+        for (int i = 0, z = 0; z <= size; z++)
+        {
+            for (int x = 0; x <= size; x++)
+            {
+                int chance = UnityEngine.Random.Range(0, 100);
+
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+                float weight = terrainInfo.BiomeMapNormalized[pos].weights[0];
+
+                if (weight > 0.5f)
+                {
+                    if (chance % 17 == 0)
+                    {
+                        Instantiate(ReferenceManager.Instance.decorationPrefabs[0],  new Vector3(x + (chunkX * size), heightMap[z,x],z+ (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f), decorContainer.transform);
+                    }
+                }
+
+                i++;
+            }
+        }
+    }
+
 }
