@@ -100,8 +100,6 @@ public class CraftingUIDropdown : MonoBehaviour
     {
         TrySetStartHeight();
 
-        contentGroup.blocksRaycasts = false;
-
         _buttonCloseColor = button.color;
     }
 
@@ -111,9 +109,13 @@ public class CraftingUIDropdown : MonoBehaviour
 
         Rect.sizeDelta = GetCurrentSize();
 
+        contentGroup.blocksRaycasts = IsOpen;
+
         yield return null;
 
         Rect.sizeDelta = GetCurrentSize();
+
+        contentGroup.blocksRaycasts = IsOpen;
     }
 
     private void TrySetStartHeight()
