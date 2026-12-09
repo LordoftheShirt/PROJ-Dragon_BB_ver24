@@ -33,7 +33,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Insulated Parka
-  description: Improves cold resistance by 22%
+  description: Adds 22% more temperature armor, for a total of 42%
   maxStackSize: 1
   consumable: 0
   itemComponents:

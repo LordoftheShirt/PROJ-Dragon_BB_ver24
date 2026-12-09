@@ -68,4 +68,13 @@ public class ForceFieldFadeIn : MonoBehaviour
 
         return Mathf.Sqrt(minSqrDist);
     }
+
+    public void TurnOffColliders()
+    {
+        foreach (var col in colliders)
+        {
+            col.enabled = false;
+        }
+    }
+
 }

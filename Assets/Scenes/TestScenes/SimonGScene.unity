@@ -273,6 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a08510ffb1a3f524e8a039d022316fb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainManager
+  chunkloading: 0
   chunkCount: 20
   chunkSize: 50
   terrainMaterial: {fileID: 2100000, guid: 2b67d83bc55573b4faba214ccce832a1, type: 2}
@@ -2357,6 +2358,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1209059442355871496, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
+      propertyPath: m_Name
+      value: ColliderContainer (Script)
+      objectReference: {fileID: 0}
     - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
