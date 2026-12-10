@@ -23,6 +23,6 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public ResourceCluster resourceClusterPrefab;
     public ResourceNode[] resourceNodePrefabs;
 
-
+    public GameObject[] decorationPrefabs;
 }
 
