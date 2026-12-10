@@ -13,6 +13,7 @@ Shader "Custom/MinimapBiomeMask"
         {
             Blend Zero One
             ZWrite Off
+            ZTest Always
 
             Stencil
             {

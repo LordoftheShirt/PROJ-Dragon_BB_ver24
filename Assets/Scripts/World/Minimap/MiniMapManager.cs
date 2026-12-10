@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
+//using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.PlayerSettings;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
-using static UnityEngine.TerrainTools.PaintContext;
+//using static UnityEditor.PlayerSettings;
+//using static UnityEditor.Searcher.SearcherWindow.Alignment;
+//using static UnityEngine.TerrainTools.PaintContext;
 
 public class MiniMapManager : MonoBehaviour
 {
@@ -16,8 +16,7 @@ public class MiniMapManager : MonoBehaviour
     [SerializeField] private GameObject cabbinTokenPrefab;
     [SerializeField] private GameObject[] mapObjectTokenPrefabs;
     [Header("Settings")]
-    [Tooltip("The scale factor for the minimap. If its a larger value, the minimap will be more zoomed out. Ex: 5 means a map in 1:5 scale")]
-    private int scale;
+    [SerializeField] private int biomeReselutionRatio = 250;
     [SerializeField] private Item mapItem;
     [SerializeField] private GameObject mapPrompt;
     #endregion
@@ -37,7 +36,10 @@ public class MiniMapManager : MonoBehaviour
     private bool inLerp;
     #endregion
 
+
+    private int scale;
     private float size = 0.9f;
+    float newBiomeScale;
     private List<GameObject> mapObjects = new List<GameObject>();
     private bool isOpen, lookingAtMap;   
 
@@ -46,7 +48,7 @@ public class MiniMapManager : MonoBehaviour
     private TerrainManager terrainManager;
     private GameObject biomeGameObject;
     private Mesh biomeMesh;
-    private int biomeMapResolution = 4;
+    private int biomeMapResolution = 5;
     private Vector3[] vertices;
     private int[] triangles;
     private Vector2[] uvs;
@@ -65,6 +67,8 @@ public class MiniMapManager : MonoBehaviour
 
         biomeMesh = new Mesh();
     }
+
+    #region LerpAnimation
 
     private void FixedUpdate()
     {
@@ -109,6 +113,7 @@ public class MiniMapManager : MonoBehaviour
         if(timer >= 1)
             inLerp = false;
     }
+    #endregion
 
     public void CreateMap()
     {
@@ -135,15 +140,20 @@ public class MiniMapManager : MonoBehaviour
                 Instantiate(mapObjectTokenPrefabs[(int)node.GetResourceType()], mapObjectPosition, playerMap.rotation, playerMap);
         }
     }
-    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate - ((cabbinCordinate - objectCordinate) / scale); }
+    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate - ((cabbinCordinate - objectCordinate) / newBiomeScale); }
 
     private void CreateBiomeMap()
     {
         biomeMesh.Clear();
 
+        biomeMapResolution = terrainManager.TerrainInfo.TerrainSize / biomeReselutionRatio;
         scale = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution;
-        float newBiomeScale = scale / ((float)ReferenceManager.Instance.biomeHandler.biomeMiddleRadius + ReferenceManager.Instance.terrainManager.chunkSize) / 10f;
 
+        //Calculates current scale of the biome map gameobject
+        newBiomeScale = (float)scale / (ReferenceManager.Instance.biomeHandler.biomeMiddleRadius + ReferenceManager.Instance.terrainManager.chunkSize) / 10f;
+
+        Debug.Log("biomeMapreselution:" + biomeMapResolution + " scale: " + scale + " newbiomesize: " + newBiomeScale);
+        
         //Create the biome map gameobject and assign the mesh to it
         biomeGameObject = new GameObject("BiomeMap");
         biomeGameObject.transform.parent = playerMap; 
@@ -167,10 +177,7 @@ public class MiniMapManager : MonoBehaviour
         biomeMesh.RecalculateTangents();
 
         biomeMesh.uv = uvs;
-        biomeMesh.colors = colors;
-
-        Debug.Log("Biome map created with " + vertices.Length + " vertices and " + triangles.Length / 3 + " triangles." + "\nWith uv: " + uvs.Length + " and colors: " + colors.Length);
-                
+        biomeMesh.colors = colors;        
 
         biomeGameObject.AddComponent<MeshFilter>().mesh = biomeMesh;
         biomeGameObject.AddComponent<MeshRenderer>().material = ReferenceManager.Instance.mapBiomeMaterial;
@@ -231,12 +238,10 @@ public class MiniMapManager : MonoBehaviour
             for (int x = 0; x <= scale; x++)
             {
                 uvs[i] = new Vector2((float)x / scale, (float)z / scale);
-                int pos = (z * biomeMapResolution* biomeMapResolution * scale) + (x * biomeMapResolution);
+                int pos = (z * biomeMapResolution * biomeMapResolution * scale) + (x * biomeMapResolution);
                 int biome = terrainManager.TerrainInfo.BiomeMap[pos];
 
-                //if (biome != null)
                 colors[i] = new Color(1, 0, 0);
-                //Debug.Log("Biome at position " + pos + " is " + biome.name + " with color " + colors[i]);
 
                 switch(biome)
                 {   
@@ -309,8 +314,6 @@ public class MiniMapManager : MonoBehaviour
             playerMap.rotation = Quaternion.Euler(0, 0, playerMap.rotation.z);
         }
     }
-
-    public void SetMapScale(int newScale) { scale = newScale; }
 
     private void OnItemChanged(Item item, int count, int change)
     {
