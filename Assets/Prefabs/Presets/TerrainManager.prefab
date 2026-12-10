@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4413390577534479636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7706711457255426519}
+  - component: {fileID: 5602739933421137385}
+  - component: {fileID: 1989252994941151130}
+  - component: {fileID: 8764423821658119935}
+  - component: {fileID: 7225584060626317518}
+  - component: {fileID: 7989437450133738626}
+  m_Layer: 7
+  m_Name: TerrainManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7706711457255426519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413390577534479636}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5602739933421137385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413390577534479636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a08510ffb1a3f524e8a039d022316fb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainManager
+  chunkloading: 0
+  chunkCount: 25
+  chunkSize: 50
+  terrainMaterial: {fileID: 2100000, guid: 2b67d83bc55573b4faba214ccce832a1, type: 2}
+  house: {fileID: 0}
+  tree: {fileID: 5205664436387648233, guid: 2688d08625e41274b930cafb8970bd44, type: 3}
+  researchStation: {fileID: 0}
+  researchStationSpawningMinRadius: 490
+  researchStationSpawningMaxRadius: 495
+  doCurrentBiomeChecks: 1
+--- !u!114 &1989252994941151130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413390577534479636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea93a575f650cf4db21829965d7c807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkHandler
+--- !u!114 &8764423821658119935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413390577534479636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc6030b9fd52f5742b067fd88fe2453c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeHandler
+  biomeBlendRadius: 20
+  biomeInnerRadius: 200
+  biomeMiddleRadius: 350
+  biomePlacementRandomness: 0.3
+  possibleBiomes:
+  - {fileID: 11400000, guid: 4d230428f47b04745b76c2a6b94bd1d7, type: 2}
+  - {fileID: 11400000, guid: 75a1b62ea91569a4c8b3554bc9c38f19, type: 2}
+  - {fileID: 11400000, guid: 69822a267062aff498107b62afeee5ed, type: 2}
+--- !u!114 &7225584060626317518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413390577534479636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7845921cce542bd43860cfbe2780f10f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceHandler
+  POI: {fileID: 2029477168497589526, guid: 28b1a74ccf6d4b647a966010720641e1, type: 3}
+  lockedBlueprints:
+  - {fileID: 11400000, guid: 2992f0afcee6c1744bd4fccf8b54a66f, type: 2}
+  - {fileID: 11400000, guid: c40ebfb07ca38704e932b41a5295d1aa, type: 2}
+  - {fileID: 11400000, guid: 594582ff7f9e57c41af3bdc03a8d3186, type: 2}
+  - {fileID: 11400000, guid: 3f23b710d3c7ddf40a6ebed8559c178b, type: 2}
+  - {fileID: 11400000, guid: 80025b1692f4e4f4ebb76960ac77c054, type: 2}
+  - {fileID: 11400000, guid: e3c0e5ddba8ab5540ab2ec286bf69645, type: 2}
+  - {fileID: 11400000, guid: 41fadfbbfa11e344bb67bd60ac3e8356, type: 2}
+  poiRange: 275
+  poiVariation: 10
+--- !u!114 &7989437450133738626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413390577534479636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abae7f1023fa2784f90bc2669eea6c14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceClusterSpawner
+  spawnRadius: 15
