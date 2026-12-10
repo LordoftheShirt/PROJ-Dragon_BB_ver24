@@ -48,12 +48,12 @@ public class Noise : ScriptableObject
                 absValue += Mathf.PerlinNoise((x) * .06f, (z) * .06f) * (strength / 4);
                 if (absValue > 15f)
                 {
-                    absValue = noise.snoise(new float2(z * .03f, x * .03f));
+                    //absValue = noise.snoise(new float2(z * .03f, x * .03f));
                     absValue = 1;
                 }
-                float perlin = Mathf.PerlinNoise((x) * zoom, (z) * zoom) * strength;
+                //float perlin = Mathf.PerlinNoise((x) * zoom, (z) * zoom) * strength;
 
-                y = perlin * absValue;
+                y = absValue; //perlin * absValue;
                 break;
         }
 
