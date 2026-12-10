@@ -1,3 +1,4 @@
+//using Unity.Mathematics;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -52,7 +53,7 @@ public class Chunk : MonoBehaviour
 
         gameObject.AddComponent<MeshFilter>();
         gameObject.AddComponent<MeshCollider>();
-        gameObject.AddComponent<MeshRenderer>().material = terrainInfo.Material;// new Material(Shader.Find("Shader Graphs/BasicTerrainLitShaderGraph"));
+        gameObject.AddComponent<MeshRenderer>().material = terrainInfo.Material;
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
         
@@ -78,8 +79,11 @@ public class Chunk : MonoBehaviour
         AssignUVs();
         UpdateMesh();
         PlaceChunk();
-        PlaceTrees();
-        PlaceGrass();
+        //PlaceTrees();
+        //PlaceGrass();
+        PlaceTreesFromPool();
+        PlaceGrassFromPool();
+        //PlaceCrystals();
     }
 
     private void CreateMeshShape()
@@ -153,13 +157,30 @@ public class Chunk : MonoBehaviour
             {
                 uvs[i] = new Vector2((float)x / size, (float)z / size);
 
-                
-                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
-                NormalizedBiomeWeights bp = terrainInfo.BiomeMapNormalized[pos];
-                //This is a crude implementation and only allows for using 3 different biomes (4 if alpha is also used)
-                //The aim is to change this to something that allows for a larger number of biomes
-                if (bp != null)
-                    colors[i] = new Color(bp.weights[0], bp.weights[1], bp.weights[2],0.5f);
+
+                //looking at the slope and assigning a specific colour if there is a lot of slope
+                Vector3 vec = new Vector3((float)x / size, heightMap[z,x], (float)z / size);
+                Vector3 vec2;
+                if (z + 1  <= size)
+                    vec2 = new Vector3((float)x / size, heightMap[z+1, x], (float)(z+1) / size);
+                else
+                    vec2 = new Vector3((float)x / size, heightMap[z - 1, x], (float)(z - 1) / size);
+                if (Mathf.Abs(vec.y - vec2.y) > 0.75f)
+                {
+                    colors[i] = Color.deepPink;
+                }
+                else
+                {
+                    int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+                    NormalizedBiomeWeights bp = terrainInfo.BiomeMapNormalized[pos];
+                    //This is a crude implementation and only allows for using 3 different biomes (4 if alpha is also used)
+                    //The aim is to change this to something that allows for a larger number of biomes
+                    if (bp != null)
+                        colors[i] = new Color(bp.weights[0], bp.weights[1], bp.weights[2], 0.5f);
+
+                }
+
+
 
 
                 i++;
@@ -234,9 +255,53 @@ public class Chunk : MonoBehaviour
         }
     }
 
+    private void PlaceTreesFromPool()
+    {
+        int centerPoint = terrainInfo.CenterPoint;
+        int houseSize = terrainInfo.HouseSize;
+
+
+        for (int i = 0, z = 0; z <= size; z++)
+        {
+            for (int x = 0; x <= size; x++)
+            {
+                if (isCentreChunk)
+                {
+                    //if trying to place tree in the house zone
+                    if (x >= centerPoint - houseSize
+                        && x <= centerPoint + houseSize
+                        && z >= centerPoint - houseSize
+                        && z <= centerPoint + houseSize)
+                    {
+                        i++;
+                        continue;
+                    }
+                }
+
+
+
+                float perlin = Mathf.PerlinNoise((x + chunkOffsetX) * .3f, (z + chunkOffsetZ) * .3f);
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+
+                if (terrainInfo.BiomeMapNormalized[pos].weights[0] == 1)
+                {
+                    if (perlin < 0.09f)
+                    {
+                        GameObject g = ReferenceManager.Instance.objectPooler.GetFromPool("Tree");
+                        g.transform.position = transform.position + vertices[i] + new Vector3(UnityEngine.Random.Range(-0.8f, 0.8f), UnityEngine.Random.Range(-0.3f, 0.3f), UnityEngine.Random.Range(-0.8f, 0.8f));
+                        g.transform.rotation = transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+                        g.transform.parent = treeContainer.transform;
+                    }
+                }
+
+                i++;
+            }
+        }
+    }
+
     private void PlaceGrass()
     {
-        for (int i = 0, z = 0; z <= size; z++)
+        for (int z = 0; z <= size; z++)
         {
             for (int x = 0; x <= size; x++)
             {
@@ -249,11 +314,75 @@ public class Chunk : MonoBehaviour
                 {
                     if (chance % 17 == 0)
                     {
-                        Instantiate(ReferenceManager.Instance.decorationPrefabs[0],  new Vector3(x + (chunkX * size), heightMap[z,x],z+ (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f), decorContainer.transform);
+                        Instantiate(ReferenceManager.Instance.decorationPrefabs[0],  new Vector3(x + (chunkX * size), heightMap[z,x],z+ (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f), decorContainer.transform);
                     }
                 }
 
-                i++;
+            }
+        }
+    }
+
+    private void PlaceGrassFromPool()
+    {
+        for (int z = 0; z <= size; z++)
+        {
+            for (int x = 0; x <= size; x++)
+            {
+                int chance = UnityEngine.Random.Range(0, 100);
+
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+                float weight = terrainInfo.BiomeMapNormalized[pos].weights[0];
+
+                if (weight > 0.5f)
+                {
+                    if (chance % 17 == 0)
+                    {
+                        GameObject g = ReferenceManager.Instance.objectPooler.GetFromPool("Grass");
+                        g.transform.position = new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size));
+                        g.transform.rotation = transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+                        g.transform.parent = decorContainer.transform;
+                    }
+                }
+
+            }
+        }
+    }
+
+    private void PlaceCrystals()
+    {
+        for (int z = 0; z <= size; z++)
+        {
+            for (int x = 0; x <= size; x++)
+            {
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+                if(terrainInfo.BiomeMapNormalized[pos].weights[1] > 0.5f)
+                {
+                    //DO NEED 'newNoise' to add to both x and z here for some variation between terrains
+                    //float value = terrainInfo.ChosenBiomes[1].GetNoise(x + chunkOffsetX, z + chunkOffsetZ);
+                    //float value = noise.srnoise(pos / 5 * 1, ReferenceManager.Instance.seedManager.Seed());
+                    Unity.Mathematics.float2 pos2 = new Unity.Mathematics.float2(x, z);
+                    float value = Unity.Mathematics.noise.srnoise(pos2 / 50 * 1, ReferenceManager.Instance.seedManager.Seed() * chunkX + chunkZ);
+                    value = value * 0.5f;// + 0.5f;
+                    float absValue = Mathf.Abs(value);
+                    //absValue *= 5;
+                    //absValue += strength / 2;
+                    //absValue += Mathf.PerlinNoise((x) * .06f, (z) * .06f) * (strength / 4);
+                    /*if (absValue > 15f)
+                    {
+                        //absValue = noise.snoise(new float2(z * .03f, x * .03f));
+                        absValue = 1;
+                    }*/
+
+
+
+                    if (absValue > 0.3f)
+                    {
+                        Instantiate(ReferenceManager.Instance.decorationPrefabs[1], new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f), decorContainer.transform);
+                    }
+
+
+                }
+
             }
         }
     }
