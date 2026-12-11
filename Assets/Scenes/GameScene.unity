@@ -186,6 +186,26 @@ PrefabInstance:
       propertyPath: lodingScreen
       value: 
       objectReference: {fileID: 192718971}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: tree.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: crystal.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'crystal.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5933196674494083239, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'crystal.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3126702819855859394, guid: 7f9ab6319c9ebc54fa6b60c32679b973, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'crystal.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2454950865299124258, guid: 95754300f9a7d0141b49722a5622af8f, type: 3}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: cabbin
       value: 
