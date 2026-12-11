@@ -84,6 +84,7 @@ public class Chunk : MonoBehaviour
         PlaceTreesFromPool();
         PlaceGrassFromPool();
         //PlaceCrystals();
+        PlaceCrystalsFromPool();
     }
 
     private void CreateMeshShape()
@@ -288,8 +289,7 @@ public class Chunk : MonoBehaviour
                     if (perlin < 0.09f)
                     {
                         GameObject g = ReferenceManager.Instance.objectPooler.GetFromPool("Tree");
-                        g.transform.position = transform.position + vertices[i] + new Vector3(UnityEngine.Random.Range(-0.8f, 0.8f), UnityEngine.Random.Range(-0.3f, 0.3f), UnityEngine.Random.Range(-0.8f, 0.8f));
-                        g.transform.rotation = transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+                        g.transform.SetPositionAndRotation(new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f));
                         g.transform.parent = treeContainer.transform;
                     }
                 }
@@ -338,8 +338,7 @@ public class Chunk : MonoBehaviour
                     if (chance % 17 == 0)
                     {
                         GameObject g = ReferenceManager.Instance.objectPooler.GetFromPool("Grass");
-                        g.transform.position = new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size));
-                        g.transform.rotation = transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+                        g.transform.SetPositionAndRotation(new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f));
                         g.transform.parent = decorContainer.transform;
                     }
                 }
@@ -378,6 +377,47 @@ public class Chunk : MonoBehaviour
                     if (absValue > 0.3f)
                     {
                         Instantiate(ReferenceManager.Instance.decorationPrefabs[1], new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f), decorContainer.transform);
+                    }
+
+
+                }
+
+            }
+        }
+    }
+
+    private void PlaceCrystalsFromPool()
+    {
+        for (int z = 0; z <= size; z++)
+        {
+            for (int x = 0; x <= size; x++)
+            {
+                int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
+                if (terrainInfo.BiomeMapNormalized[pos].weights[1] > 0.5f)
+                {
+                    //DO NEED 'newNoise' to add to both x and z here for some variation between terrains
+                    //float value = terrainInfo.ChosenBiomes[1].GetNoise(x + chunkOffsetX, z + chunkOffsetZ);
+                    //float value = noise.srnoise(pos / 5 * 1, ReferenceManager.Instance.seedManager.Seed());
+                    Unity.Mathematics.float2 pos2 = new Unity.Mathematics.float2(x, z);
+                    float value = Unity.Mathematics.noise.srnoise(pos2 / 50 * 1, ReferenceManager.Instance.seedManager.Seed() * chunkX + chunkZ);
+                    value = value * 0.5f;// + 0.5f;
+                    float absValue = Mathf.Abs(value);
+
+                    int chance = UnityEngine.Random.Range(0, 100);
+
+                    if (absValue > 0.3f)
+                    {
+                        if (chance % 17 == 0)
+                        {
+                            
+                            GameObject g = ReferenceManager.Instance.objectPooler.GetFromPool("crystal");
+                            if(g)
+                            {
+                                g.transform.SetPositionAndRotation(new Vector3(x + (chunkX * size), heightMap[z, x], z + (chunkZ * size)), transform.rotation * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f));
+                                g.transform.parent = decorContainer.transform;
+                            }
+                        }
+                            
                     }
 
 

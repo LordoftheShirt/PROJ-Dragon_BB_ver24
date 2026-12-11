@@ -337,7 +337,11 @@ MonoBehaviour:
   - {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
   tree:
   - {fileID: 5205664436387648233, guid: 2688d08625e41274b930cafb8970bd44, type: 3}
+  stone: []
+  crystal:
   - {fileID: 5933196674494083239, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
+  - {fileID: 3126702819855859394, guid: 7f9ab6319c9ebc54fa6b60c32679b973, type: 3}
+  - {fileID: 2454950865299124258, guid: 95754300f9a7d0141b49722a5622af8f, type: 3}
 --- !u!1 &393214014
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,7 +1146,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 881193398301843028, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -59.99951
+      value: -59.999207
       objectReference: {fileID: 0}
     - target: {fileID: 1593804173212233310, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_SizeDelta.x

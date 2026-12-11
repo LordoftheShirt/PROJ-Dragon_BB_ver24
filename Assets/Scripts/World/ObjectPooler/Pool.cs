@@ -9,14 +9,15 @@ public class Pool
     private GameObject unusedContainer;
     private int currentUnusedIndex; //keeps track of from which index in the items array lies unused items
 
-    private readonly int poolIncreaseFactor = 30; //how much the pool should increase each time it needs to increase
+    private readonly int poolIncreaseFactor; //how much the pool should increase each time it needs to increase
 
     //baseInitCount = the count which the grassObjects array is instantiated with at the start
-    public Pool(GameObject[] item, int baseInitCount)
+    public Pool(string name, GameObject[] item, int baseInitCount)
     {
+        poolIncreaseFactor = (int)baseInitCount/2;
         this.item = item;
         this.items = new GameObject[baseInitCount];
-        unusedContainer = new GameObject($"Unused {item[0].name} Pool Items");
+        unusedContainer = new GameObject($"Unused {name} Pool Items");
         currentUnusedIndex = 0;
         InitItems();
     }
