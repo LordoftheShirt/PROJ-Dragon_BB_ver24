@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
+
+//using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.PlayerSettings;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
-using static UnityEngine.TerrainTools.PaintContext;
+//using static UnityEditor.PlayerSettings;
+//using static UnityEditor.Searcher.SearcherWindow.Alignment;
+//using static UnityEngine.TerrainTools.PaintContext;
 
 public class MiniMapManager : MonoBehaviour
 {
@@ -16,8 +18,7 @@ public class MiniMapManager : MonoBehaviour
     [SerializeField] private GameObject cabbinTokenPrefab;
     [SerializeField] private GameObject[] mapObjectTokenPrefabs;
     [Header("Settings")]
-    [Tooltip("The scale factor for the minimap. If its a larger value, the minimap will be more zoomed out. Ex: 5 means a map in 1:5 scale")]
-    [SerializeField] private float scale = 110;
+    [SerializeField] private int biomeReselutionRatio = 250;
     [SerializeField] private Item mapItem;
     [SerializeField] private GameObject mapPrompt;
     #endregion
@@ -37,7 +38,10 @@ public class MiniMapManager : MonoBehaviour
     private bool inLerp;
     #endregion
 
-    private float size = 0.9f;
+
+    private int scale;
+    private float size = 0.85f;
+    float newBiomeScale;
     private List<GameObject> mapObjects = new List<GameObject>();
     private bool isOpen, lookingAtMap;   
 
@@ -46,12 +50,11 @@ public class MiniMapManager : MonoBehaviour
     private TerrainManager terrainManager;
     private GameObject biomeGameObject;
     private Mesh biomeMesh;
-    private int biomeMapResolution = 4;
+    private int biomeMapResolution = 5;
     private Vector3[] vertices;
     private int[] triangles;
     private Vector2[] uvs;
     private Color[] colors;
-    private int biomeSize;
 
     private void Start()
     {
@@ -66,6 +69,8 @@ public class MiniMapManager : MonoBehaviour
 
         biomeMesh = new Mesh();
     }
+
+    #region LerpAnimation
 
     private void FixedUpdate()
     {
@@ -110,6 +115,7 @@ public class MiniMapManager : MonoBehaviour
         if(timer >= 1)
             inLerp = false;
     }
+    #endregion
 
     public void CreateMap()
     {
@@ -118,38 +124,63 @@ public class MiniMapManager : MonoBehaviour
         ClearMapOfObjects();
         Instantiate(cabbinTokenPrefab, playerMap.position, playerMap.rotation, playerMap);
 
-        CreateMapObjects();
         CreateBiomeMap();
+        CreateMapObjects();
 
         mapObjects.Clear();
     }
 
     private void CreateMapObjects()
     {
+        Debug.Log("Start to create map");
         foreach (GameObject mapObject in mapObjects)
         {
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
             //Later implement instantiation for POIs.
+
             ResourceNode node = mapObject.GetComponent<ResourceNode>();
-            //Debug.Log((int)node.GetResourceType());
+            POIChest chest = mapObject.GetComponent<POIChest>();
+
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
-                Instantiate(mapObjectTokenPrefabs[(int)node.GetResourceType()], mapObjectPosition, playerMap.rotation, playerMap);
+            {
+                if (node != null)
+                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition);
+                else if (chest != null)
+                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);
+
+                
+            }
         }
     }
-    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate - ((cabbinCordinate - objectCordinate) / scale); }
+
+    private void InstantiateMapToken(int prefab, Vector3 position)
+    {
+        Instantiate(mapObjectTokenPrefabs[prefab], position, playerMap.rotation, playerMap);
+    }
+
+    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate + ((objectCordinate * newBiomeScale) / (scale / 10f)); }
 
     private void CreateBiomeMap()
     {
         biomeMesh.Clear();
 
+        biomeMapResolution = terrainManager.TerrainInfo.TerrainSize / biomeReselutionRatio;
+        scale = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution;
+
+        //Calculates current scale of the biome map gameobject
+        newBiomeScale = (float)scale / (ReferenceManager.Instance.biomeHandler.biomeMiddleRadius + ReferenceManager.Instance.terrainManager.chunkSize) / 10f;
+
+        Debug.Log("newBiomeScale:" + newBiomeScale + " scale: " + scale);
+        
         //Create the biome map gameobject and assign the mesh to it
         biomeGameObject = new GameObject("BiomeMap");
-        biomeGameObject.transform.parent = playerMap;
-        biomeGameObject.transform.localPosition = new Vector3(-4.5f,0.001f,-4.5f);
+        biomeGameObject.transform.parent = playerMap; 
+        biomeGameObject.transform.localScale = new Vector3(newBiomeScale, 1f, newBiomeScale);
         biomeGameObject.transform.rotation = playerMap.rotation;
-        biomeGameObject.transform.localScale = new Vector3((1 / scale) * biomeMapResolution, 1, (1 / scale) * biomeMapResolution);
+        biomeGameObject.transform.localPosition = new Vector3(-scale * newBiomeScale / 2f, 0.0001f, -scale * newBiomeScale / 2f);
 
-        biomeSize = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution; 
+        biomeGameObject.layer = LayerMask.NameToLayer("MinimapBiomeRenderLayer"); 
+
         biomeMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
 
         //Assign varibles
@@ -164,10 +195,7 @@ public class MiniMapManager : MonoBehaviour
         biomeMesh.RecalculateTangents();
 
         biomeMesh.uv = uvs;
-        biomeMesh.colors = colors;
-
-        Debug.Log("Biome map created with " + vertices.Length + " vertices and " + triangles.Length / 3 + " triangles." + "\nWith uv: " + uvs.Length + " and colors: " + colors.Length);
-                
+        biomeMesh.colors = colors;        
 
         biomeGameObject.AddComponent<MeshFilter>().mesh = biomeMesh;
         biomeGameObject.AddComponent<MeshRenderer>().material = ReferenceManager.Instance.mapBiomeMaterial;
@@ -176,13 +204,13 @@ public class MiniMapManager : MonoBehaviour
 
     private void CreateBiomeMeshShape()
     {
-        vertices = new Vector3[(biomeSize + 1) * (biomeSize + 1)];
+        vertices = new Vector3[(scale + 1) * (scale + 1)];
 
-        for (int i = 0, z = 0; z <= biomeSize; z++)
+        for (int i = 0, z = 0; z <= scale; z++)
         {
-            for (int x = 0; x <= biomeSize; x ++)
+            for (int x = 0; x <= scale; x ++)
             {
-                int pos = (z * biomeSize) + x;
+                int pos = (z * scale) + x;
 
                 float y = 0;
 
@@ -196,21 +224,21 @@ public class MiniMapManager : MonoBehaviour
     {
         // 6 verts are used to create a square (which is 2 triangels)
 
-        triangles = new int[biomeSize * biomeSize * 6];
+        triangles = new int[scale * scale * 6];
         int vert = 0;
         int tris = 0;
 
         //loop through rows and create the triangles
-        for (int z = 0; z < biomeSize; z++)
+        for (int z = 0; z < scale; z++)
         {
-            for (int x = 0; x < biomeSize; x++)
+            for (int x = 0; x < scale; x++)
             {
                 triangles[tris + 0] = vert + 0;
-                triangles[tris + 1] = vert + biomeSize + 1;
+                triangles[tris + 1] = vert + scale + 1;
                 triangles[tris + 2] = vert + 1;
                 triangles[tris + 3] = vert + 1;
-                triangles[tris + 4] = vert + biomeSize + 1;
-                triangles[tris + 5] = vert + biomeSize + 2;
+                triangles[tris + 4] = vert + scale + 1;
+                triangles[tris + 5] = vert + scale + 2;
 
                 vert++;
                 tris += 6;
@@ -223,17 +251,15 @@ public class MiniMapManager : MonoBehaviour
         colors = new Color[vertices.Length];
         uvs = new Vector2[vertices.Length];
 
-        for (int i = 0, z = 0; z <= biomeSize; z++)
+        for (int i = 0, z = 0; z <= scale; z++)
         {
-            for (int x = 0; x <= biomeSize; x++)
+            for (int x = 0; x <= scale; x++)
             {
-                uvs[i] = new Vector2((float)x / biomeSize, (float)z / biomeSize);
-                int pos = (z * biomeMapResolution* biomeMapResolution * biomeSize) + (x * biomeMapResolution);
+                uvs[i] = new Vector2((float)x / scale, (float)z / scale);
+                int pos = (z * biomeMapResolution * biomeMapResolution * scale) + (x * biomeMapResolution);
                 int biome = terrainManager.TerrainInfo.BiomeMap[pos];
 
-                //if (biome != null)
                 colors[i] = new Color(1, 0, 0);
-                //Debug.Log("Biome at position " + pos + " is " + biome.name + " with color " + colors[i]);
 
                 switch(biome)
                 {   
@@ -257,7 +283,7 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    public void AddMapObject(GameObject mapObject) { if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
+    public void AddMapObject(GameObject mapObject) {if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
 
     public void RemoveMapObject(GameObject mapObject)
     {
@@ -273,7 +299,7 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    private void ClearMapOfObjects() { foreach (Transform child in playerMap) Destroy(child.gameObject); }
+    private void ClearMapOfObjects() { foreach (Transform child in playerMap) if(child != playerMap.GetChild(0)) Destroy(child.gameObject); }
 
     public void ActiveteOrDeactivateMap(InputAction.CallbackContext context)
     {
@@ -303,11 +329,10 @@ public class MiniMapManager : MonoBehaviour
         else
         {
             playerMap.gameObject.SetActive(showMap);
-            playerMap.localRotation = Quaternion.Euler(0, 0, playerMap.rotation.z);
+            playerMap.rotation = Quaternion.Euler(0, 0, playerMap.rotation.z);
         }
     }
 
-    public void SetMapScale(float newScale) { scale = newScale; }
     private void OnItemChanged(Item item, int count, int change)
     {
         if (item == mapItem && change > 0)
