@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
+
 //using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -38,7 +40,7 @@ public class MiniMapManager : MonoBehaviour
 
 
     private int scale;
-    private float size = 0.9f;
+    private float size = 0.85f;
     float newBiomeScale;
     private List<GameObject> mapObjects = new List<GameObject>();
     private bool isOpen, lookingAtMap;   
@@ -135,13 +137,28 @@ public class MiniMapManager : MonoBehaviour
         {
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
             //Later implement instantiation for POIs.
+
             ResourceNode node = mapObject.GetComponent<ResourceNode>();
-            //Debug.Log((int)node.GetResourceType());
+            POIChest chest = mapObject.GetComponent<POIChest>();
+
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
-                Instantiate(mapObjectTokenPrefabs[(int)node.GetResourceType()], mapObjectPosition, playerMap.rotation, playerMap);
+            {
+                if (node != null)
+                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition);
+                else if (chest != null)
+                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);
+
+                
+            }
         }
     }
-    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate + ((objectCordinate * newBiomeScale) / (scale/10f)); }
+
+    private void InstantiateMapToken(int prefab, Vector3 position)
+    {
+        Instantiate(mapObjectTokenPrefabs[prefab], position, playerMap.rotation, playerMap);
+    }
+
+    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate + ((objectCordinate * newBiomeScale) / (scale / 10f)); }
 
     private void CreateBiomeMap()
     {
