@@ -130,6 +130,7 @@ public class MiniMapManager : MonoBehaviour
 
     private void CreateMapObjects()
     {
+        Debug.Log("Start to create map");
         foreach (GameObject mapObject in mapObjects)
         {
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
@@ -140,7 +141,7 @@ public class MiniMapManager : MonoBehaviour
                 Instantiate(mapObjectTokenPrefabs[(int)node.GetResourceType()], mapObjectPosition, playerMap.rotation, playerMap);
         }
     }
-    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate - ((cabbinCordinate - objectCordinate) / newBiomeScale); }
+    private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate + ((objectCordinate * newBiomeScale) / (scale/10f)); }
 
     private void CreateBiomeMap()
     {
@@ -152,7 +153,7 @@ public class MiniMapManager : MonoBehaviour
         //Calculates current scale of the biome map gameobject
         newBiomeScale = (float)scale / (ReferenceManager.Instance.biomeHandler.biomeMiddleRadius + ReferenceManager.Instance.terrainManager.chunkSize) / 10f;
 
-        Debug.Log("biomeMapreselution:" + biomeMapResolution + " scale: " + scale + " newbiomesize: " + newBiomeScale);
+        Debug.Log("newBiomeScale:" + newBiomeScale + " scale: " + scale);
         
         //Create the biome map gameobject and assign the mesh to it
         biomeGameObject = new GameObject("BiomeMap");
@@ -265,7 +266,7 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    public void AddMapObject(GameObject mapObject) { if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
+    public void AddMapObject(GameObject mapObject) {if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
 
     public void RemoveMapObject(GameObject mapObject)
     {

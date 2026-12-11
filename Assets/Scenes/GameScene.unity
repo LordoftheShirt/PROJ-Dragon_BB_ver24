@@ -158,6 +158,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2950628499594339011, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: sleepAnimationGroup
+      value: 
+      objectReference: {fileID: 1788084277}
     - target: {fileID: 3058454260273352574, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: cabbin
       value: 
@@ -187,21 +191,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1788084275}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: seedManager
+      propertyPath: biomeHandler
       value: 
-      objectReference: {fileID: 384130565}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: objectPooler
-      value: 
-      objectReference: {fileID: 384130579}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: sleepNewWorld
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: sleepAnimation
-      value: 
-      objectReference: {fileID: 384130572}
+      objectReference: {fileID: 2518225808669042749}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: terrainManager
       value: 
@@ -210,22 +202,6 @@ PrefabInstance:
       propertyPath: playerCameraRoot
       value: 
       objectReference: {fileID: 2124359939}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: terrainGenerator
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: decorationPrefabs.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'decorationPrefabs.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
-    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'decorationPrefabs.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1055412442946892537, guid: 3ea1a47eaae8a8b46b64a997b44a4153, type: 3}
     - target: {fileID: 7659324314623727060, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: m_Name
       value: Managers
@@ -277,67 +253,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7659324314623727060, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 384130565}
-    - targetCorrespondingSourceObject: {fileID: 7659324314623727060, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 384130572}
-    - targetCorrespondingSourceObject: {fileID: 7659324314623727060, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 384130579}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
---- !u!1 &384130564 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7659324314623727060, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-  m_PrefabInstance: {fileID: 384130563}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &384130565
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384130564}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e994b61077a1be94387fbf5e3af4008f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SeedManager
-  seed: 0
---- !u!114 &384130572
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384130564}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88bf6cf63c6bf1948b2ee79a2b5fa04c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SleepAnimation
-  sleepAnimationGroup: {fileID: 1788084277}
-  sleepAnimationSpeed: 2
---- !u!114 &384130579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384130564}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae9b217aa9a4e0b46bedb2adc11a6c81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
-  initCount: 50
-  grass:
-  - {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
-  tree:
-  - {fileID: 5205664436387648233, guid: 2688d08625e41274b930cafb8970bd44, type: 3}
-  - {fileID: 5933196674494083239, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
 --- !u!1 &393214014
 GameObject:
   m_ObjectHideFlags: 0
@@ -2349,6 +2266,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+--- !u!114 &2518225808669042749 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8764423821658119935, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+  m_PrefabInstance: {fileID: 2518225808669042748}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc6030b9fd52f5742b067fd88fe2453c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeHandler
 --- !u!1001 &4315407617648687948
 PrefabInstance:
   m_ObjectHideFlags: 0

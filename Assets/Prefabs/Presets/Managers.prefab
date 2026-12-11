@@ -16,6 +16,9 @@ GameObject:
   - component: {fileID: 5479802173748843849}
   - component: {fileID: 1150801110045472158}
   - component: {fileID: 1541705155216180544}
+  - component: {fileID: 5436636613724456130}
+  - component: {fileID: 2950628499594339011}
+  - component: {fileID: 7194577918556128530}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -55,12 +58,12 @@ MonoBehaviour:
   dayNightManager: {fileID: 8243468339349818222}
   terrainManager: {fileID: 0}
   biomeHandler: {fileID: 0}
-  seedManager: {fileID: 1150801110045472158}
+  seedManager: {fileID: 5436636613724456130}
   loadingScreen: {fileID: 5479802173748843849}
   player: {fileID: 0}
   playerMeter: {fileID: 0}
   playerCameraRoot: {fileID: 0}
-  sleepAnimation: {fileID: 1541705155216180544}
+  sleepAnimation: {fileID: 2950628499594339011}
   gameManager: {fileID: 5046293295825093072}
   cabbin: {fileID: 0}
   resourceClusterPrefab: {fileID: 1282608504125897185, guid: 40b62df958b81d444a0468e31be2b6a8, type: 3}
@@ -71,6 +74,10 @@ MonoBehaviour:
   - {fileID: 6208488965665334647, guid: b38ca8858a052214488b519f32dfde81, type: 3}
   - {fileID: 6208488965665334647, guid: ce682c1fb91a9b843a82e59e0fa1bdba, type: 3}
   - {fileID: 6208488965665334647, guid: 32fb48331057d91438052292bf048366, type: 3}
+  objectPooler: {fileID: 7194577918556128530}
+  decorationPrefabs:
+  - {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
+  - {fileID: 1055412442946892537, guid: 3ea1a47eaae8a8b46b64a997b44a4153, type: 3}
 --- !u!114 &8243468339349818222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,31 +97,31 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: -0.21
-      inSlope: 0
-      outSlope: 0
+      value: -0.24
+      inSlope: 0.33720475
+      outSlope: 0.33720475
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.17271316
     - serializedVersion: 3
       time: 0.2
       value: -0.2
-      inSlope: 0.012566955
-      outSlope: 0.012566955
+      inSlope: 0.0071990993
+      outSlope: 0.0071990993
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.17455988
-      outWeight: 0.05736685
+      inWeight: 0.17529473
+      outWeight: 0.0711033
     - serializedVersion: 3
-      time: 0.7991455
-      value: -0.2
-      inSlope: -0.0022688229
-      outSlope: -0.0022688229
+      time: 0.8
+      value: -0.21
+      inSlope: -0.11077737
+      outSlope: -0.11077737
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.07823532
-      outWeight: 0.31565252
+      inWeight: 0.08417653
+      outWeight: 0.189102
     - serializedVersion: 3
       time: 0.9991455
       value: -0.3
@@ -129,7 +136,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   lightStartRotation: 180
   newDayThreshold: -1
-  nightTempraturePreset: -4
+  nightTempraturePreset: -3
   directionalLight: {fileID: 0}
 --- !u!114 &3058454260273352574
 MonoBehaviour:
@@ -153,7 +160,7 @@ MonoBehaviour:
   - {fileID: 8927763020995527257, guid: b213b24ddaac8b14c8fb45ab1aca4277, type: 3}
   - {fileID: 8927763020995527257, guid: e5e80d7e9e702764990c4e79af8c7c84, type: 3}
   - {fileID: 8927763020995527257, guid: b5dc5471b6fec2046845a412e3227169, type: 3}
-  scale: 110
+  biomeReselutionRatio: 250
   mapItem: {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
   mapPrompt: {fileID: 0}
 --- !u!114 &5046293295825093072
@@ -208,3 +215,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SleepAnimation
   sleepAnimationGroup: {fileID: 0}
   sleepAnimationSpeed: 2
+--- !u!114 &5436636613724456130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7659324314623727060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e994b61077a1be94387fbf5e3af4008f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SeedManager
+  seed: 0
+--- !u!114 &2950628499594339011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7659324314623727060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88bf6cf63c6bf1948b2ee79a2b5fa04c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SleepAnimation
+  sleepAnimationGroup: {fileID: 0}
+  sleepAnimationSpeed: 2
+--- !u!114 &7194577918556128530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7659324314623727060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae9b217aa9a4e0b46bedb2adc11a6c81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
+  initCount: 50
+  grass:
+  - {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
+  tree:
+  - {fileID: 5205664436387648233, guid: 2688d08625e41274b930cafb8970bd44, type: 3}
+  - {fileID: 5933196674494083239, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
