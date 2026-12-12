@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: e1b6695d28702e4469c56e0591e8b62b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 273603594061877670
+    second: 02_Crafting_Table_Atlas_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a11459e4090cc300800000000000000
+      internalID: 273603594061877670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bfbeca2b7f8457408a3afdfa3af1b6e
+      internalID: -2056835616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73124eccf1ba79b4398178b8e10ab8c7
+      internalID: -167235467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e89fcdd03375c73478093412bb63b0ca
+      internalID: -85693643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc8075c5561f78c46b8020ab79df0577
+      internalID: -498556781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c157f0bf6e97dc44bb365b7b635157c
+      internalID: -1718746117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 142a3a3bad576f84d8dc977393c0038f
+      internalID: 542671319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc2f0a8624e97334fb66954f176dd18a
+      internalID: 1426099732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a41c210ebb91ccf4b97b21cce7cc054f
+      internalID: 1733732952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4ccaf7146e2d64589a86b60ededba0
+      internalID: 596648287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1ac48aecd0351847a4fea9c8190b38c
+      internalID: -2115542504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4b123654b66fc24f8c0949cce61b8fd
+      internalID: -1731488740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56a128d680d38e540b46c6e27ac5e05f
+      internalID: 97998918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7de3ac53a2fff9a49b828c0beef22e9d
+      internalID: 1982600202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 872a0c8c0df6fc64d9fe0ac83ab8e01c
+      internalID: -1692286702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13e6f1aa4841a20409ac148f93fc61d0
+      internalID: -1554362616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce562e34a24dc5e43a83cd86318fdf13
+      internalID: -1384015158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bada4897d8ac3d48a9cfdc498f43772
+      internalID: 922640253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 472c9da5f6f0ef94e813c3ac95e44af7
+      internalID: -426700844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fef3864ab6a6d54eafd1ea461b0ef82
+      internalID: -47971347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 640778778b73ab345abfc072eb833b53
+      internalID: -321685919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963f4775ef951c64cb3a03c6d462bbf9
+      internalID: 1033292858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0cc8b53c065ed548ba8353847f30bda
+      internalID: -594395204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e53275e3c35f0f4fb1af77028fab3cb
+      internalID: -64727792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db5038fd8fd3b144791797d43e93deeb
+      internalID: -1609660719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55170988f183f6d408646c3312b07885
+      internalID: 420106591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eec3d6114bd76114cb0e6c27884607de
+      internalID: 806996550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f021551206d19b4f86313877180e88f
+      internalID: -1811211408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e883772f5ebd9bd43bb53301eec61d24
+      internalID: -915495590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 840394112a694ea49abc5e29b584da3b
+      internalID: -1566421516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ca3462f8099b244ab9d67bd608ca3c
+      internalID: -1230334352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f04337e6b17a9394bab0564518e13056
+      internalID: 80979126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 959f81f590c77474bb65b65dc8b10788
+      internalID: -460368649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18f3dcd9ca0c6984da82f5b3dd50186c
+      internalID: 1282905565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7651676226504564c97d2b8067f42a2d
+      internalID: -1560818765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7cff669c0dcf1e4e9bfa4bd3a9fb9cb
+      internalID: -1650948192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d44b793e45b6ec4e9ebdb70441145e5
+      internalID: 1776535140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b59c8529c128a6458981e931d602c1b
+      internalID: -320769228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab52c287a72f913448396406998fa092
+      internalID: -1855560347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Crafting_Table_Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1553135c470e5104b939c3717054f311
+      internalID: 345169521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f6c984f7ac940d04fb6dbae2d7b0789e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":8.0},"gridSpriteSize":{"x":1440.0,"y":300.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      02_Crafting_Table_Atlas_0: 273603594061877670
+      02_Crafting_Table_Atlas_1: -2056835616
+      02_Crafting_Table_Atlas_10: -2115542504
+      02_Crafting_Table_Atlas_11: -1731488740
+      02_Crafting_Table_Atlas_12: 97998918
+      02_Crafting_Table_Atlas_13: 1982600202
+      02_Crafting_Table_Atlas_14: -1692286702
+      02_Crafting_Table_Atlas_15: -1554362616
+      02_Crafting_Table_Atlas_16: -1384015158
+      02_Crafting_Table_Atlas_17: 922640253
+      02_Crafting_Table_Atlas_18: -426700844
+      02_Crafting_Table_Atlas_19: -47971347
+      02_Crafting_Table_Atlas_2: -167235467
+      02_Crafting_Table_Atlas_20: -321685919
+      02_Crafting_Table_Atlas_21: 1033292858
+      02_Crafting_Table_Atlas_22: -594395204
+      02_Crafting_Table_Atlas_23: -64727792
+      02_Crafting_Table_Atlas_24: -1609660719
+      02_Crafting_Table_Atlas_25: 420106591
+      02_Crafting_Table_Atlas_26: 806996550
+      02_Crafting_Table_Atlas_27: -1811211408
+      02_Crafting_Table_Atlas_28: -915495590
+      02_Crafting_Table_Atlas_29: -1566421516
+      02_Crafting_Table_Atlas_3: -85693643
+      02_Crafting_Table_Atlas_30: -1230334352
+      02_Crafting_Table_Atlas_31: 80979126
+      02_Crafting_Table_Atlas_32: -460368649
+      02_Crafting_Table_Atlas_33: 1282905565
+      02_Crafting_Table_Atlas_34: -1560818765
+      02_Crafting_Table_Atlas_35: -1650948192
+      02_Crafting_Table_Atlas_36: 1776535140
+      02_Crafting_Table_Atlas_37: -320769228
+      02_Crafting_Table_Atlas_38: -1855560347
+      02_Crafting_Table_Atlas_39: 345169521
+      02_Crafting_Table_Atlas_4: -498556781
+      02_Crafting_Table_Atlas_5: -1718746117
+      02_Crafting_Table_Atlas_6: 542671319
+      02_Crafting_Table_Atlas_7: 1426099732
+      02_Crafting_Table_Atlas_8: 1733732952
+      02_Crafting_Table_Atlas_9: 596648287
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

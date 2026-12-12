@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: 08ca91ca6f8412f42985a5701093d93c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1056566021731305806
+    second: 03_Storage_Chest_Atlas_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b635f81dc25651f0800000000000000
+      internalID: -1056566021731305806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b69cf34c83f7e9d4993e594f65930524
+      internalID: 47110428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3043cd5ab9f0aa40bbc01843229e050
+      internalID: 230089512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a272b793ce48b48ba7371f52767435
+      internalID: 409176463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9179dc1d9532f9a43bf3111c3415e1b6
+      internalID: -1213786608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bace67acfbaf4264592c1348f799c6a8
+      internalID: 763107582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c7c3ed12e0c2bb489ead8776d0b19c5
+      internalID: 2054504389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0c08959d0ff5f4ca9225141c3f4137
+      internalID: 1919096045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b9ef955f0c92d54db7a71ba94b540aa
+      internalID: 1532741270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4986b5596ba1a574d85265e319ad1ade
+      internalID: 1128200522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5f62e23b40ca04aa63e3676752e550
+      internalID: -1174093481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a172c0153c6a7c0479295d859b570dca
+      internalID: 1645608059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4070bdaa11302ae438cf20b336807425
+      internalID: -1663440615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec157050a11a7cf4ea39ff6bbcdfc38e
+      internalID: 525680993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6b650c242ffbe24bad3a7279651fdbc
+      internalID: 1004243581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b9ec206023af1d4b97466a49b464579
+      internalID: -86899069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c69b3a3ea5d592349b481ebe113466cf
+      internalID: -1126957318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c98b1fb6a8a40c249a31d136f42bafa0
+      internalID: 391224596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 895e555b7b5aa5e4f8f94f9f2bfa62bf
+      internalID: -1729528594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475be00c40e038b43be52388ff086153
+      internalID: -454111544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12c5b6d8da455434a9a291ea150f6b12
+      internalID: 510454531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3676ee1635fc9db43ad9045c9e46419d
+      internalID: -1735723694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c38541c6a66be147aece7aabe0894ef
+      internalID: 1644642683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c3e3b0ca983d854382f2381ae51c6fe
+      internalID: -694479582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9d9bd651d37075478b25ba7d4babe99
+      internalID: -1237987084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d2b9a7d603ea84ebb7eacc6ad23d5e
+      internalID: -1363341714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f562c9d44bc7eb44099c463e3550983a
+      internalID: 567476860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c1b9a11f5b2fbc4ab83498003959dd9
+      internalID: -680593632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7702236b8c7c8d34f83b0169b868b688
+      internalID: -626503485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3746f99fd4b0fe74a9675b5edac53f34
+      internalID: 1966452101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae703f829d088548ad70462d577a376
+      internalID: -514392579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43bbbe2487ff78749b57c04bec7c5710
+      internalID: 153260255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c97c71d5adf3c4a864252965af6f60
+      internalID: 963951803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4f96818ec95a504fa98364ba7525ef3
+      internalID: -1666283279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 418cb14109280554281d3b898e1b1659
+      internalID: -1325767258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f50aaa9f4064a449714a2e52863e5d
+      internalID: 612123118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd4006952fab8b14d8ba6a1df0de21c1
+      internalID: -236436779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dfea097cf8c8ef4981fee42cc901aea
+      internalID: -546695001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e59daff29311234aa0fd7bbb998e558
+      internalID: 1828263326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Storage_Chest_Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e215b5f2beb31a141baa0610848ad37b
+      internalID: -1437956416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0408634a1d0bb9f49b992961051f098b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":8.0},"gridSpriteSize":{"x":1440.0,"y":300.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      03_Storage_Chest_Atlas_0: -1056566021731305806
+      03_Storage_Chest_Atlas_1: 47110428
+      03_Storage_Chest_Atlas_10: -1174093481
+      03_Storage_Chest_Atlas_11: 1645608059
+      03_Storage_Chest_Atlas_12: -1663440615
+      03_Storage_Chest_Atlas_13: 525680993
+      03_Storage_Chest_Atlas_14: 1004243581
+      03_Storage_Chest_Atlas_15: -86899069
+      03_Storage_Chest_Atlas_16: -1126957318
+      03_Storage_Chest_Atlas_17: 391224596
+      03_Storage_Chest_Atlas_18: -1729528594
+      03_Storage_Chest_Atlas_19: -454111544
+      03_Storage_Chest_Atlas_2: 230089512
+      03_Storage_Chest_Atlas_20: 510454531
+      03_Storage_Chest_Atlas_21: -1735723694
+      03_Storage_Chest_Atlas_22: 1644642683
+      03_Storage_Chest_Atlas_23: -694479582
+      03_Storage_Chest_Atlas_24: -1237987084
+      03_Storage_Chest_Atlas_25: -1363341714
+      03_Storage_Chest_Atlas_26: 567476860
+      03_Storage_Chest_Atlas_27: -680593632
+      03_Storage_Chest_Atlas_28: -626503485
+      03_Storage_Chest_Atlas_29: 1966452101
+      03_Storage_Chest_Atlas_3: 409176463
+      03_Storage_Chest_Atlas_30: -514392579
+      03_Storage_Chest_Atlas_31: 153260255
+      03_Storage_Chest_Atlas_32: 963951803
+      03_Storage_Chest_Atlas_33: -1666283279
+      03_Storage_Chest_Atlas_34: -1325767258
+      03_Storage_Chest_Atlas_35: 612123118
+      03_Storage_Chest_Atlas_36: -236436779
+      03_Storage_Chest_Atlas_37: -546695001
+      03_Storage_Chest_Atlas_38: 1828263326
+      03_Storage_Chest_Atlas_39: -1437956416
+      03_Storage_Chest_Atlas_4: -1213786608
+      03_Storage_Chest_Atlas_5: 763107582
+      03_Storage_Chest_Atlas_6: 2054504389
+      03_Storage_Chest_Atlas_7: 1919096045
+      03_Storage_Chest_Atlas_8: 1532741270
+      03_Storage_Chest_Atlas_9: 1128200522
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

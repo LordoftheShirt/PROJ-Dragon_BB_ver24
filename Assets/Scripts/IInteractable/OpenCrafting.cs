@@ -4,6 +4,13 @@ using UnityEngine.Events;
 
 public class OpenCrafting : MonoBehaviour, IInteractable
 {
+    public string OnboardingAnimation { get { return "OnboardingCardCraftingTable"; } }
+    private bool hasInteracted;
+    public bool HasInteracted
+    {
+        get { return hasInteracted; }
+        set { hasInteracted = value; }
+    }
     public void Interact()
     {
         gameObject.GetComponent<SquashAndStretch>().Animate();

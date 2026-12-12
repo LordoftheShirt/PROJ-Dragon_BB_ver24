@@ -4,6 +4,15 @@ using UnityEngine.UI;
 
 public class Bed : MonoBehaviour, IInteractable
 {
+    public string OnboardingAnimation { get { return "OnboardingCardBed"; } }
+    private bool hasInteracted;
+
+    public bool HasInteracted
+    {
+        get { return hasInteracted; }
+        set { hasInteracted = value; }
+    }
+
     public void Interact()
     {
         gameObject.GetComponent<SquashAndStretch>().Animate();
