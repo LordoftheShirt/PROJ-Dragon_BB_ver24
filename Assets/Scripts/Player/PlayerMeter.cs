@@ -103,7 +103,8 @@ public class PlayerMeter : Singleton<PlayerMeter>
     }
     private float playerFallSpeed = 0;
     private bool WasGrounded = true;
-    private float minFloorNormalY = 0.7f;
+    [Header("Fall damage - Max surface angle.")]
+    [SerializeField] private float minFloorNormalY = 0.9f;
 
     private FirstPersonController _firstPersonController;
     private float warmthDecayRate;
@@ -133,6 +134,11 @@ public class PlayerMeter : Singleton<PlayerMeter>
             if (isFreezing)
             {
                 Decay();
+            }
+            else
+            {
+                HealthRegen();
+                coldDamageTimer = coldDamageInterval;
             }
         }
     }
@@ -316,7 +322,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
     }
 
 
-    void Decay()
+    private void Decay()
     {
         // when DecayRate is 1, it takes 100 seconds to go from 100 to 0. when DecayRate is 2, it takes 50 seconds. when DecayRate is 0.5, it takes 200 seconds.
         currentWarmth -= warmthDecayRate * Time.deltaTime;
@@ -345,21 +351,29 @@ public class PlayerMeter : Singleton<PlayerMeter>
             float easedTime = 1f - Mathf.Pow(1f - slideProgress, 3);
 
             currentHealth = Mathf.Lerp(healthAtTickStart, healthAfterTick, easedTime);
-            if (currentHealth <= 0.05f)
+            if (currentHealth <= 0.1f)
                 currentHealth = 0;
 
-        } else
-        {
-            if (currentHealth < maxHealth)
-                currentHealth += HealthRegenRate * Time.deltaTime;
-
-            if (coldDamageTimer >= 0)
-                coldDamageTimer -= Time.deltaTime;
         }
-
+        else
+        {
+                HealthRegen();
+        }
     }
 
+    private void HealthRegen()
+    {
+        if (currentHealth < maxHealth)
+            currentHealth += HealthRegenRate * Time.deltaTime;
 
+        if (currentHealth > maxHealth)
+            currentHealth = maxHealth;
+
+        if (coldDamageTimer >= 0)
+            coldDamageTimer -= Time.deltaTime;
+
+        //Debug.Log(HealthRegenRate * Time.deltaTime);
+    }
 
     public void ChangeWarmthDecayrate(float newRate)
     {
