@@ -140,10 +140,10 @@ Material:
     - _ZWrite: 0
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _BaseColor: {r: 0.13725491, g: 0.27450982, b: 0.32941177, a: 0.53333336}
+    - _BaseColor: {r: 0.13725486, g: 0.2745098, b: 0.32941175, a: 0.9411765}
     - _BaseColorAddSubDiff: {r: 0, g: 0, b: 0, a: 0}
     - _CameraFadeParams: {r: 0, g: Infinity, b: 0, a: 0}
-    - _Color: {r: 0.13725486, g: 0.2745098, b: 0.32941175, a: 0.53333336}
+    - _Color: {r: 0.13725483, g: 0.27450976, b: 0.32941172, a: 0.9411765}
     - _Emission: {r: 0.28627452, g: 0.22352941, b: 0.1764706, a: 1}
     - _EmissionColor: {r: 0.016807375, g: 0.06124607, b: 0.088655606, a: 1}
     - _SoftParticleFadeParams: {r: 0, g: 0, b: 0, a: 0}

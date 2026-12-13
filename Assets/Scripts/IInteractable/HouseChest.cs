@@ -18,6 +18,14 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
     private Vector2 _screenPos;
     private bool _onScreen;
 
+    public string OnboardingAnimation { get { return "OnboardingCardChest"; } }
+    private bool hasInteracted;
+    public bool HasInteracted
+    {
+        get { return hasInteracted; }
+        set { hasInteracted = value; }
+    }
+
     private void Start()
     {
         _playerUI = PlayerUI.Instance;

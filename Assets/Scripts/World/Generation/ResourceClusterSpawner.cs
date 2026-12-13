@@ -1,27 +1,156 @@
+//using Mono.Cecil;
+using System;
 using System.Collections;
+using System.ComponentModel;
+using Unity.Burst;
+using Unity.Collections;
+using Unity.Jobs;
+using Unity.Jobs.LowLevel.Unsafe;
+using Unity.Mathematics;
 using UnityEngine;
 
+//[BurstCompile]
 public class ResourceClusterSpawner : MonoBehaviour
 {
     [SerializeField] private float spawnRadius = 30f;
+    [SerializeField] private float clusterRadius = 15f;
+
+    private int maxResourceAmount;
 
     public void SpawnResourceClusterWithSpecificResource(ResourceType[] resourcesToSpawn, Vector3 centerPosition, Transform parent)
     {
         foreach(ResourceType type in resourcesToSpawn)
         {
-            SpawnAResourceCluster(centerPosition, type, parent);
+            //SpawnResourceClusterJob spawnJob = new SpawnResourceClusterJob
+            //{
+            //    resourcePrefab = ReferenceManager.Instance.resourceNodePrefabs[(int)type].gameObject,
+            //    resourceType = type,
+            //    centerPosition = centerPosition,
+            //    maxResourceAmount = -1,
+            //    clusterRadius = clusterRadius
+            //};
+            //// Schedule the job to run in parallel
+            //JobHandle jobHandle = spawnJob.Schedule(ReferenceManager.Instance.resourceNodePrefabs[(int)type].GetMaxResourceAmountPerCluster(), 1);
+            //jobHandle.Complete();
+
+            SpawnAResourceCluster(centerPosition, type);
         }
     }
 
-    private void SpawnAResourceCluster(Vector3 centerPosition, ResourceType resourceType, Transform parent)
+    private void SpawnAResourceCluster(Vector3 centerPosition, ResourceType resourceType)
     { 
         //Selects position
-        Vector2 randomPosition = Random.insideUnitCircle * spawnRadius;
+        Vector2 randomPosition = UnityEngine.Random.insideUnitCircle * spawnRadius;
 
-        //Sets the spawn position
-        Vector3 spawnPosition = centerPosition + new Vector3(randomPosition.x, 0f, randomPosition.y);
-        ResourceCluster resourceCluster = Instantiate(ReferenceManager.Instance.resourceClusterPrefab, spawnPosition, Quaternion.identity, parent);
+        //Sets the spawn position of cluster
+        Vector3 clusterSpawnPosition = centerPosition + new Vector3(randomPosition.x, 0f, randomPosition.y);
 
-        resourceCluster.SpawnResources(ReferenceManager.Instance.resourceNodePrefabs[(int)resourceType], resourceType);
+        //Ucomment if we use old system ---------------
+        ResourceCluster resourceCluster = Instantiate(ReferenceManager.Instance.resourceClusterPrefab, clusterSpawnPosition, Quaternion.identity);
+        //resourceCluster.
+        SpawnResources(ReferenceManager.Instance.resourceNodePrefabs[(int)resourceType], resourceType, clusterSpawnPosition);
+        //---------------------------------------------
     }
+
+    #region Old resource cluster spawning system
+    //----------------------------------Start of resource cluster script--------------------------------------------
+    
+    public void SpawnResources(ResourceNode resourcePrefab, ResourceType resourceType, Vector3 centerPosition)
+    {
+        int layer_mask = LayerMask.GetMask("Terrain");
+        Vector3 spawnPosition;
+
+        //Sets to sentinel value
+        maxResourceAmount = -1;
+
+        do
+        {
+            //Selects position
+            Vector2 randomPosition = UnityEngine.Random.insideUnitCircle * clusterRadius;
+
+            spawnPosition = centerPosition + new Vector3(randomPosition.x, 0, randomPosition.y);
+
+            if (Physics.Raycast(new Vector3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200, layer_mask))
+            {
+
+                spawnPosition = new Vector3(spawnPosition.x, hitInfo.point.y, spawnPosition.z);
+
+                ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity, hitInfo.transform);
+
+                resource.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+
+                if (maxResourceAmount == -1)
+                    maxResourceAmount = resource.GetMaxResourceAmountPerCluster();
+
+                SetResourceStats(resource, resourceType, UnityEngine.Random.Range(resource.GetResourceMin(), resource.GetResourceMax() + 1));
+            }
+        }
+        while (maxResourceAmount >= 0);
+    }
+
+
+    private void SetResourceStats(ResourceNode resource, ResourceType resourceType, int addedResourceAmount)
+    {
+        resource.SetResourceType(resourceType, addedResourceAmount);
+
+        maxResourceAmount -= addedResourceAmount;
+    }
+    
+    //----------------------------------End of resource cluster script---------------------------------------------
+
+    #endregion
 }
+
+
+//////Job implementation
+//[BurstCompile]
+//struct SpawnResourceClusterJob : IJobParallelFor
+//{
+//    [Unity.Collections.ReadOnly] public GameObject resourcePrefab;
+//    [Unity.Collections.ReadOnly] public ResourceType resourceType;
+//    [Unity.Collections.ReadOnly] public float3 centerPosition;
+//    [Unity.Collections.ReadOnly] public int maxResourceAmount;
+//    [Unity.Collections.ReadOnly] public float clusterRadius;
+
+//    public void Execute(int i)
+//    {
+
+//        int layer_mask = LayerMask.GetMask("Terrain");
+//        Vector3 spawnPosition;
+
+//        ////Sets to sentinel value
+//        maxResourceAmount = -1;
+
+//        do
+//        {
+//            //Selects position
+//            Vector2 randomPosition = UnityEngine.Random.insideUnitCircle * clusterRadius;
+
+//            spawnPosition = centerPosition + new float3(randomPosition.x, 0, randomPosition.y);
+
+//            if (Physics.Raycast(new float3(spawnPosition.x, 100, spawnPosition.z), Vector3.down, out RaycastHit hitInfo, 200, layer_mask))
+//            {
+
+//                spawnPosition = new float3(spawnPosition.x, hitInfo.point.y, spawnPosition.z);
+
+//                GameObject resource = resourcePrefab;
+//                resource.transform.position = spawnPosition;
+//                resource.transform.SetParent(hitInfo.transform);
+//                resource.transform.rotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+
+//                if (maxResourceAmount == -1)
+//                    maxResourceAmount = resource.GetComponent<ResourceNode>().GetMaxResourceAmountPerCluster();
+
+//                SetResourceStats(resource, resourceType, UnityEngine.Random.Range(resource.GetComponent<ResourceNode>().GetResourceMin(), resource.GetComponent<ResourceNode>().GetResourceMax() + 1));
+//            }
+//        }
+//        while (maxResourceAmount >= 0);
+//    }
+
+//    private void SetResourceStats(GameObject resource, ResourceType resourceType, int addedResourceAmount)
+//    {
+//        resource.GetComponent<ResourceNode>().SetResourceType(resourceType, addedResourceAmount);
+
+//        maxResourceAmount -= addedResourceAmount;
+//    }
+//}

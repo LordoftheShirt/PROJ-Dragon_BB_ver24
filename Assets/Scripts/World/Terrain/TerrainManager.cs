@@ -118,6 +118,7 @@ public class TerrainManager : MonoBehaviour
     private void InitTerrainGeneration()
     {
         biomeHandler.InitBiomeBlendingMatrix();
+        ReferenceManager.Instance.objectPooler.InitPools();
         terrainSize = chunkCount * chunkSize;
         PlaceInvisibleWalls();
         PickResearchStationPosition();
@@ -152,6 +153,8 @@ public class TerrainManager : MonoBehaviour
     public void GenerateTerrain()
     {
         terrainSize = chunkCount * chunkSize;
+
+        ReferenceManager.Instance.objectPooler.ResetPools();
 
         //generate the biomes
         Tuple<Biome[], NormalizedBiomeWeights[], int[], Vector2Int[,]> results = biomeHandler.GenerateBiomes(terrainSize);

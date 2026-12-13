@@ -1,10 +1,18 @@
 using QuickOutline;
 using TMPro;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 interface IInteractable
 {
+    public string OnboardingAnimation { get { return null; } }
+
+    public bool HasInteracted
+    {
+        get { return true; }
+        set{}
+    }
     public void Interact();
 
     public string GetDescription();
@@ -20,6 +28,10 @@ public class Interactor : MonoBehaviour
     [Header("Non-essential, for UI display only")]
     [SerializeField] private GameObject interactionUI;
     [SerializeField] private TextMeshProUGUI interactionText;
+
+    //UI onboarding
+    [SerializeField] private GameObject onboardingUI;
+    [SerializeField] private Animator onboardingAnimator;
 
     private Transform interactorSource;
     private InputAction interactAction;
@@ -51,6 +63,7 @@ public class Interactor : MonoBehaviour
 
             // Visual.
             TextPopUp(true);
+            OnboardingPopUp(true);
         }
         else
         {
@@ -58,6 +71,7 @@ public class Interactor : MonoBehaviour
             currentCollider = null;
 
             TextPopUp(false);
+            OnboardingPopUp(false);
         }
 
         if (oldInteractable != currentInteractable)
@@ -93,6 +107,42 @@ public class Interactor : MonoBehaviour
         }
     }
 
+    private void OnboardingPopUp(bool active)
+    {
+        float time = active == true ? 1f : -1.5f;
+
+        if (onboardingUI != null && onboardingAnimator != null)
+        {
+            if (currentInteractable != null && currentInteractable.HasInteracted)
+                return;
+
+            onboardingAnimator.SetFloat("Speed", time);
+
+            if(active)
+            {
+                if(onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime > 1)
+                {
+                    //pause
+                    onboardingAnimator.SetFloat("Speed", 0);
+                }
+                if(!onboardingAnimator.GetBool("IsPlaying"))
+                {
+                    onboardingAnimator.Play(currentInteractable.OnboardingAnimation, 0, 0);
+                    onboardingAnimator.SetBool("IsPlaying", active);
+                }
+            }
+
+
+            if(onboardingAnimator.GetBool("IsPlaying") && onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0)
+            {
+                onboardingAnimator.SetBool("IsPlaying", active);
+            }
+
+            
+
+        }
+    }
+
     // inputmanager later?
     private void OnInteractPressed(InputAction.CallbackContext context)
     {
@@ -101,6 +151,7 @@ public class Interactor : MonoBehaviour
         if (currentInteractable != null)
         {
             currentInteractable.Interact();
+            currentInteractable.HasInteracted = true;
         }
     }
 

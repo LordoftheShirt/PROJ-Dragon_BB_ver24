@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ResourceCluster : MonoBehaviour
 {
-    [SerializeField] private float clusterRadius = 5f;
+    [SerializeField] private float clusterRadius = 15f;
 
     private int maxResourceAmount;
 

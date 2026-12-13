@@ -8,6 +8,7 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public Material mapBiomeMaterial;
     public DayNightManager dayNightManager;
     public TerrainManager terrainManager;
+    public BiomeHandler biomeHandler        ;
     public SeedManager seedManager;
     public LoadingScreen loadingScreen;
 
@@ -22,6 +23,8 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public ResourceCluster resourceClusterPrefab;
     public ResourceNode[] resourceNodePrefabs;
 
+    public ObjectPooler objectPooler;
 
+    public GameObject[] decorationPrefabs;
 }
 

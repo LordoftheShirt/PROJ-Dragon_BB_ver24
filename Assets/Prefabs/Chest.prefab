@@ -85,8 +85,15 @@ MonoBehaviour:
   itemObject: {fileID: 3192495671247293158, guid: 5c51360501f95714bae72442002510da, type: 3}
   possibleItems:
   - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
-  - {fileID: 11400000, guid: 6b57f17ab53110e4ba77951943a7b226, type: 2}
+  - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
+  - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
+  - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
+  - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
+  - {fileID: 11400000, guid: 06c8a16f3bd240e44844fdc1d428b560, type: 2}
   - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
+  - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
+  - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
+  - {fileID: 11400000, guid: 6b57f17ab53110e4ba77951943a7b226, type: 2}
 --- !u!114 &1920581593914483748
 MonoBehaviour:
   m_ObjectHideFlags: 0

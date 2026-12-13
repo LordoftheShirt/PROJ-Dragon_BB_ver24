@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: d2fe9b2681c5be948b83068a5d39c84f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6801359988437204286
+    second: 01_Bed_Atlas_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1440
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c245ab2027bc91a0800000000000000
+      internalID: -6801359988437204286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcbd5b7ce86e0fa4ea401f120daee067
+      internalID: 123140695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c056a6af0a5b1c40a1e4ad013c55753
+      internalID: -163151461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5779b263575465c49918288425ad8762
+      internalID: -395845605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 2100
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03f44606991597a49b6dcb0322da8115
+      internalID: 306067934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8eb10a2f2b314940922fb796492b624
+      internalID: 202741533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56ab90c6a54bbc04c8b1c95eeb76584b
+      internalID: 1618507305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae581216787445f4c968ce1d9b68de8c
+      internalID: 91054624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1ff5039c91acc4a8a43f1de7babcb9
+      internalID: -57757151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1800
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebaddb0ff9071ca42ae3a6eced60a708
+      internalID: 98720837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7271df570a8fc645923ee43791389a1
+      internalID: -1586703995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f382114b37a527a44a6080d00a5fa28c
+      internalID: -2070094668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24e842f9ada448a4a8348e5420262930
+      internalID: 101460096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a92b9810191a25429abb68ed94a9d7e
+      internalID: -2023556417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1500
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6d452c8a6845404f96dae46054fa932
+      internalID: 130394098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d00b77bc2d24204286462511b696772
+      internalID: -1630698745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeb0604fb71fb5d4da8d58479a169b61
+      internalID: 590999905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afce8d396cf589a45bdc5e08ec6f4166
+      internalID: 1847686483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 305fcb8386ba9c24981da18c1a0f0bea
+      internalID: -1284291421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1200
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 911bd604190e1154b8aea1eec11537e2
+      internalID: 1318009119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0586d8b06222f54f998d20ddc275d28
+      internalID: 1804247040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 965152cb746ca6141bdcbe9c20d019cb
+      internalID: 1862522013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3e543b1041c2ba44a7226c6d2f75873
+      internalID: 300461702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b785ae0dd33a4242b443f10d78c63a5
+      internalID: -1152870369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 900
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1751dd94c993e11498096f8d10b4b98b
+      internalID: -1237801259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e72029459b724f4386833fe164ed2ed
+      internalID: 1251198014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 334c61ecc265c7b4ebb01c375b806133
+      internalID: 1749053176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 178d14d405b159d4dbca1d270ab2f0c2
+      internalID: 1167685508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 622efb8cefd5c39429a0da217aff9bb8
+      internalID: -1878335747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 600
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 027940bc24bc31643b14f19abf26caa1
+      internalID: 1961508174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a4de792b5e457489a09de2a6efff85
+      internalID: 1037431053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: addcc974eff72f741b16d07e6501af19
+      internalID: -927275201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdcd4321b2a316b40895012df522aa56
+      internalID: 562636135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74215c8b639125c4e9cc608bd30e693b
+      internalID: 1853369558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 300
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db587491276e3a44ba0e72fd091d3b8f
+      internalID: 1667447780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63988e4f8c75b2e43983335fc2a5f1d6
+      internalID: 812891173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37470447a09b4604891f6228a4708279
+      internalID: -1747610393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffaa41c0574ff1641b1e04e06a1007b7
+      internalID: 1907339221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af6846eb96914ea41b20086fea5c28cf
+      internalID: -1915115016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 01_Bed_Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 0
+        width: 1440
+        height: 300
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d652ecd251379e242983a6b2ec2902a8
+      internalID: 1311490856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f5fdb0e0606508a439ebfcb7b7f09b9e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":8.0},"gridSpriteSize":{"x":1440.0,"y":300.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      01_Bed_Atlas_0: -6801359988437204286
+      01_Bed_Atlas_1: 123140695
+      01_Bed_Atlas_10: -1586703995
+      01_Bed_Atlas_11: -2070094668
+      01_Bed_Atlas_12: 101460096
+      01_Bed_Atlas_13: -2023556417
+      01_Bed_Atlas_14: 130394098
+      01_Bed_Atlas_15: -1630698745
+      01_Bed_Atlas_16: 590999905
+      01_Bed_Atlas_17: 1847686483
+      01_Bed_Atlas_18: -1284291421
+      01_Bed_Atlas_19: 1318009119
+      01_Bed_Atlas_2: -163151461
+      01_Bed_Atlas_20: 1804247040
+      01_Bed_Atlas_21: 1862522013
+      01_Bed_Atlas_22: 300461702
+      01_Bed_Atlas_23: -1152870369
+      01_Bed_Atlas_24: -1237801259
+      01_Bed_Atlas_25: 1251198014
+      01_Bed_Atlas_26: 1749053176
+      01_Bed_Atlas_27: 1167685508
+      01_Bed_Atlas_28: -1878335747
+      01_Bed_Atlas_29: 1961508174
+      01_Bed_Atlas_3: -395845605
+      01_Bed_Atlas_30: 1037431053
+      01_Bed_Atlas_31: -927275201
+      01_Bed_Atlas_32: 562636135
+      01_Bed_Atlas_33: 1853369558
+      01_Bed_Atlas_34: 1667447780
+      01_Bed_Atlas_35: 812891173
+      01_Bed_Atlas_36: -1747610393
+      01_Bed_Atlas_37: 1907339221
+      01_Bed_Atlas_38: -1915115016
+      01_Bed_Atlas_39: 1311490856
+      01_Bed_Atlas_4: 306067934
+      01_Bed_Atlas_5: 202741533
+      01_Bed_Atlas_6: 1618507305
+      01_Bed_Atlas_7: 91054624
+      01_Bed_Atlas_8: -57757151
+      01_Bed_Atlas_9: 98720837
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
