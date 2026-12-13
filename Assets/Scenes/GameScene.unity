@@ -2947,6 +2947,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1989252994941151130, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+      propertyPath: chunk
+      value: 
+      objectReference: {fileID: 6672415696103549284, guid: d72c1f61945693d48a0959094ad3be32, type: 3}
     - target: {fileID: 4413390577534479636, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
       propertyPath: m_Name
       value: TerrainManager

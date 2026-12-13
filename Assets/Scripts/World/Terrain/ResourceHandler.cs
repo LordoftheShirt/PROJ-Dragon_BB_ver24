@@ -35,7 +35,7 @@ public class ResourceHandler : MonoBehaviour
     {
         this.terrainInfo = terrainInfo;
         //apply seed
-        UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
+        //UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
     }
 
     int GetWeightedResource(Biome b)

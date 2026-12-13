@@ -152,6 +152,9 @@ public class TerrainManager : MonoBehaviour
 
     public void GenerateTerrain()
     {
+        //set seed
+        UnityEngine.Random.InitState(ReferenceManager.Instance.seedManager.Seed());
+
         terrainSize = chunkCount * chunkSize;
 
         ReferenceManager.Instance.objectPooler.ResetPools();

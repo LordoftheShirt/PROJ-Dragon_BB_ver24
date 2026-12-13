@@ -54,6 +54,7 @@ public class Chunk : MonoBehaviour
         gameObject.AddComponent<MeshFilter>();
         gameObject.AddComponent<MeshCollider>();
         gameObject.AddComponent<MeshRenderer>().material = terrainInfo.Material;
+        gameObject.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
         
