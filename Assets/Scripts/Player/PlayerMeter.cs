@@ -435,21 +435,21 @@ public class PlayerMeter : Singleton<PlayerMeter>
     {
         if (currentFreezeThreshold == firstFreezeFreezeBarWeight && previousFreezeWeight != firstFreezeFreezeBarWeight && previousFreezeWeight == 0)
         {
-            Debug.Log("FreezingLittle");
+            //Debug.Log("FreezingLittle");
 
             //freezingLittleSFX
             // oneshot: just entered the first freeze bar threshold. The Player is freezing a little bit, but is not in danger.
         } 
         else if (currentFreezeThreshold == midFreezeFreezeBarWeight && previousFreezeWeight != midFreezeFreezeBarWeight && previousFreezeWeight == firstFreezeFreezeBarWeight)
         {
-            Debug.Log("FreezingSome");
+            //Debug.Log("FreezingSome");
 
             //freezingSomeSFX
             // oneshot: just entered the second freeze bar threshold. The Player is freezing, and is in danger.
         }
         else if (currentFreezeThreshold == lastFreezeFreezeBarWeight && previousFreezeWeight != lastFreezeFreezeBarWeight && previousFreezeWeight == midFreezeFreezeBarWeight)
         {
-            Debug.Log("FreezingCritical");
+            //Debug.Log("FreezingCritical");
 
             //freezingCriticalSFX
             // oneshot: just entered the final freeze bar threshold. The Player is freezing, and is in critical danger; mere seconds away from taking damage.
