@@ -423,12 +423,36 @@ PrefabInstance:
       objectReference: {fileID: 192718971}
     - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: tree.Array.size
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: crystal.Array.size
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'tree.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8371170232117540211, guid: c3ec4e069a7f0eb41a228f24b32b1964, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'tree.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5056583761742083813, guid: bafd6ae4b5a0d1446bcbb1b04d18eee0, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'tree.Array.data[2]'
+      value: 
+      objectReference: {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'tree.Array.data[3]'
+      value: 
+      objectReference: {fileID: 5056583761742083813, guid: bafd6ae4b5a0d1446bcbb1b04d18eee0, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'tree.Array.data[4]'
+      value: 
+      objectReference: {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
+    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: 'tree.Array.data[5]'
+      value: 
+      objectReference: {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
     - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: 'crystal.Array.data[0]'
       value: 
@@ -1737,7 +1761,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 881193398301843028, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -59.99945
+      value: -59.99951
       objectReference: {fileID: 0}
     - target: {fileID: 951494290176491342, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_IsActive

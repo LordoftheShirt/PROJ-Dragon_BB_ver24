@@ -109,38 +109,55 @@ public class Interactor : MonoBehaviour
 
     private void OnboardingPopUp(bool active)
     {
+        if (onboardingUI == null && onboardingAnimator == null)
+            return;
+
+        if (currentInteractable != null && currentInteractable.HasInteracted)
+            return;
+
         float time = active == true ? 1f : -1.5f;
 
-        if (onboardingUI != null && onboardingAnimator != null)
+        onboardingAnimator.SetFloat("Speed", time);
+
+        if(active)
         {
-            if (currentInteractable != null && currentInteractable.HasInteracted)
+            //if current animation is not the same as the one being hovered over
+            if(onboardingAnimator.GetBool("IsPlaying") && !onboardingAnimator.GetCurrentAnimatorStateInfo(0).IsName(currentInteractable.OnboardingAnimation))
+            {
+                onboardingAnimator.SetFloat("Speed", -1);
+
+                if(onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0)
+                    onboardingAnimator.SetBool("IsPlaying", false);
+
                 return;
-
-            onboardingAnimator.SetFloat("Speed", time);
-
-            if(active)
-            {
-                if(onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime > 1)
-                {
-                    //pause
-                    onboardingAnimator.SetFloat("Speed", 0);
-                }
-                if(!onboardingAnimator.GetBool("IsPlaying"))
-                {
-                    onboardingAnimator.Play(currentInteractable.OnboardingAnimation, 0, 0);
-                    onboardingAnimator.SetBool("IsPlaying", active);
-                }
             }
 
 
-            if(onboardingAnimator.GetBool("IsPlaying") && onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0)
+            //if reached end of loadup animation, but still hovering over interactable
+            if(onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime > 1)
             {
-                onboardingAnimator.SetBool("IsPlaying", active);
+                //pause
+                onboardingAnimator.SetFloat("Speed", 0);
             }
+            //if no animation is playing, and hovering over interactable
+            if(!onboardingAnimator.GetBool("IsPlaying"))
+            {
+                //start playing animation
+                onboardingAnimator.Play(currentInteractable.OnboardingAnimation, 0, 0);
+                onboardingAnimator.SetBool("IsPlaying", true);
+            }
+        }
+
+        //if playing animation and reached start of loadup animation (aka fully rewinded)
+        if(onboardingAnimator.GetBool("IsPlaying") && onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0)
+        {
+            //stop playing animation
+            onboardingAnimator.SetBool("IsPlaying", false);
+        }
 
             
 
-        }
+        
     }
 
     // inputmanager later?
