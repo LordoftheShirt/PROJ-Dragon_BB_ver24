@@ -30,8 +30,6 @@ public class Chunk : MonoBehaviour
     private GameObject treeContainer;
     private GameObject decorContainer;
 
-
-
     public void InitChunk(TerrainInfo t, int chunkSize, int chunkX, int chunkZ)
     {
         terrainInfo = t;
@@ -259,6 +257,8 @@ public class Chunk : MonoBehaviour
 
     private void PlaceTreesFromPool()
     {
+        int seedOffset = UnityEngine.Random.Range(-1000, 1000);
+
         int centerPoint = terrainInfo.CenterPoint;
         int houseSize = terrainInfo.HouseSize;
 
@@ -270,10 +270,10 @@ public class Chunk : MonoBehaviour
                 if (isCentreChunk)
                 {
                     //if trying to place tree in the house zone
-                    if (x >= centerPoint - houseSize
-                        && x <= centerPoint + houseSize
-                        && z >= centerPoint - houseSize
-                        && z <= centerPoint + houseSize)
+                    if (x + (chunkX * size) >= centerPoint - houseSize
+                        && x + (chunkX * size) <= centerPoint + houseSize
+                        && z + (chunkX * size) >= centerPoint - houseSize
+                        && z + (chunkX * size) <= centerPoint + houseSize)
                     {
                         i++;
                         continue;
@@ -282,7 +282,7 @@ public class Chunk : MonoBehaviour
 
 
 
-                float perlin = Mathf.PerlinNoise((x + chunkOffsetX) * .3f, (z + chunkOffsetZ) * .3f);
+                float perlin = Mathf.PerlinNoise((x + chunkOffsetX + seedOffset) * .3f, (z + chunkOffsetZ + seedOffset) * .3f);
                 int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
 
                 if (terrainInfo.BiomeMapNormalized[pos].weights[0] == 1)
@@ -389,6 +389,8 @@ public class Chunk : MonoBehaviour
 
     private void PlaceCrystalsFromPool()
     {
+        int seedOffset = UnityEngine.Random.Range(-1000, 1000);
+
         for (int z = 0; z <= size; z++)
         {
             for (int x = 0; x <= size; x++)
@@ -399,8 +401,9 @@ public class Chunk : MonoBehaviour
                     //DO NEED 'newNoise' to add to both x and z here for some variation between terrains
                     //float value = terrainInfo.ChosenBiomes[1].GetNoise(x + chunkOffsetX, z + chunkOffsetZ);
                     //float value = noise.srnoise(pos / 5 * 1, ReferenceManager.Instance.seedManager.Seed());
-                    Unity.Mathematics.float2 pos2 = new Unity.Mathematics.float2(x, z);
-                    float value = Unity.Mathematics.noise.srnoise(pos2 / 50 * 1, ReferenceManager.Instance.seedManager.Seed() * chunkX + chunkZ);
+
+                    Unity.Mathematics.float2 pos2 = new Unity.Mathematics.float2(x + chunkOffsetX + seedOffset, z + chunkOffsetZ + seedOffset);
+                    float value = Unity.Mathematics.noise.srnoise(pos2 / 50 * 1, seedOffset * chunkX + chunkZ);
                     value = value * 0.5f;// + 0.5f;
                     float absValue = Mathf.Abs(value);
 
