@@ -8,7 +8,8 @@ public enum NoiseType
     None,
     Perlin,
     Simplex,
-    DeformationSimplex
+    DeformationSimplex,
+    Plateaus
 }
 
 
@@ -54,6 +55,10 @@ public class Noise : ScriptableObject
                 //float perlin = Mathf.PerlinNoise((x) * zoom, (z) * zoom) * strength;
 
                 y = absValue; //perlin * absValue;
+                break;
+            case NoiseType.Plateaus:
+                y = Mathf.PerlinNoise((x) * zoom, (z) * zoom) * strength;
+                if (y > 20) y = 20; else if (y > 20) y = 20; else if (y > 15) y = 15; else if (y > 10) y = 10; else if (y > 5) y = 5;
                 break;
         }
 
