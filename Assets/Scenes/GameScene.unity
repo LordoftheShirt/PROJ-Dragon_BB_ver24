@@ -1761,7 +1761,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 881193398301843028, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -59.99951
+      value: -59.999023
       objectReference: {fileID: 0}
     - target: {fileID: 951494290176491342, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_IsActive
@@ -2180,12 +2180,24 @@ PrefabInstance:
       value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -100
       objectReference: {fileID: 0}
     - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2221,7 +2233,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4921853832758621732, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
       propertyPath: m_ConstrainProportionsScale
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5238105640749323707, guid: 129b881c73a1d8d47bff16851df22125, type: 3}
       propertyPath: m_Name
@@ -2947,6 +2959,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1989252994941151130, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+      propertyPath: chunk
+      value: 
+      objectReference: {fileID: 6672415696103549284, guid: d72c1f61945693d48a0959094ad3be32, type: 3}
     - target: {fileID: 4413390577534479636, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
       propertyPath: m_Name
       value: TerrainManager
