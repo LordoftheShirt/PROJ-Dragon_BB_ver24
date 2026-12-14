@@ -1,6 +1,5 @@
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
-
+//using UnityEditor.Experimental.GraphView;
 //using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,6 +20,7 @@ public class MiniMapManager : MonoBehaviour
     [SerializeField] private int biomeReselutionRatio = 250;
     [SerializeField] private Item mapItem;
     [SerializeField] private GameObject mapPrompt;
+    [SerializeField] private List<ResourceType> resourceTypesToShow = new List<ResourceType>();
     #endregion
 
     #region Animation Varibles and Presets
@@ -46,6 +46,7 @@ public class MiniMapManager : MonoBehaviour
     private bool isOpen, lookingAtMap;   
 
     public bool IsUnlocked => Inventory.Instance.HasItem(mapItem);
+    private bool isFullSize = false;
 
     private TerrainManager terrainManager;
     private GameObject biomeGameObject;
@@ -119,9 +120,12 @@ public class MiniMapManager : MonoBehaviour
 
     public void CreateMap()
     {
+        Debug.Log("Start to create map " + isFullSize);
         ViewMap(false);
 
         ClearMapOfObjects();
+
+        //Create cabbin in center of map
         Instantiate(cabbinTokenPrefab, playerMap.position, playerMap.rotation, playerMap);
 
         CreateBiomeMap();
@@ -132,23 +136,21 @@ public class MiniMapManager : MonoBehaviour
 
     private void CreateMapObjects()
     {
-        Debug.Log("Start to create map");
         foreach (GameObject mapObject in mapObjects)
         {
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
-            //Later implement instantiation for POIs.
 
             ResourceNode node = mapObject.GetComponent<ResourceNode>();
             POIChest chest = mapObject.GetComponent<POIChest>();
 
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
             {
-                if (node != null)
+                if (node != null && resourceTypesToShow.Contains(node.GetResourceType()))
+                {
                     InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition);
+                }
                 else if (chest != null)
-                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);
-
-                
+                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);               
             }
         }
     }
@@ -168,9 +170,10 @@ public class MiniMapManager : MonoBehaviour
         scale = terrainManager.TerrainInfo.TerrainSize / biomeMapResolution;
 
         //Calculates current scale of the biome map gameobject
-        newBiomeScale = (float)scale / (ReferenceManager.Instance.biomeHandler.biomeMiddleRadius + ReferenceManager.Instance.terrainManager.chunkSize) / 10f;
-
-        Debug.Log("newBiomeScale:" + newBiomeScale + " scale: " + scale);
+        if(!isFullSize)
+            CalculateNewBiomeScale(ReferenceManager.Instance.biomeHandler.biomeMiddleRadius);
+        else
+            CalculateNewBiomeScale(ReferenceManager.Instance.biomeHandler.biomeMiddleRadius * 2);
         
         //Create the biome map gameobject and assign the mesh to it
         biomeGameObject = new GameObject("BiomeMap");
@@ -283,6 +286,12 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
+    private void CalculateNewBiomeScale(int range)
+    {
+        newBiomeScale = (float)scale / (range + ReferenceManager.Instance.terrainManager.chunkSize) / 10;
+
+    }
+
     public void AddMapObject(GameObject mapObject) {if (!mapObjects.Contains(mapObject)) mapObjects.Add(mapObject); }
 
     public void RemoveMapObject(GameObject mapObject)
@@ -349,6 +358,19 @@ public class MiniMapManager : MonoBehaviour
     private void OnDisable()
     {
         Inventory.OnItemChanged -= OnItemChanged;
+    }
+
+    public void SetFullSize(bool setTo)
+    {
+        isFullSize = setTo;
+        //CreateMap();
+    }
+
+    public void AddResourcesToShow(ResourceType[] newResources)
+    {
+        foreach (ResourceType type in newResources)
+            resourceTypesToShow.Add(type);
+        //CreateMap();
     }
 
 }

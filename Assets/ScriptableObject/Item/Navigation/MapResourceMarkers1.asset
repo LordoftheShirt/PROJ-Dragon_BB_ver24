@@ -19,4 +19,22 @@ MonoBehaviour:
   description: Reveals Magnetite and Electronics resource locations on your map.
   maxStackSize: 1
   consumable: 0
-  itemComponents: []
+  itemComponents:
+  - {fileID: 585493028952701092}
+--- !u!114 &585493028952701092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cad1ba09348ed844a667a288e145996, type: 3}
+  m_Name: UnlockMinimapResourceTokens
+  m_EditorClassIdentifier: Assembly-CSharp::UnlockMinimapResourceTokens
+  expandedInEditor: 1
+  orderInEditor: 0
+  item: {fileID: 11400000}
+  disableOnStart: 0
+  resources: 0300000004000000

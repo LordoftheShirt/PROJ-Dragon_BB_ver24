@@ -160,9 +160,11 @@ MonoBehaviour:
   - {fileID: 8927763020995527257, guid: b213b24ddaac8b14c8fb45ab1aca4277, type: 3}
   - {fileID: 8927763020995527257, guid: e5e80d7e9e702764990c4e79af8c7c84, type: 3}
   - {fileID: 8927763020995527257, guid: b5dc5471b6fec2046845a412e3227169, type: 3}
+  - {fileID: 8927763020995527257, guid: 94911b07f0e0692429a930d249fd509e, type: 3}
   biomeReselutionRatio: 250
   mapItem: {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
   mapPrompt: {fileID: 0}
+  resourceTypesToShow: 000000000100000002000000
 --- !u!114 &5046293295825093072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,5 +260,11 @@ MonoBehaviour:
   grass:
   - {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
   tree:
-  - {fileID: 5205664436387648233, guid: 2688d08625e41274b930cafb8970bd44, type: 3}
+  - {fileID: 8371170232117540211, guid: c3ec4e069a7f0eb41a228f24b32b1964, type: 3}
+  - {fileID: 5056583761742083813, guid: bafd6ae4b5a0d1446bcbb1b04d18eee0, type: 3}
+  - {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
+  stone: []
+  crystal:
   - {fileID: 5933196674494083239, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
+  - {fileID: 3126702819855859394, guid: 7f9ab6319c9ebc54fa6b60c32679b973, type: 3}
+  - {fileID: 2454950865299124258, guid: 95754300f9a7d0141b49722a5622af8f, type: 3}

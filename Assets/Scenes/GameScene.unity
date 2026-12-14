@@ -409,62 +409,10 @@ PrefabInstance:
       propertyPath: playerMap
       value: 
       objectReference: {fileID: 1788084274}
-    - target: {fileID: 3058454260273352574, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: mapObjectTokenPrefabs.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3058454260273352574, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'mapObjectTokenPrefabs.Array.data[6]'
-      value: 
-      objectReference: {fileID: 8927763020995527257, guid: 94911b07f0e0692429a930d249fd509e, type: 3}
     - target: {fileID: 5479802173748843849, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: lodingScreen
       value: 
       objectReference: {fileID: 192718971}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: tree.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: crystal.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'tree.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8371170232117540211, guid: c3ec4e069a7f0eb41a228f24b32b1964, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'tree.Array.data[1]'
-      value: 
-      objectReference: {fileID: 5056583761742083813, guid: bafd6ae4b5a0d1446bcbb1b04d18eee0, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'tree.Array.data[2]'
-      value: 
-      objectReference: {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'tree.Array.data[3]'
-      value: 
-      objectReference: {fileID: 5056583761742083813, guid: bafd6ae4b5a0d1446bcbb1b04d18eee0, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'tree.Array.data[4]'
-      value: 
-      objectReference: {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'tree.Array.data[5]'
-      value: 
-      objectReference: {fileID: 9015908616209193962, guid: 8bf54503464f44347ab922f407ea3669, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'crystal.Array.data[0]'
-      value: 
-      objectReference: {fileID: 5933196674494083239, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'crystal.Array.data[1]'
-      value: 
-      objectReference: {fileID: 3126702819855859394, guid: 7f9ab6319c9ebc54fa6b60c32679b973, type: 3}
-    - target: {fileID: 7194577918556128530, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
-      propertyPath: 'crystal.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2454950865299124258, guid: 95754300f9a7d0141b49722a5622af8f, type: 3}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: cabbin
       value: 
