@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Rangefinder
-  description: Displays a rough estimate of how far away you are from the research
+  description: (WIP) Displays a rough estimate of how far away you are from the research
     station.
   maxStackSize: 1
   consumable: 0

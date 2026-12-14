@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Charger Shield
-  description: Allows you to bypass forcefields, becoming immune to them.
+  description: (WIP) Allows you to bypass forcefields, becoming immune to them.
   maxStackSize: 1
   consumable: 0
   itemComponents: []

@@ -32,7 +32,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Map Expansion
-  description: Extends the range of the map, revealing more of the surrounding land.
+  description: (WIP) Extends the range of the map, revealing more of the surrounding
+    land.
   maxStackSize: 1
   consumable: 0
   itemComponents:

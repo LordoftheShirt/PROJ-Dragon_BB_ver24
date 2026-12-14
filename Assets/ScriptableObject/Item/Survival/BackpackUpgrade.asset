@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Expedition Backpack
-  description: Carry 20 flags, 5 campfires & 1 tent.
+  description: (WIP) Carry 20 flags, 7 campfires & 1 tent.
   maxStackSize: 1
   consumable: 0
   itemComponents: []

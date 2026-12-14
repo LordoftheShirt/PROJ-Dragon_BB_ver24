@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Position Tracker
-  description: Makes your exact location on the map always marked and tracked.
+  description: (WIP) Makes your exact location on the map always marked and tracked.
   maxStackSize: 1
   consumable: 0
   itemComponents: []

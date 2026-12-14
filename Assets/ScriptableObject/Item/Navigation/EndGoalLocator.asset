@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Signal Receiver
-  description: Displays the direction to the research station.
+  description: (WIP) Displays the direction to the research station.
   maxStackSize: 1
   consumable: 0
   itemComponents: []
