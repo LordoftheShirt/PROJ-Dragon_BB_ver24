@@ -1,4 +1,8 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
+
+
 //using UnityEditor.Experimental.GraphView;
 //using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -43,6 +47,8 @@ public class MiniMapManager : MonoBehaviour
     private float size = 0.85f;
     float newBiomeScale;
     private List<GameObject> mapObjects = new List<GameObject>();
+    private List<GameObject> backupMapObjects = new List<GameObject>();
+    private List<GameObject> notPlacedObjects = new List<GameObject>();
     private bool isOpen, lookingAtMap;   
 
     public bool IsUnlocked => Inventory.Instance.HasItem(mapItem);
@@ -120,7 +126,6 @@ public class MiniMapManager : MonoBehaviour
 
     public void CreateMap()
     {
-        Debug.Log("Start to create map " + isFullSize);
         ViewMap(false);
 
         ClearMapOfObjects();
@@ -131,11 +136,19 @@ public class MiniMapManager : MonoBehaviour
         CreateBiomeMap();
         CreateMapObjects();
 
+        backupMapObjects.Clear();
+
+        //have backup in case of map getting upgraded
+        if (!isFullSize)
+            backupMapObjects = new List<GameObject>(mapObjects);
+
         mapObjects.Clear();
     }
 
     private void CreateMapObjects()
     {
+        notPlacedObjects.Clear();
+
         foreach (GameObject mapObject in mapObjects)
         {
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
@@ -145,13 +158,16 @@ public class MiniMapManager : MonoBehaviour
 
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
             {
-                if (node != null && resourceTypesToShow.Contains(node.GetResourceType()))
-                {
-                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition);
-                }
+                if (node != null && resourceTypesToShow.Contains(node.GetResourceType()))                
+                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition);                
                 else if (chest != null)
-                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);               
+                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);
+                else
+                    notPlacedObjects.Add(mapObject);
+
             }
+            else
+                notPlacedObjects.Add(mapObject);
         }
     }
 
@@ -214,7 +230,6 @@ public class MiniMapManager : MonoBehaviour
             for (int x = 0; x <= scale; x ++)
             {
                 int pos = (z * scale) + x;
-
                 float y = 0;
 
                 vertices[i] = new Vector3(x, y, z);
@@ -279,8 +294,6 @@ public class MiniMapManager : MonoBehaviour
                         colors[i] = new Color(1, 0, 0);
                         break;
                 }   
-
-
                 i++;
             }
         }
@@ -363,14 +376,21 @@ public class MiniMapManager : MonoBehaviour
     public void SetFullSize(bool setTo)
     {
         isFullSize = setTo;
-        //CreateMap();
+
+        //Reset map after upgrade
+        mapObjects = new List<GameObject>(backupMapObjects);
+        CreateMap();
     }
 
     public void AddResourcesToShow(ResourceType[] newResources)
     {
         foreach (ResourceType type in newResources)
             resourceTypesToShow.Add(type);
-        //CreateMap();
+
+        //Reset map after upgrade
+        mapObjects = new List<GameObject>(notPlacedObjects);
+        CreateMapObjects();
     }
 
+    public bool GetIsFullSize() {  return isFullSize; }
 }

@@ -4,6 +4,7 @@ public class IncreaseMiniMapSizeUpgrade : ItemUpgrade
 {    
     public override void ApplyUpgrade(PlayerUpgrades player)
     {
-        ReferenceManager.Instance.mapManager.SetFullSize(true);
+        if(!ReferenceManager.Instance.mapManager.GetIsFullSize())
+            ReferenceManager.Instance.mapManager.SetFullSize(true);
     }
 }
