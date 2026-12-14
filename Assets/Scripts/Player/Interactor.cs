@@ -18,6 +18,7 @@ interface IInteractable
     public string GetDescription();
 }
 
+[DefaultExecutionOrder(1)]
 // A raycast you place on the camera; it looks for IInteractable objects.
 public class Interactor : MonoBehaviour
 {
@@ -39,6 +40,8 @@ public class Interactor : MonoBehaviour
     private Collider currentCollider;
     private IInteractable oldInteractable;
     private Collider oldCollider;
+
+    private bool buildMode = false;
 
     private void Awake()
     {
@@ -165,21 +168,33 @@ public class Interactor : MonoBehaviour
     {
         //Debug.Log("Interact Pressed");
 
-        if (currentInteractable != null)
+        if (currentInteractable != null && buildMode == false)
         {
             currentInteractable.Interact();
             currentInteractable.HasInteracted = true;
         }
     }
 
+    private void SetBuildMode(bool active)
+    {
+        Debug.Log("Ghost: " + active);
+        buildMode = active;
+    }
+
     private void OnEnable()
     {
         interactAction.performed += OnInteractPressed;
+
+        if (BuildingPlacer.Instance != null)
+            BuildingPlacer.Instance.OnGhostPresent += SetBuildMode;
     }
 
     private void OnDisable()
     {
         interactAction.performed -= OnInteractPressed;
+
+        if (BuildingPlacer.Instance != null)
+            BuildingPlacer.Instance.OnGhostPresent -= SetBuildMode;
     }
 
     public void SetInteractRange(float range)

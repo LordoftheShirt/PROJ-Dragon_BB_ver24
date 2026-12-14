@@ -331,7 +331,7 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
         }
         else if (!currentGhost.CompareTag(ghost.tag))
         {
-            // Debug.Log("the two ghosts are different.");
+            //Debug.Log("the two ghosts are different.");
             Destroy(currentGhost);
             currentGhost = PlaceBuild(ghost, 1);
             OnGhostPresent?.Invoke(true);
