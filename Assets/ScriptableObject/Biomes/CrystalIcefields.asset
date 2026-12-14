@@ -18,7 +18,7 @@ MonoBehaviour:
   chanceForMagnets: 20
   chanceForElectronics: 34
   chanceForThermalCrystals: 36
-  noise: {fileID: 11400000, guid: 4aba04a315ad042419c183717af1b576, type: 2}
+  noise: {fileID: 11400000, guid: 6c4e5a2cef8a25045b2e1bdb7c5b8780, type: 2}
   vfxColor: {r: 0, g: 0, b: 0, a: 0}
   temperatureMultiplier: 0
   musicStyle: 0

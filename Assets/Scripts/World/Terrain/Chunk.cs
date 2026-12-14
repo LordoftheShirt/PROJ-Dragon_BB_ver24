@@ -159,7 +159,7 @@ public class Chunk : MonoBehaviour
 
 
                 //looking at the slope and assigning a specific colour if there is a lot of slope
-                Vector3 vec = new Vector3((float)x / size, heightMap[z,x], (float)z / size);
+                /*Vector3 vec = new Vector3((float)x / size, heightMap[z,x], (float)z / size);
                 Vector3 vec2;
                 if (z + 1  <= size)
                     vec2 = new Vector3((float)x / size, heightMap[z+1, x], (float)(z+1) / size);
@@ -169,7 +169,7 @@ public class Chunk : MonoBehaviour
                 {
                     colors[i] = Color.deepPink;
                 }
-                else
+                else*/
                 {
                     int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
                     NormalizedBiomeWeights bp = terrainInfo.BiomeMapNormalized[pos];
@@ -398,12 +398,8 @@ public class Chunk : MonoBehaviour
                 int pos = ((z + chunkOffsetZ) * terrainInfo.TerrainSize) + (x + chunkOffsetX);
                 if (terrainInfo.BiomeMapNormalized[pos].weights[1] > 0.5f)
                 {
-                    //DO NEED 'newNoise' to add to both x and z here for some variation between terrains
-                    //float value = terrainInfo.ChosenBiomes[1].GetNoise(x + chunkOffsetX, z + chunkOffsetZ);
-                    //float value = noise.srnoise(pos / 5 * 1, ReferenceManager.Instance.seedManager.Seed());
-
                     Unity.Mathematics.float2 pos2 = new Unity.Mathematics.float2(x + chunkOffsetX + seedOffset, z + chunkOffsetZ + seedOffset);
-                    float value = Unity.Mathematics.noise.srnoise(pos2 / 50 * 1, seedOffset * chunkX + chunkZ);
+                    float value = Unity.Mathematics.noise.srnoise(pos2 / 50, seedOffset * chunkX + chunkZ);
                     value = value * 0.5f;// + 0.5f;
                     float absValue = Mathf.Abs(value);
 
