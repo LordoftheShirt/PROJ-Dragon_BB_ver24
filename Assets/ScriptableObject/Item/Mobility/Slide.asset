@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Glide Soles
-  description: Unlocks the ability to press Ctrl to slide down mountains.
+  description: (WIP) Unlocks the ability to press Ctrl to slide down mountains.
   maxStackSize: 1
   consumable: 0
   itemComponents: []

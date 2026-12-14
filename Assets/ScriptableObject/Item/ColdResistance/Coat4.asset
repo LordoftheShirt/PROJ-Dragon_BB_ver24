@@ -16,7 +16,7 @@ MonoBehaviour:
   orderInEditor: 0
   item: {fileID: 11400000}
   disableOnStart: 0
-  boost: 0.3
+  boost: 0.45
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Aerogel Insulation
-  description: Adds 30% more temperature armor, for a total of 97%
+  description: Adds 45% more temperature armor, for a total of 150%
   maxStackSize: 1
   consumable: 0
   itemComponents:

@@ -21,7 +21,5 @@ MonoBehaviour:
     amount: 4
   - type: 0
     amount: 4
-  - type: 2
-    amount: 1
   itemRequirements: []
   sortingOrder: 5
