@@ -177,7 +177,7 @@ public class Interactor : MonoBehaviour
 
     private void SetBuildMode(bool active)
     {
-        Debug.Log("Ghost: " + active);
+        //Debug.Log("Ghost: " + active);
         buildMode = active;
     }
 
