@@ -27,7 +27,8 @@ public class PlayerUI : Singleton<PlayerUI>
 
     [Space]
     [SerializeField] private Slider warmthBar;
-    [SerializeField] private Image warmthBarImg;
+    //[SerializeField] private Image warmthBarImg;
+    [SerializeField] private UIGradient warmthBarGradient;
     [SerializeField] private Color warmthBarWarmColor;
     [SerializeField] private Color warmthBarColdColor;
     public Color WarmthBarWarmColor => warmthBarWarmColor;
@@ -97,7 +98,8 @@ public class PlayerUI : Singleton<PlayerUI>
         _warmthIconMaterial.SetTexture(MSDF_A_PROP, warmthIconWarmTex);
         _warmthIconMaterial.SetTexture(MSDF_B_PROP, warmthIconColdTex);
         */
-        warmthBarImg.color = warmthBarWarmColor;
+        warmthBarGradient.m_color1 = warmthBarWarmColor;
+        warmthBarGradient.m_color2 = warmthBarColdColor;
 
         ResourceType[] allResourceTypes = ResourceTypeUtil.GetAllResourceTypes();
         int length = allResourceTypes.Length;
@@ -179,6 +181,7 @@ public class PlayerUI : Singleton<PlayerUI>
 
         bool state = value01 < 0.5f;
 
+        /*
         if (state)
         {
             warmthBar.normalizedValue = (0.5f - Mathf.Min(value01, 0.5f)) * 2f;
@@ -187,6 +190,10 @@ public class PlayerUI : Singleton<PlayerUI>
         {
             warmthBar.normalizedValue = Mathf.Max(value01 - 0.5f, 0) * 2f;
         }
+        */
+
+        warmthBar.normalizedValue = value01;
+        warmthBarGradient.m_color1 = Color.Lerp(warmthBarColdColor, warmthBarWarmColor, value01);
 
         //warmthText.text = string.Format(_warmthFormat, warmth);
 
@@ -196,7 +203,7 @@ public class PlayerUI : Singleton<PlayerUI>
         {
             _warmthState = state;
 
-            warmthBarImg.color = state ? warmthBarColdColor : warmthBarWarmColor;
+            //warmthBarImg.color = state ? warmthBarColdColor : warmthBarWarmColor;
 
             warmthIconNewState = state ? 0 : 1;
         }
