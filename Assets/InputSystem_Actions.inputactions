@@ -137,9 +137,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Pause",
+                    "name": "OpenBinoculars",
                     "type": "Button",
-                    "id": "f235379f-5f7b-4d95-b9d6-7cae9b72c8f2",
+                    "id": "c8c60239-de2f-4b30-b216-6ec48821bf6c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -678,12 +678,12 @@
                 },
                 {
                     "name": "",
-                    "id": "fe49ef5a-4015-4a0c-a2fb-7d9d7ae90968",
-                    "path": "<Keyboard>/escape",
+                    "id": "81c4c1bf-e3c7-4671-9d77-745255fd1bed",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Pause",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "OpenBinoculars",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

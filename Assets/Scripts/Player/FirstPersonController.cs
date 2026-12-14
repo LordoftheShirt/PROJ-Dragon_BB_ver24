@@ -1,6 +1,7 @@
 ﻿using FMOD;
 using FMODUnity;
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -20,6 +21,10 @@ namespace StarterAssets
         public float RotationSpeed = 1.0f;
         [Tooltip("Acceleration and deceleration")]
         public float SpeedChangeRate = 10.0f;
+        [Tooltip("Hold or Toggle to sprint")]
+        public bool ToggledSprintMode = false;
+        private bool runningToggled = false;
+
         private Vector2 _moveInput;
 
         [Space(10)]
@@ -100,7 +105,7 @@ namespace StarterAssets
 
         private const float _threshold = 0.01f;
 
-        private void Start()
+        private void Awake()
         {
             if (_mainCamera == null)
             {
@@ -183,7 +188,17 @@ namespace StarterAssets
         private void Move()
         {
 #if ENABLE_INPUT_SYSTEM
-            bool isSprinting = _sprintAction != null && _sprintAction.IsPressed();
+
+            bool isSprinting;
+
+            if (ToggledSprintMode)
+            {
+                isSprinting = runningToggled;
+            }
+            else
+            {
+                isSprinting = _sprintAction != null && _sprintAction.IsPressed();
+            }
 
             float targetSpeed = isSprinting ? SprintSpeed : MoveSpeed;
             targetSpeed *= 1 + _upgrades.SpeedBoost;
@@ -350,6 +365,33 @@ namespace StarterAssets
             else Gizmos.color = transparentRed;
 
             Gizmos.DrawSphere(new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z), GroundedRadius);
+        }
+
+        private void OnEnable()
+        {
+            _sprintAction.started += OnSprintStarted;
+        }
+
+        private void OnDisable()
+        {
+            _sprintAction.started -= OnSprintStarted;
+        }
+
+        private void OnSprintStarted(InputAction.CallbackContext context)
+        {
+            if (!ToggledSprintMode)
+            {
+                runningToggled = false;
+                return;
+            }
+
+            if (runningToggled)
+                runningToggled = false;
+            else
+                runningToggled = true;
+
+
+            UnityEngine.Debug.Log("runningToggled: " + runningToggled);
         }
     }
 }

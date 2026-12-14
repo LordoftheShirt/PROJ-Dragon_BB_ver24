@@ -1,4 +1,5 @@
 using StarterAssets;
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -53,10 +54,17 @@ public class PlayerCameraModifier : CinemachineComponentBase
     [Space]
     [Header("Running")]
     [SerializeField] private float runFOVIncrease = 15f;
-    [SerializeField] private float fovTransitionSpeed = 8f;
+    [SerializeField] private float runFOVTransitionSpeed = 8f;
     private float currentFOV = -1f;
-    // ADDED----------
 
+    [Header("Binoculars")]
+    [SerializeField] private float binocularFovDecrease = 80f;
+    [SerializeField] private float binocularTransitionSpeed = 12f; [SerializeField] private float sensitivityDecrease = 10f;
+
+    [System.NonSerialized]
+    public bool zoomedIn = false;
+
+    // ADDED----------
     public bool CanDoSway
     {
         get => canDoSway;
@@ -86,6 +94,44 @@ public class PlayerCameraModifier : CinemachineComponentBase
         if (!Application.isPlaying)
             return;
 
+        // for binoculars
+        BinocularsFOV(ref curState, deltaTime);
+
+        // for running
+        RunningFOV(ref curState, deltaTime, runFOVTransitionSpeed, runFOVIncrease);
+
+        // ADDED---------
+
+        if (!IsValid)
+            return;
+
+        if (deltaTime >= 0)
+        {
+            curState.PositionCorrection = Bobbing(deltaTime);
+            curState.OrientationCorrection = Quaternion.Euler(Sway(deltaTime));
+        }
+    }
+
+    private void BinocularsFOV(ref CameraState curState, float deltaTime) 
+    {
+        // for binoculars
+        if (zoomedIn)
+        {
+            if (currentFOV < 0f)
+                currentFOV = curState.Lens.FieldOfView;
+
+            float baseFOV = curState.Lens.FieldOfView;
+
+
+            currentFOV = Mathf.Lerp(currentFOV, baseFOV - binocularFovDecrease, deltaTime * binocularTransitionSpeed);
+            curState.Lens.FieldOfView = currentFOV;
+            //Debug.Log("Running: " + currentFOV);    
+            return;
+        }
+    }
+
+    private void RunningFOV(ref CameraState curState, float deltaTime, float fovTransitionSpeed, float fovIncrease)
+    {
         if (controller != null)
         {
             if (currentFOV < 0f)
@@ -95,7 +141,7 @@ public class PlayerCameraModifier : CinemachineComponentBase
 
             if (controller.Speed > controller.MoveSpeed + 0.1f)
             {
-                currentFOV = Mathf.Lerp(currentFOV, baseFOV + runFOVIncrease, deltaTime * fovTransitionSpeed);
+                currentFOV = Mathf.Lerp(currentFOV, baseFOV + fovIncrease, deltaTime * fovTransitionSpeed);
                 curState.Lens.FieldOfView = currentFOV;
                 //Debug.Log("Running: " + currentFOV);
             }
@@ -110,17 +156,6 @@ public class PlayerCameraModifier : CinemachineComponentBase
         {
             //Debug.Log("no controller");
             controller = FirstPersonController.Instance;
-        }
-
-        // ADDED---------
-
-        if (!IsValid)
-            return;
-
-        if (deltaTime >= 0)
-        {
-            curState.PositionCorrection = Bobbing(deltaTime);
-            curState.OrientationCorrection = Quaternion.Euler(Sway(deltaTime));
         }
     }
 
