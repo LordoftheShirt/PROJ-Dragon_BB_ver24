@@ -1,15 +1,6 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 
-
-//using UnityEditor.Experimental.GraphView;
-//using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.InputSystem;
-//using static UnityEditor.PlayerSettings;
-//using static UnityEditor.Searcher.SearcherWindow.Alignment;
-//using static UnityEngine.TerrainTools.PaintContext;
 
 public class MiniMapManager : MonoBehaviour
 {
@@ -323,7 +314,7 @@ public class MiniMapManager : MonoBehaviour
 
     private void ClearMapOfObjects() { foreach (Transform child in playerMap) if(child != playerMap.GetChild(0)) Destroy(child.gameObject); }
 
-    public void ActiveteOrDeactivateMap(InputAction.CallbackContext context)
+    public void ActiveteOrDeactivateMap()
     {
         if (!IsUnlocked) return;
 

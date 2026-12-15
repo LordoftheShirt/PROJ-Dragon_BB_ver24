@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6203c914cf464c4da8ef03f1c3581ac, type: 3}
+  m_Name: Night6
+  m_EditorClassIdentifier: Assembly-CSharp::VideoData
+  video: {fileID: 32900000, guid: 2433c69f94fcf5846a69aa7a41e30258, type: 3}
+  audio:
+    Guid:
+      Data1: 47471577
+      Data2: 1197836309
+      Data3: -1352906849
+      Data4: 1073510757
+    Path: event:/SFX/Videos/Video_Night6

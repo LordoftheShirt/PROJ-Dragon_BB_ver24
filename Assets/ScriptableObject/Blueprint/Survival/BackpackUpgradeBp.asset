@@ -29,3 +29,4 @@ MonoBehaviour:
     amount: 1
   itemRequirements: []
   sortingOrder: 20
+  playOnUnlock: {fileID: 11400000, guid: 44fc819642a9f5e4c9f5cb1ce41ddf29, type: 2}

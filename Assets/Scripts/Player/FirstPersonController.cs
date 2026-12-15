@@ -105,14 +105,14 @@ namespace StarterAssets
 
         private const float _threshold = 0.01f;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+
             if (_mainCamera == null)
             {
                 _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             }
-
-            GameCursor.Visible = true;
 
             _controller = GetComponent<CharacterController>();
         
@@ -124,8 +124,8 @@ namespace StarterAssets
                 _lookAction = InputSystem.actions.FindAction(LookActionName);
                 _jumpAction = InputSystem.actions.FindAction(JumpActionName);
                 _sprintAction = InputSystem.actions.FindAction(SprintActionName);
-                _openMapAction= InputSystem.actions.FindAction(OpenMapActionName);
-                _openMapAction.performed += ReferenceManager.Instance.mapManager.ActiveteOrDeactivateMap;
+                _openMapAction = InputSystem.actions.FindAction(OpenMapActionName);
+                _openMapAction.performed += OpenMap;
             }
             else
             {
@@ -141,9 +141,19 @@ namespace StarterAssets
             _upgrades = PlayerUpgrades.Instance;
         }
 
-		private void Update()
+        private void Start()
+        {
+        }
+
+        private void OpenMap(InputAction.CallbackContext context)
+        {
+            if (VideoManager.InCutscene) return;
+            ReferenceManager.Instance.mapManager.ActiveteOrDeactivateMap();
+        }
+
+        private void Update()
 		{
-            _moveInput = _moveAction != null ? _moveAction.ReadValue<Vector2>() : Vector2.zero;
+            _moveInput = !VideoManager.InCutscene && _moveAction != null ? _moveAction.ReadValue<Vector2>() : Vector2.zero;
 
             JumpAndGravity();
 			GroundedCheck();
@@ -166,7 +176,7 @@ namespace StarterAssets
         private void CameraRotation()
         {
 #if ENABLE_INPUT_SYSTEM
-            Vector2 lookInput = _lookAction != null ? _lookAction.ReadValue<Vector2>() : Vector2.zero;
+            Vector2 lookInput = !VideoManager.InCutscene && _lookAction != null ? _lookAction.ReadValue<Vector2>() : Vector2.zero;
 
             if (lookInput.sqrMagnitude >= _threshold)
             {
@@ -311,7 +321,7 @@ namespace StarterAssets
 		private void JumpAndGravity()
         {
 #if ENABLE_INPUT_SYSTEM
-            bool jumpPressed = _jumpAction != null && _jumpAction.WasPressedThisFrame();
+            bool jumpPressed = !VideoManager.InCutscene && _jumpAction != null && _jumpAction.WasPressedThisFrame();
             if (Grounded)
 			{
 				// reset the fall timeout timer

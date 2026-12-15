@@ -44,7 +44,13 @@ public class DayNightManager : MonoBehaviour
             nightTimer = 0f;
         }
         else if (!isNight)
-            dayTimer -= Time.fixedDeltaTime;
+        {
+            // Don't decrease day timer if we're in a cutscene
+            if (!VideoManager.InCutscene)
+            {
+                dayTimer -= Time.fixedDeltaTime;
+            }
+        }
         else
             nightTimer += Time.fixedDeltaTime;
 

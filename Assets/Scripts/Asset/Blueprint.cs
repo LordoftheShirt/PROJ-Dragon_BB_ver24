@@ -15,6 +15,7 @@ public class Blueprint : ScriptableObject
     public Ingredient[] Ingredients => ingredients;
     public Item[] ItemRequirements => itemRequirements;
     public int SortingOrder => sortingOrder;
+    public VideoData PlayOnUnlock => playOnUnlock;
 
     [SerializeField] private Item result;
     [SerializeField] private int resultAmount = 1;
@@ -23,6 +24,7 @@ public class Blueprint : ScriptableObject
     [SerializeField] private Ingredient[] ingredients;
     [SerializeField] private Item[] itemRequirements;
     [SerializeField] private int sortingOrder;
+    [SerializeField] private VideoData playOnUnlock;
 
     public bool CanCraft() => !AtMaxStack() && FufillsIngredientRequirements() && FufillsItemRequirements();
 

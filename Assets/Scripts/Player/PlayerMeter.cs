@@ -124,22 +124,24 @@ public class PlayerMeter : Singleton<PlayerMeter>
     // Update is called once per frame
     void Update()
     {
-        if (!GodMode)
+        if (GodMode || VideoManager.InCutscene)
         {
-            if (currentHealth <= 0)
-            {
-                Die();
-            }
+            return;
+        }
 
-            if (isFreezing)
-            {
-                Decay();
-            }
-            else
-            {
-                HealthRegen();
-                coldDamageTimer = coldDamageInterval;
-            }
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+
+        if (isFreezing)
+        {
+            Decay();
+        }
+        else
+        {
+            HealthRegen();
+            coldDamageTimer = coldDamageInterval;
         }
     }
 
@@ -302,7 +304,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
     {
         maxDamageWeightTimer = maxDamageVignetteInterval;
 
-        if (GodMode) return;
+        if (GodMode || VideoManager.InCutscene) return;
 
         currentHealth -= damage;
         if (currentHealth <= 0)
@@ -387,8 +389,15 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
         maxDamageWeightTimer = 99;
         respawning = true;
-        ReferenceManager.Instance.sleepAnimation.Sleep(ReferenceManager.Instance.gameManager.ResetWorld);
+        ReferenceManager.Instance.sleepAnimation.Sleep(DieSleep);
         ReferenceManager.Instance.gameManager.ResetTemporaryResources();
+    }
+
+    private void DieSleep()
+    {
+        ReferenceManager.Instance.gameManager.ResetWorld();
+        VideoManager.PlayNightVideo();
+        GameManager.IncreaseDay();
     }
 
     public void ResetMeter()

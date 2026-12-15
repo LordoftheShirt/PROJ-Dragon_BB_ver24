@@ -2055,7 +2055,7 @@ MonoBehaviour:
   healthThreshold: {fileID: 245869124632549462}
   healthBar: {fileID: 1472812506362197962}
   coldBar: {fileID: 8144008723266585233}
-  coldBarImage: {fileID: 1180270482184958377}
+  coldBarImage: {fileID: 0}
 --- !u!1 &5156140586269981683
 GameObject:
   m_ObjectHideFlags: 0
@@ -4015,6 +4015,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7259623676118373773}
     m_Modifications:
+    - target: {fileID: 30323815130770309, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 30323815130770309, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 36265144756141053, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4573,6 +4581,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3019157722314520769, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182147678173814778, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182147678173814778, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3182147678173814778, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3317313895080169638, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
@@ -5525,17 +5545,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3984057938545502585, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
   m_PrefabInstance: {fileID: 4485634512132943825}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1180270482184958377 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3323943577702751864, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
-  m_PrefabInstance: {fileID: 4485634512132943825}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!224 &1368348580371481813 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3223861663100398340, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}

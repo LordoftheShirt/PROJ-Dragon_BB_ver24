@@ -1,3 +1,4 @@
+using DebugTools;
 using System;
 using System.Collections;
 using Unity.VectorGraphics;
@@ -39,15 +40,20 @@ public class GameManager : MonoBehaviour
         Inventory.Instance.RemoveAllTemporaryResources();
     }
 
-    public void IncreaseDay()
+    [DebugCommand("Increases the day counter by 1")]
+    public static void IncreaseDay()
     {
         DayNumber++;
         OnChangeDay?.Invoke();
     }
 
-    public void ResetDay()
+    [DebugCommand("Sets the day counter to what it starts at (being 1)")]
+    public static void ResetDay() => SetDay(1);
+
+    [DebugCommand("Sets the day counter to the given value")]
+    public static void SetDay(int day)
     {
-        DayNumber = 0;
+        DayNumber = day;
         OnChangeDay?.Invoke();
     }
 
