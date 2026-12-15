@@ -12,38 +12,20 @@ public class VignetteEffectTracker : MonoBehaviour
     [SerializeField] private RectTransform healthBar;
     [SerializeField] private RectTransform coldBar;
 
-    [SerializeField] private Image coldBarImage;
-    private Color warmColor;
     private float previousMaxHealth = 0;
-
-    private Image fcImage;
-    //private Image mcImage;
-    //private Image lcImage;
-
-    private bool notWorking = true;
-
 
     private void Start()
     {
-        if (coldBarImage != null)
-        {
-            warmColor = coldBarImage.color;
-        }
-
-
         if (firstColdThreshold != null)
         {
-            fcImage = firstColdThreshold.GetComponent<Image>();
             firstColdThreshold.gameObject.SetActive(true);
         }
         if (midColdThreshold != null)
         {
-            //mcImage = midColdThreshold.GetComponent<Image>();
             midColdThreshold.gameObject.SetActive(true);
         }
         if (lastColdThreshold != null)
         {
-            //lcImage = lastColdThreshold.GetComponent<Image>();
             lastColdThreshold.gameObject.SetActive(true);
         }
 
@@ -88,33 +70,6 @@ public class VignetteEffectTracker : MonoBehaviour
             }
 
             previousMaxHealth = PlayerMeter.Instance.GetMaxHealth();
-        }
-        
-        if(notWorking == true)
-        {
-            return;
-        }
-
-        // instead look for when armor slider is 0?
-        if (warmColor != null)
-        {
-            
-            if (warmColor != coldBarImage.color)
-            {
-                Debug.Log("Fade in");
-
-                fcImage.color = new Color(fcImage.color.r, fcImage.color.g, fcImage.color.b, Mathf.MoveTowards(fcImage.color.a, 1f, Time.fixedDeltaTime));
-            }
-            else if (warmColor == coldBarImage.color)
-            {
-                Debug.Log("Fade out");
-
-                fcImage.color = new Color(fcImage.color.r, fcImage.color.g, fcImage.color.b, Mathf.MoveTowards(fcImage.color.a, 0f, Time.fixedDeltaTime));
-            }
-            else if (1==1)
-            {
-                Debug.Log("No change");
-            }
         }
     }
 

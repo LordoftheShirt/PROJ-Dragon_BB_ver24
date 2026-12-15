@@ -59,7 +59,7 @@ public class PlayerCameraModifier : CinemachineComponentBase
 
     [Header("Binoculars")]
     [SerializeField] private float binocularFovDecrease = 80f;
-    [SerializeField] private float binocularTransitionSpeed = 12f; [SerializeField] private float sensitivityDecrease = 10f;
+    [SerializeField] private float binocularTransitionSpeed = 12f;
 
     [System.NonSerialized]
     public bool zoomedIn = false;

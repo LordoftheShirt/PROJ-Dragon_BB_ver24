@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// OUT OF DATE. PLACEHOLDER - NO LONGER IN USE.
+
 public class TaskLog : MonoBehaviour
 {
     private InputAction openLogAction;
