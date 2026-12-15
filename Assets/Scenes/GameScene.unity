@@ -266,6 +266,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 72793919}
   m_CullTransparentMesh: 1
+--- !u!20 &117496356 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 6652832442327845364, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
+  m_PrefabInstance: {fileID: 1788084273}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &182051277 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5602739933421137385, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
@@ -405,6 +410,17 @@ MonoBehaviour:
   zoomedSensitivty: 0.02
   IsSetToTuggle: 1
   IsUnlocked: 1
+--- !u!114 &369131510 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2526424174783658359, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
+  m_PrefabInstance: {fileID: 1788084273}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 369131503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df2ddf8d12da7934ab9e7f17fb423699, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraModifier
 --- !u!1001 &384130563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -450,6 +466,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2518225808669042749}
     - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 117496356}
+    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: terrainManager
       value: 
       objectReference: {fileID: 182051277}
@@ -457,6 +477,10 @@ PrefabInstance:
       propertyPath: playerCameraRoot
       value: 
       objectReference: {fileID: 2124359939}
+    - target: {fileID: 7486441974095233042, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
+      propertyPath: playerCameraModifier
+      value: 
+      objectReference: {fileID: 369131510}
     - target: {fileID: 7659324314623727060, guid: c9e628e92a7a2464ab26047302690b60, type: 3}
       propertyPath: m_Name
       value: Managers
@@ -1734,6 +1758,18 @@ PrefabInstance:
     - target: {fileID: 951494290176491342, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326713227627261995, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326713227627261995, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326713227627261995, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1593804173212233310, guid: 3984a9baca6651e40bfc7254de9bca2b, type: 3}
       propertyPath: m_SizeDelta.x
