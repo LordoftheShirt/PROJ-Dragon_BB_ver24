@@ -15,6 +15,11 @@ public class POIChest : MonoBehaviour, IInteractable
     private Blueprint blueprint;
     private Item item;
 
+    public Blueprint Blueprint
+    {
+        get { return blueprint; }
+    }
+
     private void Awake()
     {
         ReferenceManager.Instance.mapManager.AddMapObject(gameObject);
