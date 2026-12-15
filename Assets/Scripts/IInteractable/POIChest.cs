@@ -44,7 +44,7 @@ public class POIChest : MonoBehaviour, IInteractable
         if(item != null)
         {
             obj.GetComponent<MeshFilter>().sharedMesh = item.GetItemComponent<PickupableComponent>().Mesh;
-            obj.GetComponent<MeshCollider>().sharedMesh = item.GetItemComponent<PickupableComponent>().Mesh;
+            //obj.GetComponent<MeshCollider>().sharedMesh = item.GetItemComponent<PickupableComponent>().Mesh;
         }
     }
 
