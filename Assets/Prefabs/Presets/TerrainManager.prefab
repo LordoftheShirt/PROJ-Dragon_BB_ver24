@@ -104,7 +104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceHandler
   POI: {fileID: 2029477168497589526, guid: 28b1a74ccf6d4b647a966010720641e1, type: 3}
   lockedBlueprints:
-  - {fileID: 11400000, guid: 2992f0afcee6c1744bd4fccf8b54a66f, type: 2}
+  - {fileID: 11400000, guid: 3253eb790f677c14fb23b0318b9bdf97, type: 2}
   - {fileID: 11400000, guid: c40ebfb07ca38704e932b41a5295d1aa, type: 2}
   - {fileID: 11400000, guid: 594582ff7f9e57c41af3bdc03a8d3186, type: 2}
   - {fileID: 11400000, guid: 3f23b710d3c7ddf40a6ebed8559c178b, type: 2}
@@ -126,3 +126,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceClusterSpawner
   spawnRadius: 15
+  clusterRadius: 15

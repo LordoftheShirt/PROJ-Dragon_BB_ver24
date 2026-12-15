@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[LoadOnInit]
-public class GameCursor : SingletonPersistent<GameCursor>
+public class GameCursor : StaticInstance<GameCursor>
 {
     private static readonly int INVERT_PROP = Shader.PropertyToID("_Invert");
     private static readonly int MSDF1_PROP = Shader.PropertyToID("_MSDF1");
@@ -32,7 +31,7 @@ public class GameCursor : SingletonPersistent<GameCursor>
             Instance.graphic.gameObject.SetActive(value);
         }
     }
-    private static bool _visible;
+    private static bool _visible = true;
 
     [SerializeField] private Graphic graphic;
     private Material _mat;
@@ -47,8 +46,8 @@ public class GameCursor : SingletonPersistent<GameCursor>
 
         _mat.SetFloat(INVERT_PROP, 1);
 
-        _visible = false;
-        graphic.gameObject.SetActive(false);
+        _visible = true;
+        graphic.gameObject.SetActive(true);
 
         //graphic.gameObject.SetActive(false);
     }

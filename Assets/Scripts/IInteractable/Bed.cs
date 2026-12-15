@@ -30,7 +30,8 @@ public class Bed : MonoBehaviour, IInteractable
         {
             BuildingPlacer.Instance.ResetBuildings();
         }
-        ReferenceManager.Instance.gameManager.IncreaseDay();
+        VideoManager.PlayNightVideo();
+        GameManager.IncreaseDay();
         ReferenceManager.Instance.gameManager.ResetWorld();
     }
 

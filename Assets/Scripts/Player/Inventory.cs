@@ -247,10 +247,16 @@ public class Inventory : SingletonPersistent<Inventory>
     public static Action<Blueprint> OnUnlockBlueprint { get; set; }
     public void UnlockBlueprint(Blueprint blueprint)
     {
+        if (blueprint == null) return;
         if (HasBlueprint(blueprint))
         {
             Debug.Log($"Blueprint \"{blueprint.name}\" is already unlocked.");
             return;
+        }
+
+        if (blueprint.PlayOnUnlock != null)
+        {
+            VideoManager.Play(blueprint.PlayOnUnlock);
         }
 
         _blueprintsUnlocked.Add(blueprint);
@@ -262,6 +268,7 @@ public class Inventory : SingletonPersistent<Inventory>
     public static Action<Blueprint> OnLockBlueprint { get; set; }
     public void LockBlueprint(Blueprint blueprint)
     {
+        if (blueprint == null) return;
         if (!HasBlueprint(blueprint))
         {
             Debug.Log($"Blueprint \"{blueprint.name}\" is not unlocked.");
@@ -478,6 +485,45 @@ public class Inventory : SingletonPersistent<Inventory>
             }
         }
         Debug.Log("Removed all upgrade items from inventory");
+    }
+    #endregion
+
+    #region Blueprint Debug Commands
+    [DebugCommand("Will print out a log with the name of every blueprint in the game", DisplayName = "ListAllBlueprints", CloseDebugConsole = false)]
+    public static void ListAllBlueprintsDebug()
+    {
+        string result = "List of all items in the game:\n";
+
+        foreach (Blueprint blueprint in AssetStorage.GetAssetsOfType<Blueprint>())
+        {
+            if (blueprint == null) return;
+
+            result += blueprint.Result.Name.Replace(" ", "") + "\n";
+        }
+
+        Debug.Log(result.Trim());
+    }
+
+    [DebugCommand(DisplayName = "UnlockBlueprint")]
+    public static void UnlockBlueprintDebug(string name) => Instance.UnlockBlueprint(GetBlueprint(name));
+    [DebugCommand(DisplayName = "LockBlueprint")]
+    public static void LockBlueprintDebug(string name) => Instance.UnlockBlueprint(GetBlueprint(name));
+
+    private static Blueprint GetBlueprint(string name)
+    {
+        name = name.Trim();
+
+        bool IsMatch(string s) => s.Replace(" ", "").Equals(name, StringComparison.OrdinalIgnoreCase);
+
+        foreach (Blueprint blueprint in AssetStorage.GetAssetsOfType<Blueprint>())
+        {
+            if (IsMatch(blueprint.name) || IsMatch(blueprint.Result.Name) || IsMatch(blueprint.Result.name))
+            {
+                return blueprint;
+            }
+        }
+
+        return null;
     }
     #endregion
 

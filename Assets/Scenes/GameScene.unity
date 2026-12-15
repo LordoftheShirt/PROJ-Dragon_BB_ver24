@@ -2966,6 +2966,10 @@ PrefabInstance:
       propertyPath: researchStation
       value: 
       objectReference: {fileID: 571453708}
+    - target: {fileID: 7225584060626317518, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+      propertyPath: 'lockedBlueprints.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3253eb790f677c14fb23b0318b9bdf97, type: 2}
     - target: {fileID: 7706711457255426519, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

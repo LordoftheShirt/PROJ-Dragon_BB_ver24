@@ -1,0 +1,12 @@
+// Extract audio
+ffmpeg -i input.mp4 output.wav
+
+// Fix color import error + remove audio
+ffmpeg -i input.mp4 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range pc -vcodec libx264 -profile:v baseline -an output.mp4
+
+// Batch export version of above command
+// Only works for Powershell
+mkdir output -Force
+Get-ChildItem *.mp4 | ForEach-Object {
+    ffmpeg -i $_.FullName -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range pc -vcodec libx264 -profile:v baseline -an "output\$($_.BaseName).mp4"
+}

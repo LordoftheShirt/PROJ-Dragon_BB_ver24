@@ -19,7 +19,6 @@ MonoBehaviour:
   ingredients:
   - type: 1
     amount: 1
-  - type: 2
-    amount: 1
   itemRequirements: []
   sortingOrder: 0
+  playOnUnlock: {fileID: 0}
