@@ -10,7 +10,7 @@ public class Tent : MonoBehaviour, IInteractable
 
     private void UseTent()
     {
-        ReferenceManager.Instance.gameManager.IncreaseDay();
+        GameManager.IncreaseDay();
         ReferenceManager.Instance.dayNightManager.Newday();
         ReferenceManager.Instance.playerMeter.ResetMeter();
 

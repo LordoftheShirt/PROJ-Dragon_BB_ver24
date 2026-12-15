@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6203c914cf464c4da8ef03f1c3581ac, type: 3}
+  m_Name: Night2
+  m_EditorClassIdentifier: Assembly-CSharp::VideoData
+  video: {fileID: 32900000, guid: 3a959fe5430a14f4e8b6c7d5aa8889af, type: 3}
+  audio:
+    Guid:
+      Data1: -1862057624
+      Data2: 1115523580
+      Data3: -1248455249
+      Data4: 810833632
+    Path: event:/SFX/Videos/Video_Night2

@@ -256,7 +256,6 @@ public class CraftingUI : Singleton<CraftingUI>
 
         EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
 
-        GameCursor.Visible = false;
         Time.timeScale = 0;
 
         mainPanel.SetActive(true);
@@ -347,7 +346,6 @@ public class CraftingUI : Singleton<CraftingUI>
         if (!_isOpen) return;
         _isOpen = false;
 
-        GameCursor.Visible = true;
         Time.timeScale = 1;
 
         InputMapManager.Instance.EnablePlayerMap();

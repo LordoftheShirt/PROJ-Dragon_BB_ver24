@@ -26,3 +26,4 @@ MonoBehaviour:
   itemRequirements:
   - {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
   sortingOrder: 25
+  playOnUnlock: {fileID: 11400000, guid: 4cf65223f2bd9644e89907f0f0cff6b4, type: 2}
