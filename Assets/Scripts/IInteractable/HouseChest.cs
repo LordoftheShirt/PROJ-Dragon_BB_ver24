@@ -65,6 +65,7 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
         }
 
         _puttingResources = true;
+        hasInteracted = true;
 
         inv.ConvertTemporaryResourcesToPermanent();
 

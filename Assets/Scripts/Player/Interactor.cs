@@ -116,7 +116,19 @@ public class Interactor : MonoBehaviour
             return;
 
         if (currentInteractable != null && currentInteractable.HasInteracted)
+        {
+            if(!onboardingAnimator.GetBool("IsPlaying"))
+                return;
+            onboardingAnimator.SetFloat("Speed", -1);
+            if (onboardingAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0)
+            {
+                //stop playing animation
+                onboardingAnimator.SetBool("IsPlaying", false);
+            }
             return;
+        }
+            
+
 
         float time = active == true ? 1f : -1.5f;
 
@@ -171,7 +183,6 @@ public class Interactor : MonoBehaviour
         if (currentInteractable != null && buildMode == false)
         {
             currentInteractable.Interact();
-            currentInteractable.HasInteracted = true;
         }
     }
 

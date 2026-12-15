@@ -15,6 +15,7 @@ public class Bed : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        hasInteracted = true;
         gameObject.GetComponent<SquashAndStretch>().Animate();
         ReferenceManager.Instance.sleepAnimation.Sleep(HomeSleep);
     }
