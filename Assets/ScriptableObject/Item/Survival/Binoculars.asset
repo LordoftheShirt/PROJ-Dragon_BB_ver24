@@ -16,8 +16,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Binoculars
-  description: (WIP) Ever wonder what that is in the distance? With these you can
-    easily find out!
+  description: Ever wonder what that is in the distance? With these you can easily
+    find out!
   maxStackSize: 1
   consumable: 0
   itemComponents:

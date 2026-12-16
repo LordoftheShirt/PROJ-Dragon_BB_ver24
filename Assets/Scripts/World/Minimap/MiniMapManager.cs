@@ -16,7 +16,6 @@ public class MiniMapManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private int biomeReselutionRatio = 250;
     [SerializeField] private Item mapItem;
-    [SerializeField] private GameObject mapPrompt;
     [SerializeField] private List<ResourceType> resourceTypesToShow = new List<ResourceType>();
     #endregion
 
@@ -55,6 +54,7 @@ public class MiniMapManager : MonoBehaviour
     private int[] triangles;
     private Vector2[] uvs;
     private Color[] colors;
+    private bool _promptOpen;
 
     private void Start()
     {
@@ -337,7 +337,11 @@ public class MiniMapManager : MonoBehaviour
     {
         if (!IsUnlocked) return;
 
-        mapPrompt.SetActive(false);
+        if (_promptOpen)
+        {
+            AdditionalButtonPrompt.Disappear();
+            _promptOpen = false;
+        }
 
         if (isOpen)
         {
@@ -369,7 +373,8 @@ public class MiniMapManager : MonoBehaviour
     {
         if (item == mapItem && change > 0)
         {
-            mapPrompt.SetActive(true);
+            AdditionalButtonPrompt.Appear(item.Icon, "Press M to open/close the map", true);
+            _promptOpen = true;
         }
     }
 

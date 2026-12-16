@@ -16,6 +16,10 @@ interface IInteractable
     public void Interact();
 
     public string GetDescription();
+    public Color? GetTextColor() => null;
+
+    public void Select() { }
+    public void Unselect() { }
 }
 
 [DefaultExecutionOrder(1)]
@@ -62,6 +66,7 @@ public class Interactor : MonoBehaviour
         if (Physics.Raycast(interactRay, out RaycastHit hitInfo, interactRange) && hitInfo.collider.TryGetComponent(out IInteractable interactable))
         {
             currentInteractable = interactable;
+
             currentCollider = hitInfo.collider;
 
             // Visual.
@@ -93,8 +98,13 @@ public class Interactor : MonoBehaviour
                     outline.enabled = true;
                 }
             }
+
+            if (oldInteractable != null) oldInteractable.Unselect();
+
             oldInteractable = currentInteractable;
             oldCollider = currentCollider;
+
+            if (currentInteractable != null) currentInteractable.Select();
         }
     }
 
@@ -106,6 +116,9 @@ public class Interactor : MonoBehaviour
             if (active)
             {
                 interactionText.text = currentInteractable.GetDescription();
+
+                Color? color = currentInteractable.GetTextColor();
+                interactionText.color = color.HasValue ? color.Value : Color.white;
             }
         }
     }

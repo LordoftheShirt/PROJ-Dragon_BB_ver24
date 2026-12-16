@@ -22,9 +22,12 @@ public class CraftingUIBlueprint : CustomButton
 
     public UIState State { get; private set; }
 
+    public bool HasClickedOn { get; set; }
+
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text statusText;
+    [SerializeField] private GameObject highlight; 
 
     [Space]
     [SerializeField] private Image bg;
@@ -82,6 +85,17 @@ public class CraftingUIBlueprint : CustomButton
     private void SetBlueprint()
     {
         _craftingUI.SelectedCraftingUIBlueprint = this;
+
+        if (!HasClickedOn)
+        {
+            UpdateState();
+
+            if (State == UIState.Normal)
+            {
+                HasClickedOn = true;
+                UpdateStateVisuals();
+            }
+        }
     }
 
     public void UpdateState()
@@ -150,6 +164,8 @@ public class CraftingUIBlueprint : CustomButton
                     statusText.text = "Available";
                     _useUnavailableColor = false;
                 }
+
+                highlight.SetActive(!HasClickedOn);
                 break;
 
             case UIState.Locked:
@@ -159,6 +175,8 @@ public class CraftingUIBlueprint : CustomButton
 
                 statusText.text = "Locked";
                 _useUnavailableColor = true;
+
+                highlight.SetActive(false);
                 break;
 
             case UIState.Unknown:
@@ -168,6 +186,8 @@ public class CraftingUIBlueprint : CustomButton
 
                 statusText.text = "Blueprint Missing";
                 _useUnavailableColor = true;
+
+                highlight.SetActive(false);
                 break;
         }
     }
@@ -206,7 +226,10 @@ public class CraftingUIBlueprint : CustomButton
         switch (state)
         {
             case SelectionState.Selected:
-                if (UIHighlighter.UsingNavigation) SetBlueprint();
+                if (UIHighlighter.UsingNavigation)
+                {
+                    SetBlueprint();
+                }
                 break;
         }
     }

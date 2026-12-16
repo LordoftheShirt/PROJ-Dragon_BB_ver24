@@ -2,7 +2,6 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -135,6 +134,48 @@ public class CraftingUI : Singleton<CraftingUI>
         {
             OpenedDropdowns.Add(dropdown);
         }
+
+        // Create blueprints (& dropdowns)
+        List<Blueprint> blueprints = new(AssetStorage.GetAssetsOfType<Blueprint>());
+        blueprints.Sort(_blueprintComparer);
+
+        foreach (Blueprint blueprint in blueprints)
+        {
+            if (blueprint == null) continue;
+
+            BlueprintCategory category = blueprint.Category;
+            string subCategory = blueprint.SubCategory;
+
+            CraftingUIBlueprint newBlueprint = Instantiate(blueprintTemplate, blueprintParent);
+            newBlueprint.Blueprint = blueprint;
+            newBlueprint.SetSelectedVisuals(false, true);
+            newBlueprint.SetNavigationRight(inspector.CraftButton);
+
+            // Place in a sub category (dropdown)
+            if (!string.IsNullOrEmpty(subCategory))
+            {
+                if (!_dropdownUIMap.ContainsKey(category))
+                {
+                    _dropdownUIMap[category] = new();
+                }
+
+                if (!_dropdownUIMap[category].TryGetValue(subCategory, out CraftingUIDropdown dropdown))
+                {
+                    dropdown = Instantiate(dropdownTemplate, blueprintParent);
+                    dropdown.Name = subCategory;
+                    _dropdownUIMap[category][subCategory] = dropdown;
+                }
+
+                dropdown.AddToContent(newBlueprint.transform);
+            }
+
+            if (!_blueprintUIMap.ContainsKey(category))
+            {
+                _blueprintUIMap[category] = new();
+            }
+
+            _blueprintUIMap[category].Add(newBlueprint);
+        }
     }
 
     private void OnDestroy()
@@ -177,6 +218,8 @@ public class CraftingUI : Singleton<CraftingUI>
             foreach (var blueprint in pair.Value)
             {
                 blueprint.SetSelectedVisuals(false, true);
+                blueprint.UpdateState();
+                blueprint.UpdateStateVisuals();
                 blueprint.gameObject.SetActive(enable);
             }
         }
@@ -262,6 +305,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
         scrollRect.verticalNormalizedPosition = 0;
 
+        /*
         foreach (var pair in _dropdownUIMap)
         {
             foreach (var pair2 in pair.Value)
@@ -323,6 +367,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
             _blueprintUIMap[category].Add(newBlueprint);
         }
+        */
 
         inspector.SelectBlueprint(null, true);
         ChangeCategory(_currentCategory, true);

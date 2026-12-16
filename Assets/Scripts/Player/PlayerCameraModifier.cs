@@ -63,7 +63,6 @@ public class PlayerCameraModifier : CinemachineComponentBase
 
     [System.NonSerialized]
     public bool zoomedIn = false;
-    public bool hasBinoculars = false;
 
     // ADDED----------
     public bool CanDoSway
@@ -96,8 +95,7 @@ public class PlayerCameraModifier : CinemachineComponentBase
             return;
 
         // for binoculars
-        if(hasBinoculars)
-            BinocularsFOV(ref curState, deltaTime);
+        BinocularsFOV(ref curState, deltaTime);
 
         // for running
         RunningFOV(ref curState, deltaTime, runFOVTransitionSpeed, runFOVIncrease);
@@ -247,7 +245,5 @@ public class PlayerCameraModifier : CinemachineComponentBase
             return Mathf.MoveTowards(timer, 0, maxDelta);
         }
     }
-
-    public void SetIfHasBinoculars(bool setTo) { hasBinoculars = setTo; }
 
 }
