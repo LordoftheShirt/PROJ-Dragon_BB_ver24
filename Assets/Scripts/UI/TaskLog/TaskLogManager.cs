@@ -10,6 +10,7 @@ public class TaskLogManager : Singleton<TaskLogManager>
     public TaskOrder TaskOrder;
 
     [Header("UI Spawning")]
+    public CanvasGroup TaskLogCanvas;
     public TaskBoxUI TaskBoxPrefab;
     public RectTransform ContainerParent; // The UI panel holding the list
     public ScrollRect ScrollRect;
@@ -37,7 +38,6 @@ public class TaskLogManager : Singleton<TaskLogManager>
     [SerializeField] private Item campfire;
 
     private InputAction openLogAction;
-    public CanvasGroup taskLogManager { get; private set; }
 
     private bool lockInput = false;
 
@@ -46,10 +46,9 @@ public class TaskLogManager : Singleton<TaskLogManager>
         base.Awake();
 
         openLogAction = InputSystem.actions["OpenTaskLog"];
-        taskLogManager = GetComponent<CanvasGroup>();
 
         SpawnAllTasks();
-        OpenLog();
+        TaskLogCanvas.alpha = 0;
     }
 
     private void Update()
@@ -135,7 +134,7 @@ public class TaskLogManager : Singleton<TaskLogManager>
         //Debug.Log("All tasks complete!");
         // All in this page are done. Check if there is a next page to scroll to
         int nextPageStart = currentPageStartIndex + TasksPerPage;
-        if (nextPageStart < spawnedBoxes.Count && taskLogManager.alpha == 1)
+        if (nextPageStart < spawnedBoxes.Count && TaskLogCanvas.alpha == 1)
         {
             //Debug.Log("Start coroutine");
             lockInput = true;
@@ -239,14 +238,14 @@ public class TaskLogManager : Singleton<TaskLogManager>
 
     private void OpenLog()
     {
-        if (taskLogManager.alpha == 1)
+        if (TaskLogCanvas.alpha == 1)
         {
-            taskLogManager.alpha = 0;
+            TaskLogCanvas.alpha = 0;
 
         }
         else
         {
-            taskLogManager.alpha = 1;
+            TaskLogCanvas.alpha = 1;
             foreach (TaskBoxUI box in spawnedBoxes)
             {
                 if (box.TaskCompleted)

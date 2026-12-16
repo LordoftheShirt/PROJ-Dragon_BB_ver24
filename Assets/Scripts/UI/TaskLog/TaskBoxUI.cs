@@ -43,7 +43,7 @@ public class TaskBoxUI : MonoBehaviour
     private void HandleTaskComplete()
     {
         TaskCompleted = true;
-        if(TaskLogManager.Instance.taskLogManager.alpha == 1)
+        if(TaskLogManager.Instance.TaskLogCanvas.alpha == 1)
             CompleteTaskAnimation();
     }
 
