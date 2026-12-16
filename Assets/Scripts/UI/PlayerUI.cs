@@ -71,6 +71,14 @@ public class PlayerUI : Singleton<PlayerUI>
     [SerializeField] private RectTransform compassNeedle;
     private Transform _playerTransform;
 
+    [Header("RangeFinder")]
+    [SerializeField] private Item distanceMeterItem;
+    [SerializeField] private Item directionIconItem;
+    [SerializeField] private GameObject distanceMeter;
+    [SerializeField] private GameObject directionIcon;
+    [SerializeField] private GameObject directionIconImage;
+    private float iconRotationOffset;
+
     [Header("Day Counter")]
     [SerializeField] private TMP_Text dayCounter;
     private string _dayCounterFormat;
@@ -126,6 +134,7 @@ public class PlayerUI : Singleton<PlayerUI>
         _dayCounterFormat = dayCounter.text;
 
         UpdateDayCounter();
+        StartCoroutine(SetReserchStationIconPosition());
         GameManager.OnChangeDay += OnResetWorld;
     }
 
@@ -141,11 +150,21 @@ public class PlayerUI : Singleton<PlayerUI>
         {
             compass.SetActive(true);
         }
+        else if(item == distanceMeterItem)
+        {
+            distanceMeter.SetActive(true);
+        }
+        else if(item == directionIconItem)
+        {
+            directionIcon.SetActive(true);
+        }
     }
 
     private void LateUpdate()
     {
         UpdateCompass();
+        UpdateDistanceToStation();
+        UpdateStationIconPosition();
         UpdateWorldTemp();
         UpdateHP();
         UpdateWarmth();
@@ -158,6 +177,59 @@ public class PlayerUI : Singleton<PlayerUI>
         playerForward.y = 0;
         float angleToNorth = Vector3.SignedAngle(Vector3.forward, playerForward, Vector3.up);
         compassNeedle.localRotation = Quaternion.Euler(0, 0, -angleToNorth);
+    }
+
+
+    private void UpdateStationIconPosition()
+    {
+        //Is not obsolete
+        if (!directionIcon.active)
+            return;
+
+        Vector3 stationPos = ReferenceManager.Instance.reserchStation.transform.position; 
+        Vector3 playerPos = ReferenceManager.Instance.player.transform.position;
+        Vector3 stationAndPlayerDiffrence = stationPos - playerPos;
+        iconRotationOffset = 0;
+        stationAndPlayerDiffrence.y = 0;
+
+        //float a = Vector3.Angle(ReferenceManager.Instance.player.transform.position.normalized, stationPos);
+        //Vector3 needlezRotation = new Vector3(0,0,compassNeedle.localRotation.z);//ReferenceManager.Instance.player.transform.position;
+        //Vector3 playerForward = _playerTransform.forward;
+        //playerForward.y = 0;
+        //float angleToNorth = Vector3.SignedAngle(Vector3.forward, playerForward, Vector3.up);
+
+        iconRotationOffset = Vector3.Angle(Vector3.back, stationAndPlayerDiffrence.normalized);
+        Debug.Log("ofset: " + iconRotationOffset);
+        if (playerPos.x > stationPos.x)
+        {
+            Debug.Log("X");
+            directionIcon.transform.rotation = Quaternion.Euler(0, 0, -iconRotationOffset + 180);
+        }
+        else if (playerPos.z > stationPos.z)
+        {
+            Debug.Log("Z");
+            directionIcon.transform.rotation = Quaternion.Euler(0, 0, iconRotationOffset + 180);
+        }
+        else
+            directionIcon.transform.rotation = Quaternion.Euler(0, 0, iconRotationOffset - 180);
+
+
+        directionIconImage.transform.rotation = Quaternion.Euler(0, 0, 0);
+
+
+    }
+
+    private void UpdateDistanceToStation()
+    {
+        //Is not obsolete
+        if (distanceMeter.active)
+            distanceMeter.GetComponent<TMP_Text>().text = CalculateDistanceToRecherchStation() + "00m";
+    }
+
+    private int CalculateDistanceToRecherchStation()
+    {
+        float realDistance = Vector3.Distance(ReferenceManager.Instance.reserchStation.transform.position, ReferenceManager.Instance.player.transform.position);
+        return (int)realDistance/100;
     }
 
     private void UpdateWorldTemp()
@@ -279,7 +351,24 @@ public class PlayerUI : Singleton<PlayerUI>
     private void OnResetWorld()
     {
         UpdateDayCounter();
+        StartCoroutine(SetReserchStationIconPosition());
     }
+
+    IEnumerator SetReserchStationIconPosition()
+    {
+        yield return new WaitForSeconds(0.2f); 
+        Vector3 stationPos = ReferenceManager.Instance.reserchStation.transform.position;
+        iconRotationOffset = 0;
+        iconRotationOffset = Vector3.Angle(ReferenceManager.Instance.player.transform.forward, stationPos);
+
+        if (stationPos.magnitude < 0)
+            directionIcon.transform.localRotation = Quaternion.Euler(0, 0, iconRotationOffset);
+        else
+            directionIcon.transform.localRotation = Quaternion.Euler(0, 0, -iconRotationOffset);
+
+        directionIconImage.transform.rotation = Quaternion.Euler(0, 0, 0);
+    }
+
 
     private void UpdateDayCounter()
     {

@@ -30,6 +30,7 @@ public class ReferenceManager : Singleton<ReferenceManager>
     [Header("Map Referenses")]
     public ObjectPooler objectPooler;
     public GameObject cabbin;
+    public GameObject reserchStation;
 
 }
 
