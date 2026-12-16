@@ -109,14 +109,6 @@ namespace StarterAssets
         {
             base.Awake();
 
-            if (_mainCamera == null)
-            {
-                _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
-            }
-
-            _controller = GetComponent<CharacterController>();
-        
-
 #if ENABLE_INPUT_SYSTEM
             if (InputSystem.actions != null)
             {
@@ -134,15 +126,21 @@ namespace StarterAssets
 #else
 			Debug.LogError("New Input System is not enabled in Player Settings.");
 #endif
+        }
+
+        private void Start()
+        {
+            if (_mainCamera == null)
+            {
+                _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+            }
+
+            _controller = GetComponent<CharacterController>();
 
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
 
             _upgrades = PlayerUpgrades.Instance;
-        }
-
-        private void Start()
-        {
         }
 
         private void OpenMap(InputAction.CallbackContext context)
