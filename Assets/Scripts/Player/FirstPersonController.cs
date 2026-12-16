@@ -267,8 +267,13 @@ namespace StarterAssets
 
 				if (Grounded)
                 {
-					// LAND SFX HERE INSTEAD
-                    _footstepTimer = 0;
+                    if (!_firstLanding)
+                    {
+                        // LAND SFX HERE INSTEAD
+                        _footstepTimer = 0;
+                    }
+
+                    _firstLanding = false;
                 }
 			}
 
@@ -304,8 +309,11 @@ namespace StarterAssets
             }
         }
 
+        private bool _firstLanding = true;
 		private void PlayFootstepSFX()
 		{
+            if (VideoManager.InCutscene) return;
+
             var instance = RuntimeManager.CreateInstance(footstepSFX);
 
             instance.start();

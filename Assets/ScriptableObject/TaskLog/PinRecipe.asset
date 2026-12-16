@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78bcf72f1f3e4234ab344bb97bdf7990, type: 3}
   m_Name: PinRecipe
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  Title: Pin a crafting recipe in the crafting menu
+  Title: Track a crafting recipe in the crafting menu
   Description: Useful for planning.
   TargetAmount: 1
   eventType: 1

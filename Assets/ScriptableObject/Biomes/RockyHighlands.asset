@@ -19,3 +19,6 @@ MonoBehaviour:
   chanceForElectronics: 24
   chanceForThermalCrystals: 8
   noise: {fileID: 11400000, guid: 40ad9a97ef2b3404ca2ed7a6f2c40b9b, type: 2}
+  vfxColor: {r: 0, g: 0, b: 0, a: 0}
+  temperatureMultiplier: 0
+  musicStyle: 1

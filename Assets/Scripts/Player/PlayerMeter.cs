@@ -166,6 +166,9 @@ public class PlayerMeter : Singleton<PlayerMeter>
             UpdateHealthVignette();
 
         previousWarmth = currentWarmth;
+
+        RuntimeManager.StudioSystem.setParameterByName("Health", Mathf.Clamp01(currentHealth / maxHealth));
+        RuntimeManager.StudioSystem.setParameterByName("FreezingAmount", 1 - Mathf.Clamp01(currentWarmth / maxWarmth));
     }
 
     private void UpdateHeatVignette(bool isWarming)
@@ -395,6 +398,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
     private void DieSleep()
     {
+        maxDamageWeightTimer = 0;
         ReferenceManager.Instance.gameManager.ResetWorld();
         VideoManager.PlayNightVideo();
         GameManager.IncreaseDay();
@@ -402,9 +406,10 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
     public void ResetMeter()
     {
+        maxDamageWeightTimer = 0;
         respawning = false;
         currentWarmth = GetMaxWarmthWithUpgrades();
-        previousWarmth = currentHealth;
+        previousWarmth = currentWarmth;
 
         currentHealth = maxHealth;
     }

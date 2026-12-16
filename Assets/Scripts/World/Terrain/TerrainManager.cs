@@ -44,7 +44,7 @@ public class TerrainManager : MonoBehaviour
     private float checkBiomeInterval = 1f;
     private float currentBiomeTimer;
 
-    public delegate void EventHandler();
+    public delegate void EventHandler(Biome biome);
     public static event EventHandler OnCurrentBiomeChanged;
     private Biome currentBiome;
     public Biome CurrentBiome
@@ -55,7 +55,7 @@ public class TerrainManager : MonoBehaviour
             if(value != currentBiome)
             {
                 currentBiome = value;
-                OnCurrentBiomeChanged();
+                OnCurrentBiomeChanged(value);
             }
         }
     }
@@ -90,9 +90,9 @@ public class TerrainManager : MonoBehaviour
         InitTerrainGeneration();
     }
 
-    private void Test()
+    private void Test(Biome biome)
     {
-        Debug.Log("Biome was changed!! The current biome is: " + CurrentBiome);
+        Debug.Log("Biome was changed!! The current biome is: " + biome);
     }
 
     private void Update()
