@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PinRecipe
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Pin a crafting recipe in the crafting menu
-  Description: 
+  Description: Useful for planning.
   TargetAmount: 1
   eventType: 1
+  Icon: {fileID: 21300000, guid: 4576033a0b4cccd4fb50dcd14a1e043f, type: 3}

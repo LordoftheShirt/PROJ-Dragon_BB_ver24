@@ -12,12 +12,11 @@ public class BlueprintTracker : MonoBehaviour
 
     public static void AddBlueprint(Blueprint blueprint)
     {
-        TaskEventBus.Publish(TaskEventType.RecipePinned);
-
         if (blueprint == null) return;
 
         if (_trackedBlueprints.Add(blueprint))
         {
+            TaskEventBus.Publish(TaskEventType.RecipePinned);
             OnAddBlueprint?.Invoke(blueprint);
         }
     }

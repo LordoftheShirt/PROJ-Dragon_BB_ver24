@@ -1,72 +1,182 @@
-using NUnit.Framework.Interfaces;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
-public class TaskLogManager : MonoBehaviour
+public class TaskLogManager : Singleton<TaskLogManager>
 {
-    public bool testing = false;
-
     [Header("Data")]
     public TaskOrder TaskOrder;
 
     [Header("UI Spawning")]
-    public TaskBoxUI taskBoxPrefab;
-    public RectTransform containerParent; // The UI panel holding the list
-    public float paddingY = 10f;
-    public float topPaddingY = 50f;
+    public TaskBoxUI TaskBoxPrefab;
+    public RectTransform ContainerParent; // The UI panel holding the list
+    public ScrollRect ScrollRect;
+    public float PaddingY = 10f;
+
+    [Header("Auto-Scroll Pages")]
+    public int TasksPerPage = 4;
+    public float ScrollDuration = 0.6f;
+    public float DelayBeforeScroll = 1.0f;
 
     private readonly List<TaskBoxUI> spawnedBoxes = new();
+    private int currentPageStartIndex = 0;
 
-    private void Start()
+    [Header("Testing")]
+    public bool IncrementTaskActivate = false;
+    public bool ClearFirstPage = false;
+    public bool ClearSecondPage = false;
+    public TaskEventType IncrementTask;
+
+    [Header("Relevant items")]
+    [SerializeField] private Item mapItem;
+    [SerializeField] private Item firstColdResistUpgrade;
+    [SerializeField] private Item firstSpeedUpgrade;
+    [SerializeField] private Item chargerShield;
+    [SerializeField] private Item campfire;
+
+    private InputAction openLogAction;
+    public CanvasGroup taskLogManager { get; private set; }
+
+    private bool lockInput = false;
+
+    protected override void Awake()
     {
-        //SpawnAllTasks();
+        base.Awake();
+
+        openLogAction = InputSystem.actions["OpenTaskLog"];
+        taskLogManager = GetComponent<CanvasGroup>();
+
+        SpawnAllTasks();
+        OpenLog();
     }
 
     private void Update()
     {
-        if (testing)
+        // all these are for testing.
+        if (IncrementTaskActivate)
         {
-            testing = false;
+            IncrementTaskActivate = false;
+            TaskEventBus.Publish(IncrementTask);
+        }
 
-            // 1. Destroy each existing task box (keep containerParent intact!)
-            foreach (TaskBoxUI box in spawnedBoxes)
-            {
-                if (box != null)
-                    Destroy(box.gameObject);
-            }
+        if(ClearFirstPage)
+        {
+            ClearFirstPage = false;
+            TaskEventBus.Publish(TaskEventType.CraftedMap);
+            TaskEventBus.Publish(TaskEventType.ChestUsed);
+            TaskEventBus.Publish(TaskEventType.RecipePinned);
+            TaskEventBus.Publish(TaskEventType.CraftedFirstSpeedAndResistance);
+            TaskEventBus.Publish(TaskEventType.CraftedFirstSpeedAndResistance);
+        }
 
-            // 2. Empty the list so Count resets to 0
-            spawnedBoxes.Clear();
-
-            // 3. Immediately spawn the fresh boxes
-            SpawnAllTasks();
+        if(ClearSecondPage)
+        {
+            ClearSecondPage = false;
+            TaskEventBus.Publish(TaskEventType.ExplorePastForest);
+            TaskEventBus.Publish(TaskEventType.FindPOI);
+            TaskEventBus.Publish(TaskEventType.CraftedCampfire);
+            TaskEventBus.Publish(TaskEventType.FindElectronics);
+            TaskEventBus.Publish(TaskEventType.FindElectronics);
+            TaskEventBus.Publish(TaskEventType.FindElectronics);
         }
     }
 
+
     public void SpawnAllTasks()
     {
-        float currentY = topPaddingY;
+        float currentY = 0;
 
         foreach (TaskData task in TaskOrder.Tasks)
         {
             if (task == null) continue;
 
-            // 1. Start listening immediately (all tasks listen at the same time)
+            //(all tasks listen at the same time)
             task.StartListening();
 
-            // 2. Spawn the UI box inside the parent container
-            TaskBoxUI newBox = Instantiate(taskBoxPrefab, containerParent);
+            task.OnTaskCompleted += HandleAnyTaskCompleted;
+
+            TaskBoxUI newBox = Instantiate(TaskBoxPrefab, ContainerParent);
             newBox.Initialize(task);
 
-            // 3. Position along the Y axis using boxSize height + paddingY
             RectTransform boxRect = newBox.BoxRect;
             boxRect.anchoredPosition = new Vector2(boxRect.anchoredPosition.x, currentY);
 
             // Move down for the next box
-            currentY -= (boxRect.rect.height + paddingY);
+            currentY -= (boxRect.rect.height + PaddingY);
 
             spawnedBoxes.Add(newBox);
         }
+
+        float totalHeight = Mathf.Abs(currentY);
+        ContainerParent.sizeDelta = new Vector2(ContainerParent.sizeDelta.x, totalHeight);
+
+        Canvas.ForceUpdateCanvases();
+        ContainerParent.anchoredPosition = Vector2.zero;
+    }
+
+
+    private void HandleAnyTaskCompleted()
+    {
+        // Check if every task in the current visible page of 4 is finished
+        int pageEndIndex = Mathf.Min(currentPageStartIndex + TasksPerPage, TaskOrder.Tasks.Count);
+
+        for (int i = currentPageStartIndex; i < pageEndIndex; i++)
+        {
+            if (TaskOrder.Tasks[i] != null && !(TaskOrder.Tasks[i].IsCompleted))
+            {
+                //Debug.Log("Task Still incomplete: " + TaskOrder.Tasks[i]);
+                return; // At least one of the 4 is still incomplete, so wait
+            }
+
+        }
+
+        //Debug.Log("All tasks complete!");
+        // All in this page are done. Check if there is a next page to scroll to
+        int nextPageStart = currentPageStartIndex + TasksPerPage;
+        if (nextPageStart < spawnedBoxes.Count && taskLogManager.alpha == 1)
+        {
+            //Debug.Log("Start coroutine");
+            lockInput = true;
+            currentPageStartIndex = nextPageStart;
+            StartCoroutine(ScrollToBoxRoutine(currentPageStartIndex));
+        }
+    }
+
+    private IEnumerator ScrollToBoxRoutine(int targetIndex)
+    {
+        yield return new WaitForSeconds(DelayBeforeScroll);
+
+        RectTransform targetBox = spawnedBoxes[targetIndex].BoxRect;
+
+        Debug.Log("targetIndex: " + targetIndex);
+
+        float targetY = Mathf.Abs(targetBox.anchoredPosition.y);
+        float maxScrollY = Mathf.Max(0f, ContainerParent.rect.height - ScrollRect.viewport.rect.height);
+        //Debug.Log("targetY: " + targetY);
+        //Debug.Log("MaxScroll: " + maxScrollY);
+
+        Vector2 startPos = ContainerParent.anchoredPosition;
+        Vector2 endPos = new Vector2(startPos.x, targetY);
+        float elapsed = 0f;
+
+        Debug.Log("Endpos: " + endPos);
+        Debug.Log("Startpos: " + startPos);
+
+        while (elapsed < ScrollDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / ScrollDuration);
+            ContainerParent.anchoredPosition = Vector2.Lerp(startPos, endPos, t);
+
+            //Debug.Log(containerParent.anchoredPosition);
+            yield return null;
+        }
+
+        lockInput = false;
+        ContainerParent.anchoredPosition = endPos;
+        HandleAnyTaskCompleted();
     }
 
     private void OnDestroy()
@@ -74,7 +184,76 @@ public class TaskLogManager : MonoBehaviour
         // Clean up event listeners when leaving the scene or exiting Play Mode
         foreach (TaskData task in TaskOrder.Tasks)
         {
-            if (task != null) task.StopListening();
+            if (task != null)
+            {
+                task.OnTaskCompleted -= HandleAnyTaskCompleted;
+                task.StopListening();
+            }
+        }
+    }
+
+    private void OnEnable()
+    {
+        openLogAction.started += OnOpenLogPressed;
+        Inventory.OnItemChanged += OnItemChanged;
+    }
+
+    private void OnDisable()
+    {
+        openLogAction.started -= OnOpenLogPressed;
+        Inventory.OnItemChanged -= OnItemChanged;
+    }
+
+    private void OnItemChanged(Item item, int count, int change)
+    {
+        if (item == mapItem && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.CraftedMap);
+        }
+
+        if (item == campfire && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.CraftedCampfire);
+        }
+
+        if (item == chargerShield && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.CraftedChargerShield);
+        }
+
+        if (item == firstColdResistUpgrade && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.CraftedFirstSpeedAndResistance);
+        }
+        else if (item == firstSpeedUpgrade && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.CraftedFirstSpeedAndResistance);
+        }
+    }
+
+    private void OnOpenLogPressed(InputAction.CallbackContext obj)
+    {
+        if(!lockInput)
+            OpenLog();
+    }
+
+    private void OpenLog()
+    {
+        if (taskLogManager.alpha == 1)
+        {
+            taskLogManager.alpha = 0;
+
+        }
+        else
+        {
+            taskLogManager.alpha = 1;
+            foreach (TaskBoxUI box in spawnedBoxes)
+            {
+                if (box.TaskCompleted)
+                    box.CompleteTaskAnimation();
+            }
+
+            HandleAnyTaskCompleted();
         }
     }
 }

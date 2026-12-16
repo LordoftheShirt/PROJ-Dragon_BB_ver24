@@ -37,6 +37,12 @@ public class ResourceNode : MonoBehaviour, IInteractable
         //kan ändra ettan till en stat på spelaren
         Inventory.Instance.AddResource(resourceType, CollectResource(1));
 
+        if(resourceType == ResourceType.Crystal)
+            TaskEventBus.Publish(TaskEventType.FindCrystals);
+
+        if (resourceType == ResourceType.Tech)
+            TaskEventBus.Publish(TaskEventType.FindElectronics);
+
         if (resourceAmount <= 0)
         {
             //move to seperate function ---

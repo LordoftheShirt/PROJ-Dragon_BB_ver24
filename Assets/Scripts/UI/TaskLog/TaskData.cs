@@ -4,17 +4,17 @@ using UnityEngine;
 
 public enum TaskEventType
 {
-    MapCrafted = 0,
+    CraftedMap = 0,
     RecipePinned = 1,
     ChestUsed = 2,
-    UpgradedSpeedAndResistance = 3,
+    CraftedFirstSpeedAndResistance = 3,
     CraftedCampfire = 4,
     FindPOI = 5,
     ExplorePastForest = 6,
     FindElectronics = 7,
     FindCrystals = 8,
     UnlockStationLocation = 9,
-    PastForcefield = 10,
+    CraftedChargerShield = 10,
     Escape = 11,
 }
 
@@ -35,6 +35,7 @@ public class TaskData : ScriptableObject
     public void StartListening()
     {
         currentProgress = 0;
+        IsCompleted = false;
         TaskEventBus.Subscribe(eventType, OnEventTriggered);
     }
 
@@ -45,7 +46,9 @@ public class TaskData : ScriptableObject
 
     private void OnEventTriggered(int amount)
     {
+        Debug.Log("updated!");
         if (IsCompleted) return;
+        Debug.Log("active.");
 
         currentProgress = Mathf.Min(currentProgress + amount, TargetAmount);
         OnProgressUpdated?.Invoke(currentProgress, TargetAmount);

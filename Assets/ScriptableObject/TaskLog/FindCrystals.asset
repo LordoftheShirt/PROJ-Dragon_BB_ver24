@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FindCrystals
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Find Crystals
-  Description: 
-  TargetAmount: 1
+  Description: Has the map been upgraded enough to see them?
+  TargetAmount: 3
   eventType: 8
+  Icon: {fileID: 21300000, guid: a49ad47e0607637478b07bb3dbae5088, type: 3}

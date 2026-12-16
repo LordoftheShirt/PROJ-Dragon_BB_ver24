@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CraftCampfire
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Craft your first campfire
-  Description: 
+  Description: Once placed, campfires last the entire day.
   TargetAmount: 1
   eventType: 4
+  Icon: {fileID: 21300000, guid: 1ac9269b2ca2b214a9a45b679ba442be, type: 3}

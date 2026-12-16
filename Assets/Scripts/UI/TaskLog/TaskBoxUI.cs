@@ -1,9 +1,6 @@
-using NUnit.Framework.Interfaces;
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Splines.Interpolators;
 using UnityEngine.UI;
 
 public class TaskBoxUI : MonoBehaviour
@@ -46,7 +43,8 @@ public class TaskBoxUI : MonoBehaviour
     private void HandleTaskComplete()
     {
         TaskCompleted = true;
-        CompleteTaskAnimation();
+        if(TaskLogManager.Instance.taskLogManager.alpha == 1)
+            CompleteTaskAnimation();
     }
 
     public IEnumerator FadeUI(float startAlpha, float targetAlpha, float duration, CanvasGroup canvasGroup)
@@ -65,7 +63,10 @@ public class TaskBoxUI : MonoBehaviour
 
     public void CompleteTaskAnimation()
     {
-        StartCoroutine(FadeUI(0f, 0.6f, 1.5f, TaskCompletedBox));
+        float targetAlpha = 0.6f;
+
+        if(TaskCompleted && TaskCompletedBox.alpha != targetAlpha)
+            StartCoroutine(FadeUI(0f, targetAlpha, 1.5f, TaskCompletedBox));
     }
 
     private void OnDestroy()

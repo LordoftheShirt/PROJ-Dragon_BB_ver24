@@ -76,6 +76,7 @@ public class POIChest : MonoBehaviour, IInteractable
                 Inventory.BlueprintsUnlocked.Add(blueprint);
             }*/
 
+            TaskEventBus.Publish(TaskEventType.FindPOI);
         }
     }
 

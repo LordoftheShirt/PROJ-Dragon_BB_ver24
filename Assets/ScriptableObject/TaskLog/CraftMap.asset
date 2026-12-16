@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: CraftMap
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Craft a map
-  description: Can this be used without a compass?
-  targetAmount: 1
+  Description: Can this be used without a compass?
+  TargetAmount: 1
+  eventType: 0
+  Icon: {fileID: 21300000, guid: 15d41dbc203888f4ea3430b6ff46d611, type: 3}

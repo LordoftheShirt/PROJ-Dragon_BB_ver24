@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78bcf72f1f3e4234ab344bb97bdf7990, type: 3}
   m_Name: UseChest
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  Title: Use chest inside shelter
-  Description: 
+  Title: Use the Chest inside Shelter
+  Description: Save your resources in case of any... "accidents..."
   TargetAmount: 1
   eventType: 2
+  Icon: {fileID: 7534942784833021177, guid: 609a4b3455c410e469c1af255a0f02c4, type: 3}

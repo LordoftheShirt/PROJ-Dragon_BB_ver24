@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ExplorePastForest
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Explore Past The Forest
-  Description: 
+  Description: Beware of night time.
   TargetAmount: 1
   eventType: 6
+  Icon: {fileID: 21300000, guid: 07e40c30c486f8343890b0547c480456, type: 3}

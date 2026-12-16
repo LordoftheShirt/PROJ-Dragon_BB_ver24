@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Escape
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Escape
-  Description: 
+  Description: Get to the Research Station.
   TargetAmount: 1
   eventType: 11
+  Icon: {fileID: 3835695546570403492, guid: 5211127ac665d654e943d892d673dc71, type: 3}
