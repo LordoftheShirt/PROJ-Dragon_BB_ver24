@@ -152,9 +152,9 @@ public class MiniMapManager : MonoBehaviour
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
             {
                 if (node != null && resourceTypesToShow.Contains(node.GetResourceType()))                
-                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition, true);                
+                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition, true, mapObject);                
                 else if (POI != null)
-                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition, false);
+                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition, false, mapObject);
                 else
                     notPlacedObjects.Add(mapObject);
 
@@ -164,24 +164,27 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    private void InstantiateMapToken(int prefab, Vector3 position, bool isResource)
+    private void InstantiateMapToken(int prefab, Vector3 position, bool isResource, GameObject mapObject)
     {
         GameObject objToSpawn = mapObjectTokenPrefabs[prefab];
+        bool found = false;
         
         if (!isResource)
         {
-            POIChest token = objToSpawn.GetComponent<POIChest>();
+            POIChest token = mapObject.GetComponent<POIChest>();
 
             for (int i = 0; i < blueprints.Length; i++)
             {
-                //if (token.Blueprint && token.Blueprint == blueprints[i])
-                //{
-                //    token.GetComponentInChildren<SpriteRenderer>().sprite = blueprintSprites[i];
-                //    break;
-                //}
+                if (token.Blueprint && token.Blueprint == blueprints[i])
+                {
+                    objToSpawn.GetComponentInChildren<SpriteRenderer>().sprite = blueprintSprites[i];
+                    found = true;
+                    break;
+                }
             }
-
         }
+        if (!found && !isResource)
+            objToSpawn.GetComponentInChildren<SpriteRenderer>().sprite = null;
 
         Instantiate(objToSpawn, position, playerMap.rotation, playerMap);
     }

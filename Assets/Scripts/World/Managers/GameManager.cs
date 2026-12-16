@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator CreateMapLate()
     {
-        yield return new WaitForSeconds(15.5f);
+        yield return new WaitForSeconds(0.2f);
         ReferenceManager.Instance.mapManager.CreateMap();
     }
 
