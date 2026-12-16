@@ -36,6 +36,7 @@ public class TaskLogManager : Singleton<TaskLogManager>
     [SerializeField] private Item firstSpeedUpgrade;
     [SerializeField] private Item chargerShield;
     [SerializeField] private Item campfire;
+    [SerializeField] private Item signalReciever;
 
     private InputAction openLogAction;
 
@@ -49,6 +50,10 @@ public class TaskLogManager : Singleton<TaskLogManager>
 
         SpawnAllTasks();
         TaskLogCanvas.alpha = 0;
+
+        TaskEventBus.Publish(TaskEventType.ExplorePastForest);
+        TaskEventBus.Publish(TaskEventType.UnlockStationLocation);
+
     }
 
     private void Update()
@@ -227,6 +232,11 @@ public class TaskLogManager : Singleton<TaskLogManager>
         else if (item == firstSpeedUpgrade && change > 0)
         {
             TaskEventBus.Publish(TaskEventType.CraftedFirstSpeedAndResistance);
+        }
+
+        if (item == signalReciever && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.UnlockStationLocation);
         }
     }
 
