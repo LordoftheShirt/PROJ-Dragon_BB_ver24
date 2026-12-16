@@ -174,11 +174,11 @@ public class MiniMapManager : MonoBehaviour
 
             for (int i = 0; i < blueprints.Length; i++)
             {
-                if (token && token.Blueprint == blueprints[i])
-                {
-                    token.GetComponentInChildren<SpriteRenderer>().sprite = blueprintSprites[i];
-                    break;
-                }
+                //if (token.Blueprint && token.Blueprint == blueprints[i])
+                //{
+                //    token.GetComponentInChildren<SpriteRenderer>().sprite = blueprintSprites[i];
+                //    break;
+                //}
             }
 
         }
