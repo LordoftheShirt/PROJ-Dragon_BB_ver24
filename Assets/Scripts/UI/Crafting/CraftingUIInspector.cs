@@ -30,6 +30,7 @@ public class CraftingUIInspector : MonoBehaviour
 
     [Header("Bookmark")]
     [SerializeField] private Button bookmarkButton;
+    [SerializeField] private GameObject bookmarkButtonHighlight;
     [SerializeField] private Image bookmarkButtonBg;
     [SerializeField] private Image bookmarkIcon;
     [SerializeField] private Sprite bookmarkFilledSprite;
@@ -37,6 +38,8 @@ public class CraftingUIInspector : MonoBehaviour
     [SerializeField] private TMP_Text bookmarkButtonText;
     [SerializeField] private Color bookmarkHighlightedColor = Color.white;
     private Color _bookmarkNormalColor;
+
+    private bool _clickedBookmarkButton;
 
     private List<CraftingUIRequirement> _requirements = new();
     private Blueprint _currentBlueprint;
@@ -228,6 +231,7 @@ public class CraftingUIInspector : MonoBehaviour
         }
         else
         {
+            bool hasItem = Inventory.Instance.HasItem(result);
             bool atMaxStack = _currentBlueprint.AtMaxStack();
             bool isConsumable = _currentBlueprint.Result != null && _currentBlueprint.Result.Consumable;
             bool fufillsIngredientRequirements = _currentBlueprint.FufillsIngredientRequirements();
@@ -236,7 +240,11 @@ public class CraftingUIInspector : MonoBehaviour
 
             craftButton.interactable = canCraft;
 
-            if (canCraft)
+            if (!isConsumable && hasItem)
+            {
+                craftButtonText.text = "Cannot have more than 1";
+            }
+            else if (canCraft)
             {
                 craftButtonText.text = "Craft!";
             }
@@ -265,6 +273,8 @@ public class CraftingUIInspector : MonoBehaviour
     {
         if (_currentBlueprint == null || !Inventory.Instance.HasBlueprint(_currentBlueprint)) return;
 
+        _clickedBookmarkButton = true;
+
         bool bookmarked = BlueprintTracker.IsTracking(_currentBlueprint);
 
         if (bookmarked)
@@ -282,6 +292,15 @@ public class CraftingUIInspector : MonoBehaviour
 
     private void UpdateBookmarkButton(bool bookmarked)
     {
+        if (!_clickedBookmarkButton)
+        {
+            bookmarkButtonHighlight.SetActive(_currentBlueprint != null && Inventory.Instance.HasBlueprint(_currentBlueprint));
+        }
+        else
+        {
+            bookmarkButtonHighlight.SetActive(false);
+        }
+
         bookmarkButtonBg.DOKill();
         bookmarkButtonBg.DOColor(bookmarked ? bookmarkHighlightedColor : _bookmarkNormalColor, 0.1f).SetUpdate(true);
 

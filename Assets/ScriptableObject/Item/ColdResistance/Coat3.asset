@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Heat-Sealed Suit
-  description: Adds 40% more temperature armor, for a total of 105%
+  description: Adds 40% more temperature armor, for a total of 105%.
   maxStackSize: 1
   consumable: 0
   itemComponents:

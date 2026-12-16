@@ -1,8 +1,9 @@
 using UnityEngine;
 
 public class UnlockBinocularsUpgrade : ItemUpgrade
-{    public override void ApplyUpgrade(PlayerUpgrades player)
+{
+    public override void ApplyUpgrade(PlayerUpgrades player)
     {
-        ReferenceManager.Instance.playerCameraModifier.SetIfHasBinoculars(true);
+        ReferenceManager.Instance.playerCameraModifier.GetComponent<BinocularOpen>().Unlock();
     }
 }

@@ -33,7 +33,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Aerogel Insulation
-  description: Adds 45% more temperature armor, for a total of 150%
+  description: Adds 45% more temperature armor, for a total of 150%.
   maxStackSize: 1
   consumable: 0
   itemComponents:

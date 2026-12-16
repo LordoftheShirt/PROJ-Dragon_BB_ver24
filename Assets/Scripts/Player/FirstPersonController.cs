@@ -310,9 +310,6 @@ namespace StarterAssets
 		{
             var instance = RuntimeManager.CreateInstance(footstepSFX);
 
-            // TODO: Different ground materials should have different footstep sounds. This is a placeholder for now.
-            instance.setParameterByName("GroundType", 1);
-
             instance.start();
             instance.release();
             instance.clearHandle();
