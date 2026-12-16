@@ -124,6 +124,7 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
     {
         if (_puttingResources) return;
 
+        TaskEventBus.Publish(TaskEventType.ChestUsed);
         StartCoroutine(Coroutine());
     }
 

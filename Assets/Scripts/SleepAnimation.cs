@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class SleepAnimation : MonoBehaviour
 {
+    public static Action OnSleep { get; set; }
+    public static Action OnAwaken { get; set; }
+
     [SerializeField] private CanvasGroup sleepAnimationGroup;
     [SerializeField] private float sleepAnimationSpeed;
 
@@ -25,9 +28,6 @@ public class SleepAnimation : MonoBehaviour
 
         OnSleepAction = action;
 
-        
-        
-
         sleepAnimationTime = 0;
         inAnimation = true;
         sleeping = true;
@@ -35,6 +35,8 @@ public class SleepAnimation : MonoBehaviour
 
         if (Hotbar.SelectedSlot.HasValue)
             Hotbar.Instance.SetSelectedSlot(null, false);
+
+        OnSleep?.Invoke();
     }
 
 
@@ -54,6 +56,7 @@ public class SleepAnimation : MonoBehaviour
 
                 //inserts method to do after here
                 OnSleepAction();
+                OnAwaken?.Invoke();
                 //godmode off
                 PlayerMeter.GodMode = false;
                 ReferenceManager.Instance.player.GetComponent<CharacterController>().enabled = true;

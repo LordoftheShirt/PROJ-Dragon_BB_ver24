@@ -50,8 +50,6 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
     private Transform builderSource;
 
     private GameObject buildingHolder;
-
-    // For Placeholder UI.
     public event Action<bool> OnGhostPresent;
 
     protected override void Awake()

@@ -15,6 +15,10 @@ public class VideoManager : StaticInstance<VideoManager>
     public static bool IsPlaying => Instance != null && Instance._isPlaying;
     public static bool InCutscene => Instance != null && IsPlaying && Instance._inCutscene;
 
+    // Boolean is for if the video is a cutscene, as some videos (like the blueprint POI popups) should not be treated as a cutscene
+    public static Action<VideoData, bool> OnPlayVideo { get; set; }
+    public static Action<VideoData, bool> OnFinishVideo { get; set; }
+
     [SerializeField] private Image background;
     [SerializeField] private RawImage rawImage;
     [SerializeField] private RenderTexture renderTexture;
@@ -60,6 +64,7 @@ public class VideoManager : StaticInstance<VideoManager>
         {
             _isPlaying = false;
             UpdateIsPlaying();
+            OnFinishVideo?.Invoke(_currentVideo, _inCutscene);
         }
     }
 
@@ -139,6 +144,8 @@ public class VideoManager : StaticInstance<VideoManager>
             _videoPlayer.Prepare();
         }
 
+        OnPlayVideo?.Invoke(_currentVideo, _inCutscene);
+
         StartCoroutine(PlayDelay(delay));
     }
 
@@ -187,6 +194,7 @@ public class VideoManager : StaticInstance<VideoManager>
         }
 
         UpdateIsPlaying();
+        OnFinishVideo?.Invoke(_currentVideo, _inCutscene);
     }
 
     public static void PlayIntroCutscene()

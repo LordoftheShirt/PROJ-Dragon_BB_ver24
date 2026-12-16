@@ -62,7 +62,7 @@ MonoBehaviour:
     FieldOfView: 70
     OrthographicSize: 10
     NearClipPlane: 0.2
-    FarClipPlane: 600
+    FarClipPlane: 500
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -149,4 +149,3 @@ MonoBehaviour:
   runFOVTransitionSpeed: 8
   binocularFovDecrease: 80
   binocularTransitionSpeed: 12
-  sensitivityDecrease: 10

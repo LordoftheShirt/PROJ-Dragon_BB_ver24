@@ -109,14 +109,6 @@ namespace StarterAssets
         {
             base.Awake();
 
-            if (_mainCamera == null)
-            {
-                _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
-            }
-
-            _controller = GetComponent<CharacterController>();
-        
-
 #if ENABLE_INPUT_SYSTEM
             if (InputSystem.actions != null)
             {
@@ -134,15 +126,21 @@ namespace StarterAssets
 #else
 			Debug.LogError("New Input System is not enabled in Player Settings.");
 #endif
+        }
+
+        private void Start()
+        {
+            if (_mainCamera == null)
+            {
+                _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+            }
+
+            _controller = GetComponent<CharacterController>();
 
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
 
             _upgrades = PlayerUpgrades.Instance;
-        }
-
-        private void Start()
-        {
         }
 
         private void OpenMap(InputAction.CallbackContext context)
@@ -269,8 +267,13 @@ namespace StarterAssets
 
 				if (Grounded)
                 {
-					// LAND SFX HERE INSTEAD
-                    _footstepTimer = 0;
+                    if (!_firstLanding)
+                    {
+                        // LAND SFX HERE INSTEAD
+                        _footstepTimer = 0;
+                    }
+
+                    _firstLanding = false;
                 }
 			}
 
@@ -306,8 +309,11 @@ namespace StarterAssets
             }
         }
 
+        private bool _firstLanding = true;
 		private void PlayFootstepSFX()
 		{
+            if (VideoManager.InCutscene) return;
+
             var instance = RuntimeManager.CreateInstance(footstepSFX);
 
             instance.start();

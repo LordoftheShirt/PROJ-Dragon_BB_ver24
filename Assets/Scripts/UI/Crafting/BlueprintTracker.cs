@@ -16,6 +16,7 @@ public class BlueprintTracker : MonoBehaviour
 
         if (_trackedBlueprints.Add(blueprint))
         {
+            TaskEventBus.Publish(TaskEventType.RecipePinned);
             OnAddBlueprint?.Invoke(blueprint);
         }
     }

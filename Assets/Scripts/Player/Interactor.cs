@@ -193,6 +193,8 @@ public class Interactor : MonoBehaviour
     {
         //Debug.Log("Interact Pressed");
 
+        if (VideoManager.InCutscene) return;
+
         if (currentInteractable != null && buildMode == false)
         {
             currentInteractable.Interact();
