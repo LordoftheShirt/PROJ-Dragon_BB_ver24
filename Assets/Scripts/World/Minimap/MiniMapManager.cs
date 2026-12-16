@@ -11,6 +11,8 @@ public class MiniMapManager : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] private GameObject cabbinTokenPrefab;
     [SerializeField] private GameObject[] mapObjectTokenPrefabs;
+    [SerializeField] public Blueprint[] blueprints;
+    [SerializeField] public Sprite[] blueprintSprites;
     [Header("Settings")]
     [SerializeField] private int biomeReselutionRatio = 250;
     [SerializeField] private Item mapItem;
@@ -145,14 +147,14 @@ public class MiniMapManager : MonoBehaviour
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
 
             ResourceNode node = mapObject.GetComponent<ResourceNode>();
-            POIChest chest = mapObject.GetComponent<POIChest>();
+            POIChest POI = mapObject.GetComponent<POIChest>();
 
             if (Vector3.Distance(playerMap.position, mapObjectPosition) < size)
             {
                 if (node != null && resourceTypesToShow.Contains(node.GetResourceType()))                
-                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition);                
-                else if (chest != null)
-                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition);
+                    InstantiateMapToken((int)node.GetResourceType(), mapObjectPosition, true);                
+                else if (POI != null)
+                    InstantiateMapToken(mapObjectTokenPrefabs.Length - 1, mapObjectPosition, false);
                 else
                     notPlacedObjects.Add(mapObject);
 
@@ -162,9 +164,26 @@ public class MiniMapManager : MonoBehaviour
         }
     }
 
-    private void InstantiateMapToken(int prefab, Vector3 position)
+    private void InstantiateMapToken(int prefab, Vector3 position, bool isResource)
     {
-        Instantiate(mapObjectTokenPrefabs[prefab], position, playerMap.rotation, playerMap);
+        GameObject objToSpawn = mapObjectTokenPrefabs[prefab];
+        
+        if (!isResource)
+        {
+            POIChest token = objToSpawn.GetComponent<POIChest>();
+
+            for (int i = 0; i < blueprints.Length; i++)
+            {
+                if (token && token.Blueprint == blueprints[i])
+                {
+                    token.GetComponentInChildren<SpriteRenderer>().sprite = blueprintSprites[i];
+                    break;
+                }
+            }
+
+        }
+
+        Instantiate(objToSpawn, position, playerMap.rotation, playerMap);
     }
 
     private float CalculateObjectCordinate(float mapCordinate, float cabbinCordinate, float objectCordinate) { return mapCordinate + ((objectCordinate * newBiomeScale) / (scale / 10f)); }

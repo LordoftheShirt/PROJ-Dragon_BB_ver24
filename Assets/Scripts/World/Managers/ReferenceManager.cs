@@ -14,7 +14,7 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public SeedManager seedManager;
     public LoadingScreen loadingScreen;
 
-    [Header("Player references")]
+    [Header("Player References")]
     public GameObject player;
     public PlayerMeter playerMeter;
     public PlayerCameraModifier playerCameraModifier;
@@ -22,10 +22,11 @@ public class ReferenceManager : Singleton<ReferenceManager>
     public SleepAnimation sleepAnimation;
 
 
-    [Header("Prefabs")] 
+    [Header("Prefabs References")] 
     public ResourceCluster resourceClusterPrefab;
     public ResourceNode[] resourceNodePrefabs;
     public GameObject[] decorationPrefabs;
+    public Item[] items;
 
     [Header("Map Referenses")]
     public ObjectPooler objectPooler;
