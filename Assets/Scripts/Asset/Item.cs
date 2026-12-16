@@ -72,6 +72,11 @@ public class Item : ScriptableObject
         }
     }
 
+    public void SetMaxStackSize(int newStackSize)
+    {
+        maxStackSize = newStackSize;
+    }
+
     #region GetItemComponent Methods
     private static readonly MethodInfo _createListMethod = typeof(Item).GetMethod(nameof(CreateListMethod), BindingFlags.Static | BindingFlags.NonPublic);
     private static List<T> CreateListMethod<T>() => new();

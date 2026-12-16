@@ -51,5 +51,12 @@ namespace DebugTools
         {
             SceneManager.UnloadSceneAsync(sceneIndex);
         }
+
+        [DebugCommand("Makes the cursor visible and unlocks it")]
+        public static void FreeCursor()
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
     }
 }

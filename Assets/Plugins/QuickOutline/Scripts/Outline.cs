@@ -15,6 +15,7 @@ namespace QuickOutline
 {
 
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(1)]
 
     public class Outline : MonoBehaviour
     {
@@ -34,6 +35,7 @@ namespace QuickOutline
             get { return outlineMode; }
             set
             {
+                if (outlineMode == value) return;
                 outlineMode = value;
                 needsUpdate = true;
                 updateZTest = true;
@@ -45,6 +47,7 @@ namespace QuickOutline
             get { return outlineColor; }
             set
             {
+                if (outlineColor == value) return;
                 outlineColor = value;
                 needsUpdate = true;
             }
@@ -55,6 +58,7 @@ namespace QuickOutline
             get { return outlineWidth; }
             set
             {
+                if (outlineWidth == value) return;
                 outlineWidth = value;
                 needsUpdate = true;
             }
@@ -65,6 +69,7 @@ namespace QuickOutline
             get { return widthDependsOnDistance; }
             set
             {
+                if (widthDependsOnDistance == value) return;
                 widthDependsOnDistance = value;
                 needsUpdate = true;
             }
@@ -223,6 +228,16 @@ namespace QuickOutline
         }
 
         void Update()
+        {
+            CheckForUpdate();
+        }
+
+        void LateUpdate()
+        {
+            CheckForUpdate();
+        }
+
+        void CheckForUpdate()
         {
             if (widthDependsOnDistance && cam != null)
             {

@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
+using QuickOutline;
 
 public class Bed : MonoBehaviour, IInteractable
 {
@@ -13,15 +13,36 @@ public class Bed : MonoBehaviour, IInteractable
         set { hasInteracted = value; }
     }
 
+    public bool CanSleep => (_dayNightManager.DayDuration - _dayNightManager.DayTimer) > timeUntilSleepy;
+
+    [SerializeField] private float timeUntilSleepy;
+    private DayNightManager _dayNightManager;
+    private Outline _outline;
+
+    private void Start()
+    {
+        _dayNightManager = ReferenceManager.Instance.dayNightManager;
+        _outline = GetComponentInChildren<Outline>(true);
+    }
+
     public void Interact()
     {
+        if (!CanSleep) return;
+
+        hasInteracted = true;
         gameObject.GetComponent<SquashAndStretch>().Animate();
         ReferenceManager.Instance.sleepAnimation.Sleep(HomeSleep);
     }
 
     public string GetDescription()
     {
-        return "Sleep (Generate New World)";
+        return CanSleep ? "Sleep" : "Sleep (I'm not tired yet...)";
+    }
+
+    public Color? GetTextColor() => GetColor();
+    public Color GetColor()
+    {
+        return CanSleep ? Color.white : Color.red;
     }
 
     public void HomeSleep()
@@ -35,5 +56,8 @@ public class Bed : MonoBehaviour, IInteractable
         ReferenceManager.Instance.gameManager.ResetWorld();
     }
 
-
+    private void Update()
+    {
+        _outline.OutlineColor = GetColor();
+    }
 }

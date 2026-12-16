@@ -17,7 +17,7 @@ MonoBehaviour:
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Thermal Lining
   description: Adds 30% temperature armor. Temperature armor is a buffer that is
-    depleted before your actual temperature
+    depleted before your actual temperature.
   maxStackSize: 1
   consumable: 0
   itemComponents:

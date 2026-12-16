@@ -16,8 +16,25 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Binoculars
-  description: (WIP) Ever wonder what that is in the distance? With these you can
-    easily find out!
+  description: Ever wonder what that is in the distance? With these you can easily
+    find out!
   maxStackSize: 1
   consumable: 0
-  itemComponents: []
+  itemComponents:
+  - {fileID: 4577991626251409019}
+--- !u!114 &4577991626251409019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1412e3219f85a1b41bb0bfb6367a9de3, type: 3}
+  m_Name: UnlockBinocularsUpgrade
+  m_EditorClassIdentifier: Assembly-CSharp::UnlockBinocularsUpgrade
+  expandedInEditor: 1
+  orderInEditor: 0
+  item: {fileID: 11400000}
+  disableOnStart: 0

@@ -245,4 +245,5 @@ public class PlayerCameraModifier : CinemachineComponentBase
             return Mathf.MoveTowards(timer, 0, maxDelta);
         }
     }
+
 }

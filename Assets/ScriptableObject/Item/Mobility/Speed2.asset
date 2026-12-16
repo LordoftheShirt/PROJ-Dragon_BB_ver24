@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Snowrunner Soles
-  description: Further increases speed by 22%, for a total of 42%
+  description: Further increases speed by 22%, for a total of 42%.
   maxStackSize: 1
   consumable: 0
   itemComponents:
