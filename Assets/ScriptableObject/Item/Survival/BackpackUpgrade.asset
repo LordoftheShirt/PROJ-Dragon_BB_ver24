@@ -16,7 +16,7 @@ MonoBehaviour:
   orderInEditor: 0
   item: {fileID: 11400000}
   disableOnStart: 0
-  newMaxSizes: 140000000700000001000000
+  newMaxSizes: 140000000500000001000000
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Expedition Backpack
-  description: Increases max capacity of flags to 20 and campfires to 7.
+  description: Increases max capacity of flags to 20 and campfires to 5.
   maxStackSize: 1
   consumable: 0
   itemComponents:
