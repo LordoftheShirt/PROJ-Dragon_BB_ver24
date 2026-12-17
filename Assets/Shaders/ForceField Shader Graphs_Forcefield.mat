@@ -24,6 +24,7 @@ Material:
   disabledShaderPasses:
   - MOTIONVECTORS
   - DepthOnly
+  - SHADOWCASTER
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -45,14 +46,14 @@ Material:
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Blend: 3
-    - _CastShadows: 1
+    - _CastShadows: 0
     - _Cull: 2
-    - _DotsNoiseScale: 150
-    - _DotsSize: 1
+    - _DotsNoiseScale: 1
+    - _DotsSize: 0.8
     - _DstBlend: 0
     - _DstBlendAlpha: 1
-    - _MaskPower: 13
-    - _NoiseScale: 0
+    - _MaskPower: 0.5
+    - _NoiseScale: 1
     - _Opacity: 1
     - _QueueControl: 0
     - _QueueOffset: 0
@@ -65,8 +66,8 @@ Material:
     - _dotsSize: 0.8
     m_Colors:
     - _Color: {r: 1, g: 0.48584908, b: 0.6617519, a: 0.56078434}
-    - _DotsTiling: {r: 768, g: 256, b: 0, a: 0}
-    - _NoiseSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _DotsTiling: {r: 49152, g: 16384, b: 0, a: 0}
+    - _NoiseSpeed: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5265903185054861486
