@@ -30,7 +30,7 @@ public class CraftingUIInspector : MonoBehaviour
 
     [Header("Bookmark")]
     [SerializeField] private Button bookmarkButton;
-    [SerializeField] private GameObject bookmarkButtonHighlight;
+    [SerializeField] private GameObject[] disableAfterFirstBookmarkPress;
     [SerializeField] private Image bookmarkButtonBg;
     [SerializeField] private Image bookmarkIcon;
     [SerializeField] private Sprite bookmarkFilledSprite;
@@ -43,7 +43,7 @@ public class CraftingUIInspector : MonoBehaviour
 
     private List<CraftingUIRequirement> _requirements = new();
     private Blueprint _currentBlueprint;
-    private bool _unknown;
+    private CraftingUIBlueprint.UIState _state;
 
     private void Awake()
     {
@@ -74,14 +74,15 @@ public class CraftingUIInspector : MonoBehaviour
             return;
         }
 
-        _unknown = blueprintUI.State == CraftingUIBlueprint.UIState.Unknown;
+        _state = blueprintUI.State;
+        bool unknown = _state == CraftingUIBlueprint.UIState.Unknown;
 
         noBlueprintView.SetActive(false);
         normalView.SetActive(true);
         
         Item item = blueprint.Result;
 
-        if (_unknown)
+        if (unknown)
         {
             icon.gameObject.SetActive(false);
             questionMarkIcon.SetActive(true);
@@ -115,9 +116,9 @@ public class CraftingUIInspector : MonoBehaviour
             {
                 var requirement = CreateRequirement();
 
-                requirement.Unknown = _unknown;
+                requirement.Unknown = unknown;
                 requirement.RequiredAmount = 1;
-                if (_unknown)
+                if (unknown)
                 {
                     requirement.Name = "???";
                 }
@@ -135,9 +136,9 @@ public class CraftingUIInspector : MonoBehaviour
             var requirement = CreateRequirement();
 
             ResourceType type = pair.Type;
-            requirement.Unknown = _unknown;
+            requirement.Unknown = unknown;
 
-            if (_unknown)
+            if (unknown)
             {
                 requirement.Name = "???";
             }
@@ -224,7 +225,7 @@ public class CraftingUIInspector : MonoBehaviour
         }
         
         // Set craft button
-        if (_unknown)
+        if (_state == CraftingUIBlueprint.UIState.Unknown)
         {
             craftButton.interactable = false;
             craftButtonText.text = "Blueprint missing";
@@ -294,11 +295,18 @@ public class CraftingUIInspector : MonoBehaviour
     {
         if (!_clickedBookmarkButton)
         {
-            bookmarkButtonHighlight.SetActive(_currentBlueprint != null && Inventory.Instance.HasBlueprint(_currentBlueprint));
+            bool enable = _currentBlueprint != null && _state == CraftingUIBlueprint.UIState.Normal;
+            foreach (var o in disableAfterFirstBookmarkPress)
+            {
+                o.SetActive(enable);
+            }
         }
         else
         {
-            bookmarkButtonHighlight.SetActive(false);
+            foreach (var o in disableAfterFirstBookmarkPress)
+            {
+                o.SetActive(false);
+            }
         }
 
         bookmarkButtonBg.DOKill();

@@ -33,7 +33,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Expedition Backpack
-  description: Increases max capacity of flags to 20 and campfires to 5.
+  description: Increases max capacity of flags to 20, campfires to 5 and unlocks
+    the ability to craft 1 tent.
   maxStackSize: 1
   consumable: 0
   itemComponents:

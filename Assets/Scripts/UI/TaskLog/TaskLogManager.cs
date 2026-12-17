@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class TaskLogManager : Singleton<TaskLogManager>
 {
+    [SerializeField] private GameObject[] disableAfterFirstOpen;
     [Header("Data")]
     public TaskOrder TaskOrder;
 
@@ -260,12 +261,17 @@ public class TaskLogManager : Singleton<TaskLogManager>
 
     private void OnOpenLogPressed(InputAction.CallbackContext obj)
     {
-        if(!lockInput)
+        if(!lockInput && !VideoManager.InCutscene)
             OpenLog();
     }
 
     private void OpenLog()
     {
+        foreach (var o in disableAfterFirstOpen)
+        {
+            o.gameObject.SetActive(false);
+        }
+
         if (TaskLogCanvas.alpha == 1)
         {
             TaskLogCanvas.alpha = 0;
