@@ -207,15 +207,15 @@ public class PlayerUI : Singleton<PlayerUI>
         //float angleToNorth = Vector3.SignedAngle(Vector3.forward, playerForward, Vector3.up);
 
         iconRotationOffset = Vector3.Angle(Vector3.back, stationAndPlayerDiffrence.normalized);
-        Debug.Log("ofset: " + iconRotationOffset);
+        //Debug.Log("ofset: " + iconRotationOffset);
         if (playerPos.x > stationPos.x)
         {
-            Debug.Log("X");
+            //Debug.Log("X");
             directionIcon.transform.rotation = Quaternion.Euler(0, 0, -iconRotationOffset + 180);
         }
         else if (playerPos.z > stationPos.z)
         {
-            Debug.Log("Z");
+            //Debug.Log("Z");
             directionIcon.transform.rotation = Quaternion.Euler(0, 0, iconRotationOffset + 180);
         }
         else
