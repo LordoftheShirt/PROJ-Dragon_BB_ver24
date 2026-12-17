@@ -211,7 +211,7 @@ public class MiniMapManager : MonoBehaviour
         biomeGameObject.transform.parent = playerMap; 
         biomeGameObject.transform.localScale = new Vector3(newBiomeScale, 1f, newBiomeScale);
         biomeGameObject.transform.rotation = playerMap.rotation;
-        biomeGameObject.transform.localPosition = new Vector3(-scale * newBiomeScale / 2f, 0.0001f, -scale * newBiomeScale / 2f);
+        biomeGameObject.transform.localPosition = new Vector3(-scale * newBiomeScale / 2f, 0.01f, -scale * newBiomeScale / 2f);
 
         biomeGameObject.layer = LayerMask.NameToLayer("MinimapBiomeRenderLayer"); 
 
