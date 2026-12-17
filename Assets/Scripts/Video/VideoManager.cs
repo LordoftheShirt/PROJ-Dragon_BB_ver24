@@ -212,8 +212,7 @@ public class VideoManager : StaticInstance<VideoManager>
     }
     public void PlayNightVideoLocal(int index)
     {
-        if (index < 0 || index > nightVideos.Count) return;
-
+        if (index < 0 || index > nightVideos.Count-1) return;
         VideoData data = nightVideos[index];
         Play(data, true, 1, 1);
     }

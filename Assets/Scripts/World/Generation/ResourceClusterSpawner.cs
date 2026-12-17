@@ -19,6 +19,8 @@ public class ResourceClusterSpawner : MonoBehaviour
     private int maxResourceAmount;
     private int layer_mask;
 
+    private ResourceNode tempResource;
+
     private void Start()
     {
         layer_mask = LayerMask.GetMask("Terrain");
@@ -78,14 +80,14 @@ public class ResourceClusterSpawner : MonoBehaviour
             //Resetts Y cordinate
             spawnPosition = new Vector3(spawnPosition.x, -100, spawnPosition.z);
 
-            ResourceNode resource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity);
+            tempResource = Instantiate(resourcePrefab, spawnPosition, Quaternion.identity);
 
-            SetResourcePositionAndRotation(resource.transform);
+            SetResourcePositionAndRotation(tempResource.transform);
 
             if (maxResourceAmount == -1)
-                maxResourceAmount = resource.GetMaxResourceAmountPerCluster();
+                maxResourceAmount = tempResource.GetMaxResourceAmountPerCluster();
 
-            SetResourceStats(resource, resourceType, UnityEngine.Random.Range(resource.GetResourceMin(), resource.GetResourceMax() + 1));
+            SetResourceStats(tempResource, resourceType, UnityEngine.Random.Range(tempResource.GetResourceMin(), tempResource.GetResourceMax() + 1));
 
         }
         while (maxResourceAmount >= 0);
