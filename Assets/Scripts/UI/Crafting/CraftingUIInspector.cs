@@ -1,4 +1,6 @@
 using DG.Tweening;
+using FMOD.Studio;
+using FMODUnity;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -26,6 +28,8 @@ public class CraftingUIInspector : MonoBehaviour
     [Space]
     [SerializeField] private CraftingUIRequirement requirementTemplate;
     [SerializeField] private Button craftButton;
+    [SerializeField] private Image craftButtonImage;
+    private bool _canCraft;
     [SerializeField] private TMP_Text craftButtonText;
 
     [Header("Bookmark")]
@@ -38,6 +42,11 @@ public class CraftingUIInspector : MonoBehaviour
     [SerializeField] private TMP_Text bookmarkButtonText;
     [SerializeField] private Color bookmarkHighlightedColor = Color.white;
     private Color _bookmarkNormalColor;
+
+    [Header("SFX")]
+    [SerializeField] private EventReference craftSfx;
+    [SerializeField] private EventReference errorSfx;
+    private EventInstance _craftSfxInstance;
 
     private bool _clickedBookmarkButton;
 
@@ -156,6 +165,12 @@ public class CraftingUIInspector : MonoBehaviour
 
     public void Craft()
     {
+        if (!_canCraft)
+        {
+            RuntimeManager.PlayOneShot(errorSfx);
+            return;
+        }
+
         if (_currentBlueprint == null || !craftButton.interactable) return;
 
         //Debug.Log("CRAFT!");
@@ -173,6 +188,15 @@ public class CraftingUIInspector : MonoBehaviour
         UpdateBookmarkButton(false);
 
         UpdateInteractable();
+
+        if (_craftSfxInstance.isValid())
+        {
+            _craftSfxInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            _craftSfxInstance.release();
+            _craftSfxInstance.clearHandle();
+        }
+        _craftSfxInstance = RuntimeManager.CreateInstance(craftSfx);
+        _craftSfxInstance.start();
 
         if (UIHighlighter.UsingNavigation) craftButton.Select();
 
@@ -227,8 +251,9 @@ public class CraftingUIInspector : MonoBehaviour
         // Set craft button
         if (_state == CraftingUIBlueprint.UIState.Unknown)
         {
-            craftButton.interactable = false;
+            _canCraft = false;
             craftButtonText.text = "Blueprint missing";
+            craftButtonImage.color = Color.red;
         }
         else
         {
@@ -239,11 +264,13 @@ public class CraftingUIInspector : MonoBehaviour
             bool fufillsItemRequirements = _currentBlueprint.FufillsItemRequirements();
             bool canCraft = !atMaxStack && fufillsIngredientRequirements && fufillsItemRequirements;
 
-            craftButton.interactable = canCraft;
+            _canCraft = canCraft;
+            craftButtonImage.color = canCraft ? Color.white : Color.red;
 
             if (!isConsumable && hasItem)
             {
-                craftButtonText.text = "Cannot have more than 1";
+                craftButtonText.text = "Already crafted!";
+                craftButtonImage.color = Color.green;
             }
             else if (canCraft)
             {

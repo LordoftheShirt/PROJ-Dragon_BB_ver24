@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -17,6 +18,10 @@ public class MiniMapManager : MonoBehaviour
     [SerializeField] private int biomeReselutionRatio = 250;
     [SerializeField] private Item mapItem;
     [SerializeField] private List<ResourceType> resourceTypesToShow = new List<ResourceType>();
+
+    [Header("Sfx")]
+    [SerializeField] private EventReference openSfx;
+    [SerializeField] private EventReference closeSfx;
     #endregion
 
     #region Animation Varibles and Presets
@@ -33,7 +38,6 @@ public class MiniMapManager : MonoBehaviour
     private float lerpTimer = 0f;
     private bool inLerp;
     #endregion
-
 
     private int scale;
     private float size = 0.85f;
@@ -119,7 +123,7 @@ public class MiniMapManager : MonoBehaviour
 
     public void CreateMap()
     {
-        ViewMap(false);
+        ViewMap(false, false);
 
         ClearMapOfObjects();
 
@@ -351,26 +355,30 @@ public class MiniMapManager : MonoBehaviour
         if (isOpen)
         {
             isOpen = false;
-            ViewMap(isOpen);
+            ViewMap(isOpen, true);
         }
         else
         {
             isOpen = true;
-            ViewMap(isOpen);
+            ViewMap(isOpen, true);
         }
     }
 
-    private void ViewMap(bool showMap)
+    private void ViewMap(bool showMap, bool playAudio)
     {
         if (showMap)
         {
             playerMap.localRotation = Quaternion.Euler(xRotationWhenlooking, playerMap.rotation.y, playerMap.rotation.z);
             playerMap.gameObject.SetActive(showMap);
+
+            if (playAudio) RuntimeManager.PlayOneShot(openSfx);
         }
         else
         {
             playerMap.gameObject.SetActive(showMap);
             playerMap.rotation = Quaternion.Euler(0, 0, playerMap.rotation.z);
+
+            if (playAudio) RuntimeManager.PlayOneShot(closeSfx);
         }
     }
 

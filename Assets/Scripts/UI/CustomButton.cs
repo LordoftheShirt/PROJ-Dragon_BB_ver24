@@ -46,34 +46,34 @@ public class CustomButton : Button
         if (Application.isPlaying)
         {
 #endif
-            /* Copy pasta from old project
             switch (state)
             {
                 case SelectionState.Normal:
-                    _buttonScaling.Highlighted = false;
+                    //_buttonScaling.Highlighted = false;
                     break;
 
                 case SelectionState.Highlighted:
-                    _buttonScaling.Highlighted = true;
+                    //_buttonScaling.Highlighted = true;
 
-                    SoundManager.PlaySound("UI Select");
+                    //SoundManager.PlaySound("UI Select");
+                    if (_settings != null) RuntimeManager.PlayOneShot(_settings.SelectSFX);
                     break;
 
                 case SelectionState.Pressed:
-                    _buttonScaling.Highlighted = true;
+                    //_buttonScaling.Highlighted = true;
                     break;
 
                 case SelectionState.Selected:
-                    _buttonScaling.Highlighted = true;
+                    //_buttonScaling.Highlighted = true;
 
-                    SoundManager.PlaySound("UI Select");
+                    //SoundManager.PlaySound("UI Select");
+                    if (_settings != null) RuntimeManager.PlayOneShot(_settings.SelectSFX);
                     break;
 
                 case SelectionState.Disabled:
-                    _buttonScaling.Highlighted = false;
+                    //_buttonScaling.Highlighted = false;
                     break;
             }
-            */
 #if UNITY_EDITOR
         }
 #endif

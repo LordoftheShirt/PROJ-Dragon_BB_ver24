@@ -51,9 +51,9 @@ public class TaskData : ScriptableObject
 
     private void OnEventTriggered(int amount)
     {
-        Debug.Log("updated!");
+        //Debug.Log("updated!");
         if (IsCompleted) return;
-        Debug.Log("active.");
+        //Debug.Log("active.");
 
         currentProgress = Mathf.Min(currentProgress + amount, TargetAmount);
         OnProgressUpdated?.Invoke(currentProgress, TargetAmount);

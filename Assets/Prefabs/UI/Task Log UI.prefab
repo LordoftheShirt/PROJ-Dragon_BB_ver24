@@ -652,10 +652,24 @@ MonoBehaviour:
   chargerShield: {fileID: 11400000, guid: b953b84afb7584f48b7437b41e0169a8, type: 2}
   campfire: {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
   flag: {fileID: 0}
-  signalReciever: {fileID: 0}
+  signalReceiver: {fileID: 0}
   rangeFinder: {fileID: 0}
   compass: {fileID: 0}
   resourceScanner: {fileID: 0}
+  openSfx:
+    Guid:
+      Data1: -210153098
+      Data2: 1298300897
+      Data3: -919955284
+      Data4: -1912054849
+    Path: event:/SFX/UI/SFX_TaskLogOpen
+  closeSfx:
+    Guid:
+      Data1: -1162544159
+      Data2: 1269198778
+      Data3: 1809438122
+      Data4: 707018143
+    Path: event:/SFX/UI/SFX_TaskLogClose
 --- !u!225 &8937790467172348405
 CanvasGroup:
   m_ObjectHideFlags: 0

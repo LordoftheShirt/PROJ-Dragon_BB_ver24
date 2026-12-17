@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -38,10 +39,14 @@ public class TaskLogManager : Singleton<TaskLogManager>
     [SerializeField] private Item chargerShield;
     [SerializeField] private Item campfire;
     [SerializeField] private Item flag;
-    [SerializeField] private Item signalReciever;
+    [SerializeField] private Item signalReceiver;
     [SerializeField] private Item rangeFinder;
     [SerializeField] private Item compass;
     [SerializeField] private Item resourceScanner;
+
+    [Header("SFX")]
+    [SerializeField] private EventReference openSfx;
+    [SerializeField] private EventReference closeSfx;
 
     private InputAction openLogAction;
 
@@ -247,11 +252,11 @@ public class TaskLogManager : Singleton<TaskLogManager>
             TaskEventBus.Publish(TaskEventType.CraftedChargerShield);
         }
 
-        if (item == signalReciever && change > 0)
+        if (item == signalReceiver && change > 0)
         {
             TaskEventBus.Publish(TaskEventType.CraftRangeFinderAndSignalReciever);
         }
-        else if (item == signalReciever && change > 0)
+        else if (item == rangeFinder && change > 0)
             TaskEventBus.Publish(TaskEventType.CraftRangeFinderAndSignalReciever);
 
         if (item == resourceScanner && change > 0)
@@ -271,14 +276,19 @@ public class TaskLogManager : Singleton<TaskLogManager>
         {
             o.gameObject.SetActive(false);
         }
-
         if (TaskLogCanvas.alpha == 1)
         {
+
+            RuntimeManager.PlayOneShot(closeSfx);
+
             TaskLogCanvas.alpha = 0;
 
         }
         else
         {
+
+            RuntimeManager.PlayOneShot(openSfx);
+
             TaskLogCanvas.alpha = 1;
             foreach (TaskBoxUI box in spawnedBoxes)
             {

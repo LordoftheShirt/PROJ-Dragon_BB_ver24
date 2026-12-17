@@ -382,6 +382,20 @@ MonoBehaviour:
   tweenDuration: 0.25
   tweenEase: 3
   selectable: {fileID: 1732525082995756993}
+  collapseSfx:
+    Guid:
+      Data1: 188990250
+      Data2: 1131579633
+      Data3: 233659535
+      Data4: 836601283
+    Path: event:/SFX/UI/SFX_CollapseDropdown
+  expandSfx:
+    Guid:
+      Data1: -2088296044
+      Data2: 1109674878
+      Data3: 502784668
+      Data4: -447093992
+    Path: event:/SFX/UI/SFX_ExpandDropdown
 --- !u!114 &4790476170284498919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2229,6 +2243,20 @@ MonoBehaviour:
   - Map
   - Supplies
   closeInput: {fileID: 5488155884945983907, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  openSfx:
+    Guid:
+      Data1: -2114089810
+      Data2: 1249715097
+      Data3: 1318230708
+      Data4: -1895942847
+    Path: event:/SFX/UI/SFX_CraftOpen
+  closeSfx:
+    Guid:
+      Data1: -684410653
+      Data2: 1321415709
+      Data3: -2122143595
+      Data4: -1741245294
+    Path: event:/SFX/UI/SFX_CraftClose
 --- !u!1 &4936833555294659698
 GameObject:
   m_ObjectHideFlags: 0
@@ -4404,6 +4432,7 @@ MonoBehaviour:
   amountText: {fileID: 3400242105672467494}
   requirementTemplate: {fileID: 3810891092251360278}
   craftButton: {fileID: 5830360843593181349}
+  craftButtonImage: {fileID: 7249195778021469397}
   craftButtonText: {fileID: 1673625107489333183}
   bookmarkButton: {fileID: 5119889331319693792}
   disableAfterFirstBookmarkPress:
@@ -4414,6 +4443,20 @@ MonoBehaviour:
   bookmarkFilledSprite: {fileID: 21300000, guid: 46c0944eff6fc1046bf404c95f87fdde, type: 3}
   bookmarkButtonText: {fileID: 6270369251656339932}
   bookmarkHighlightedColor: {r: 0.20784315, g: 0.38431376, b: 0.56078434, a: 1}
+  craftSfx:
+    Guid:
+      Data1: -1206686927
+      Data2: 1304858567
+      Data3: -1601028953
+      Data4: -730168935
+    Path: event:/SFX/UI/SFX_Craft
+  errorSfx:
+    Guid:
+      Data1: -590529015
+      Data2: 1108133345
+      Data3: 1269708443
+      Data4: 235875415
+    Path: event:/SFX/UI/SFX_Error
 --- !u!1 &6563179264819088021
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,6 @@
 using DG.Tweening;
+using FMOD.Studio;
+using FMODUnity;
 using System;
 using System.Collections;
 using TMPro;
@@ -84,8 +86,11 @@ public class PlayerUI : Singleton<PlayerUI>
     [Header("Day Counter")]
     [SerializeField] private TMP_Text dayCounter;
     private string _dayCounterFormat;
-
     private DayNightManager _dayNightManager;
+
+    [Header("Sfx")]
+    [SerializeField] private EventReference tickingSfx;
+    private EventInstance _tickingSfxInstance;
 
     private void Start()
     {
@@ -331,8 +336,28 @@ public class PlayerUI : Singleton<PlayerUI>
             */
         }
 
-        // This probably shouldn't be here tbh
-        FMODUnity.RuntimeManager.StudioSystem.setParameterByName("IsNight", time <= 0 ? 1 : 0);
+        RuntimeManager.StudioSystem.setParameterByName("IsNight", time <= 0 ? 1 : 0);
+
+        if (time > 0 && time <= 60)
+        {
+            if (!_tickingSfxInstance.isValid())
+            {
+                _tickingSfxInstance = RuntimeManager.CreateInstance(tickingSfx);
+                _tickingSfxInstance.start();
+            }
+
+            _tickingSfxInstance.setParameterByName("TimeLeft", time / 60f);
+        }
+        else
+        {
+            if (_tickingSfxInstance.isValid())
+            {
+                _tickingSfxInstance.setParameterByName("TimeLeft", 0);
+                _tickingSfxInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                _tickingSfxInstance.release();
+                _tickingSfxInstance.clearHandle();
+            }
+        }
 
         if (time <= 0 && !_stormTimerOutOfTime)
         {

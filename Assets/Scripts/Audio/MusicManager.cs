@@ -23,40 +23,31 @@ public class MusicManager : SingletonPersistent<MusicManager>
     private FMOD.Studio.System _studioSystem => RuntimeManager.StudioSystem;
 
     private static Dictionary<string, EventReference> _nameToEvent = new();
-    private static List<EventReference> _expeditionSongs = new();
-    private static int _expeditionSongsCount;
-    private static Queue<EventReference> _expeditionQueue = new();
-    private static EventReference _lastExpeditionSongPlayed;
+    private static List<Song> _expeditionSongs = new();
+    private static Queue<Song> _expeditionQueue = new();
+    private static Song _lastExpeditionSongPlayed;
 
-    [SerializeField] private EventReference[] songs;
+    [SerializeField] private Song[] songs;
     private EventInstance _currentlyPlaying;
 
     private void Start()
     {
         _nameToEvent.Clear();
         _expeditionSongs.Clear();
-        _expeditionSongsCount = 0;
 
         foreach (var song in songs)
         {
-            if (song.IsNull) continue;
+            var e = song.Event;
+            if (e.IsNull) continue;
 
-            string name = song.Path.ToLower();
-            int lastSlash = name.LastIndexOf('/');
-            name = lastSlash >= 0 ? name.Substring(lastSlash + 1) : name;
-
-            if (name.StartsWith("music_"))
-            {
-                name = name.Substring(6);
-            }
+            string name = song.Name.ToLower();
 
             if (name.StartsWith("expedition"))
             {
                 _expeditionSongs.Add(song);
-                _expeditionSongsCount++;
             }
 
-            _nameToEvent.Add(name, song);
+            _nameToEvent.Add(name, e);
         }
 
         _studioSystem.setParameterByName("MusicStyle", 0);
@@ -71,6 +62,7 @@ public class MusicManager : SingletonPersistent<MusicManager>
 
     private void OnBiomeChanged(Biome biome)
     {
+        if (biome == null) return;
         _studioSystem.setParameterByName("MusicStyle", biome.musicStyle);
     }
 
@@ -108,16 +100,18 @@ public class MusicManager : SingletonPersistent<MusicManager>
             RefillQueue();
         }
 
-        EventReference @event = _expeditionQueue.Dequeue();
-        _lastExpeditionSongPlayed = @event;
-        Instance.PlaySongLocal(@event, onStopped);
+        Song song = _expeditionQueue.Dequeue();
+        _lastExpeditionSongPlayed = song;
+        Instance.PlaySongLocal(song.Event, onStopped);
     }
 
     private void PlaySongLocal(EventReference reference, EVENT_CALLBACK onStopped = null)
     {
         StopSongLocal();
 
+#if UNITY_EDITOR
         Debug.Log("playing song " + reference.Path);
+#endif
 
         _currentlyPlaying = RuntimeManager.CreateInstance(reference);
         if (onStopped != null)
@@ -139,7 +133,7 @@ public class MusicManager : SingletonPersistent<MusicManager>
 
     private static void RefillQueue()
     {
-        List<EventReference> pool = new List<EventReference>(_expeditionSongs);
+        List<Song> pool = new List<Song>(_expeditionSongs);
 
         for (int i = pool.Count - 1; i > 0; i--)
         {
@@ -148,14 +142,21 @@ public class MusicManager : SingletonPersistent<MusicManager>
         }
 
         // Avoid playing the exact same song twice across a reshuffle boundary
-        if (pool.Count > 1 && pool[0].Path == _lastExpeditionSongPlayed.Path)
+        if (_lastExpeditionSongPlayed != null && pool.Count > 1 && pool[0].Name == _lastExpeditionSongPlayed.Name)
         {
             (pool[0], pool[pool.Count - 1]) = (pool[pool.Count - 1], pool[0]);
         }
 
-        foreach (EventReference @event in pool)
+        foreach (Song s in pool)
         {
-            _expeditionQueue.Enqueue(@event);
+            _expeditionQueue.Enqueue(s);
         }
+    }
+
+    [System.Serializable]
+    public class Song
+    {
+        public string Name;
+        public EventReference Event;
     }
 }

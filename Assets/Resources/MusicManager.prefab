@@ -45,21 +45,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   songs:
-  - Guid:
-      Data1: 1664712789
-      Data2: 1146783897
-      Data3: -2107350105
-      Data4: 992535116
-    Path: event:/Music/Music_MainMenu
-  - Guid:
-      Data1: -2114303739
-      Data2: 1230556605
-      Data3: -1885428832
-      Data4: -997088404
-    Path: event:/Music/Music_Expedition1
-  - Guid:
-      Data1: -759048326
-      Data2: 1338473664
-      Data3: -411843422
-      Data4: -627998235
-    Path: event:/Music/Music_Expedition2
+  - Name: MainMenu
+    Event:
+      Guid:
+        Data1: 1664712789
+        Data2: 1146783897
+        Data3: -2107350105
+        Data4: 992535116
+      Path: event:/Music/Music_MainMenu
+  - Name: Expedition1
+    Event:
+      Guid:
+        Data1: -2114303739
+        Data2: 1230556605
+        Data3: -1885428832
+        Data4: -997088404
+      Path: event:/Music/Music_Expedition1
+  - Name: Expedition2
+    Event:
+      Guid:
+        Data1: -759048326
+        Data2: 1338473664
+        Data3: -411843422
+        Data4: -627998235
+      Path: event:/Music/Music_Expedition2
+  - Name: Expedition3
+    Event:
+      Guid:
+        Data1: 637334763
+        Data2: 1234149966
+        Data3: -1091545975
+        Data4: -1615614699
+      Path: event:/Music/Music_Expedition3

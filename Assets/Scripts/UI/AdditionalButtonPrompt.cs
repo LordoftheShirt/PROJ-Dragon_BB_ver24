@@ -54,7 +54,7 @@ public class AdditionalButtonPrompt : StaticInstance<AdditionalButtonPrompt>
         uiEffect.transitionRate = 0;
         _uiEffectTween = uiEffect.DOTransitionRate(1, 4f).SetEase(Ease.InOutCirc).SetDelay(2f).SetLoops(-1, LoopType.Restart);
 
-        _coroutine = StartCoroutine(AnnoyanceCoroutine());
+        if (beAnnoying) _coroutine = StartCoroutine(AnnoyanceCoroutine());
     }
 
     public static void Disappear()

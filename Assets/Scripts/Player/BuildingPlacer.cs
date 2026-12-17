@@ -19,8 +19,9 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
     [Header("Fire Kit")]
     [SerializeField] private GameObject fireKitGhostPrefab;
     [SerializeField] private GameObject fireKitPrefab;
+    [SerializeField] private Sprite firePromptIcon;
 
-    
+
     [Header("Tent")]
     [SerializeField] private GameObject tentGhostPrefab;
     [SerializeField] private GameObject tentPrefab;
@@ -51,6 +52,9 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
 
     private GameObject buildingHolder;
     public event Action<bool> OnGhostPresent;
+
+    private bool firstFireOrTent = true;
+    private bool promptActive = false;
 
     protected override void Awake()
     {
@@ -274,7 +278,15 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
             if ((build == fireKitPrefab || build == tentPrefab) && placedExplosion != null)
                 Instantiate(placedExplosion, currentGhost.transform.position, currentGhost.transform.rotation, buildingHolder.transform);
 
+            if (promptActive == true && (build == fireKitPrefab || build == tentPrefab))
+                OnboardingPromptCompleted();
+
             return Instantiate(build, currentGhost.transform.position, currentGhost.transform.rotation, buildingHolder.transform);
+        }
+
+        if (firstFireOrTent == true && (build == fireKitGhostPrefab || build == tentGhostPrefab))
+        {
+            ActivateHoldPrompt();
         }
 
         Ray placementRange = new Ray(builderSource.position, builderSource.forward);
@@ -303,11 +315,37 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
         return null;
     }
 
+    private void ActivateHoldPrompt()
+    {
+        //Debug.Log("Activate");
+        AdditionalButtonPrompt.Appear(firePromptIcon, "Hold to place");
+        promptActive = true;
+        firstFireOrTent = false;
+    }
+
+    private void OnboardingPromptCompleted()
+    {
+        //Debug.Log("OnboardingComplete");
+        AdditionalButtonPrompt.Disappear();
+        promptActive = false;
+        firstFireOrTent = false;
+    }
+
+    private void OnboardingPromptIncomplete()
+    {
+        //Debug.Log("OnboardingUncomplete");
+        AdditionalButtonPrompt.Disappear();
+        promptActive = false;
+        firstFireOrTent = true;
+    }
+
     // Update the current ghost object based on the provided ghost prefab (ghost: a pre-build, when you want to preview the build location).
     // Do no let the ghost object appear if the player has no more of that item to place.
     public void UpdateCurrentGhost(GameObject ghost, int currentQuantity = 1)
     {
         holdTimer = 0f; // Reset the hold timer whenever the ghost is updated
+        if (promptActive)
+            OnboardingPromptIncomplete();
 
         if (currentQuantity <= 0)
         {
@@ -322,6 +360,7 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
             if (currentGhost != null)
                 Destroy(currentGhost);
             OnGhostPresent?.Invoke(false);
+
             return;
         }
 
