@@ -17,7 +17,7 @@ MonoBehaviour:
   category: 3
   subCategory: Supplies
   ingredients:
-  - type: 1
+  - type: 0
     amount: 1
   itemRequirements: []
   sortingOrder: 0

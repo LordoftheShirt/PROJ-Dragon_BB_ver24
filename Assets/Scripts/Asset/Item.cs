@@ -14,8 +14,19 @@ public class Item : ScriptableObject
     public string Name => itemName;
     public string Description => description;
 
-    // Override this for a dynamic stack size (ex. one that can be upgraded with another item)
-    public virtual int MaxStackSize => maxStackSize;
+    public int MaxStackSize
+    {
+        get
+        {
+            if (!_currentMaxStackSize.HasValue)
+            {
+                _currentMaxStackSize = maxStackSize;
+            }
+
+            return _currentMaxStackSize.Value;
+        }
+    }
+    private int? _currentMaxStackSize;
     public bool UnlimitedStackSize => maxStackSize <= 0;
     public bool Consumable => consumable;
 
@@ -74,7 +85,7 @@ public class Item : ScriptableObject
 
     public void SetMaxStackSize(int newStackSize)
     {
-        maxStackSize = newStackSize;
+        _currentMaxStackSize = newStackSize;
     }
 
     #region GetItemComponent Methods

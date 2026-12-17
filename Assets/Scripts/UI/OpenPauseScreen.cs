@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,6 +27,9 @@ public class OpenPauseScreen : MonoBehaviour
         if (pauseScreen == null)
             return;
 
+        if (VideoManager.InCutscene)
+            return;
+
         if (CraftingUI.Instance.IsOpen)
             return;
 
@@ -38,13 +40,19 @@ public class OpenPauseScreen : MonoBehaviour
 
             currentTimeScale = Time.timeScale;
             Time.timeScale = 0;
+            SetFMODParameter(true);
         }
         else
         {
             pauseScreen.SetActive(false);
             InputMapManager.Instance.EnablePlayerMap();
             Time.timeScale = currentTimeScale;
+            SetFMODParameter(false);
         }
     }
 
+    private static void SetFMODParameter(bool paused)
+    {
+        FMODUnity.RuntimeManager.StudioSystem.setParameterByName("Paused", paused ? 1 : 0);
+    }
 }

@@ -7,6 +7,7 @@ public class PlayerCameraModifier : CinemachineComponentBase
 {
     private const float FULL_ROTATION_RADIANS = Mathf.PI * 2;
 
+    [SerializeField] private bool inMainMenu;
     [Header("Bobbing")]
     [SerializeField] private bool canDoBobbing = true;
     [SerializeField] private float bobbingIntensity;
@@ -94,11 +95,14 @@ public class PlayerCameraModifier : CinemachineComponentBase
         if (!Application.isPlaying)
             return;
 
-        // for binoculars
-        BinocularsFOV(ref curState, deltaTime);
+        if (!inMainMenu)
+        {
+            // for binoculars
+            BinocularsFOV(ref curState, deltaTime);
 
-        // for running
-        RunningFOV(ref curState, deltaTime, runFOVTransitionSpeed, runFOVIncrease);
+            // for running
+            RunningFOV(ref curState, deltaTime, runFOVTransitionSpeed, runFOVIncrease);
+        }
 
         // ADDED---------
 

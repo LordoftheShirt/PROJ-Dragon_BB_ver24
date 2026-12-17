@@ -183,7 +183,8 @@ public class PlayerUI : Singleton<PlayerUI>
     private void UpdateStationIconPosition()
     {
         //Is not obsolete
-        if (!directionIcon.active)
+        //but we should still be using activeSelf
+        if (!directionIcon.activeSelf)
             return;
 
         Vector3 stationPos = ReferenceManager.Instance.reserchStation.transform.position; 
@@ -222,7 +223,8 @@ public class PlayerUI : Singleton<PlayerUI>
     private void UpdateDistanceToStation()
     {
         //Is not obsolete
-        if (distanceMeter.active)
+        //but we should still be using activeSelf
+        if (distanceMeter.activeSelf)
             distanceMeter.GetComponent<TMP_Text>().text = CalculateDistanceToRecherchStation() + "00m";
     }
 

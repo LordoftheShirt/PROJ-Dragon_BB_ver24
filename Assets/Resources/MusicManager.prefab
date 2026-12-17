@@ -46,6 +46,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   songs:
   - Guid:
+      Data1: 1664712789
+      Data2: 1146783897
+      Data3: -2107350105
+      Data4: 992535116
+    Path: event:/Music/Music_MainMenu
+  - Guid:
       Data1: -2114303739
       Data2: 1230556605
       Data3: -1885428832
