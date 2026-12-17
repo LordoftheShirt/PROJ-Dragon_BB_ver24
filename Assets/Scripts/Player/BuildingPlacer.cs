@@ -238,6 +238,10 @@ public class BuildingPlacer : Singleton<BuildingPlacer>
                 holdTimer = 0f; // Reset timer if released early
             }
         }
+        else if (context.started)
+        {
+            Interactor.Instance.OnInteractPressed(context);
+        }
     }
 
     // unselects equipped item in hotbar upon right click

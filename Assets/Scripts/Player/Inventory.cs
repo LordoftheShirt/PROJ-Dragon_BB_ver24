@@ -17,6 +17,7 @@ public class Inventory : SingletonPersistent<Inventory>
     public static List<Blueprint> BlueprintsUnlocked => Instance._blueprintsUnlocked;
     [SerializeField] private List<SerializableItemAndAmount<Item>> startingItems = new();
     [SerializeField] private List<Blueprint> blueprintsLocked = new();
+    public static List<Blueprint> BlueprintsLocked => Instance.blueprintsLocked;
     private List<Blueprint> _blueprintsUnlocked = new();
 
     #region Resources
@@ -263,6 +264,9 @@ public class Inventory : SingletonPersistent<Inventory>
         Debug.Log($"Blueprint \"{blueprint.name}\" unlocked!");
 
         OnUnlockBlueprint?.Invoke(blueprint);
+
+        // adds +1 to the task log.
+        TaskEventBus.Publish(TaskEventType.AllBlueprints);
     }
 
     public static Action<Blueprint> OnLockBlueprint { get; set; }

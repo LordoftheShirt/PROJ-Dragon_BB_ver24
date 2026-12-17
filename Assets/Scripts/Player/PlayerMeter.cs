@@ -56,12 +56,12 @@ public class PlayerMeter : Singleton<PlayerMeter>
     public float LastFreezePercent => lastFreezeBarPercent;
     public float MidFreezePercent => midFreezeBarPercent;
     public float FirstFreezePercent => firstFreezeBarPercent;
-    public float DamagePercent => damageBarPercent;
+    //public float DamagePercent => damageBarPercent;
 
     [Header("Damage Vignette")]
     [SerializeField] private float damagePeakWeight = 1.0f;
-    [SerializeField] private float damageBarPercent = 0.25f;
-    [SerializeField] private float damageWeightRestValue = 0.8f;
+    //[SerializeField] private float damageBarPercent = 0.25f;
+    //[SerializeField] private float damageWeightRestValue = 0.8f;
     [SerializeField] private float maxDamageVignetteInterval = 0.2f;
 
 
@@ -208,10 +208,10 @@ public class PlayerMeter : Singleton<PlayerMeter>
             targetWeight = damagePeakWeight;
             maxDamageWeightTimer -= Time.fixedDeltaTime;
         } 
-        else if (currentHealth <= maxHealth * damageBarPercent)
+        /*else if (currentHealth <= maxHealth * damageBarPercent)
         {
             targetWeight = damageWeightRestValue;
-        } 
+        } */
         else
         {
             targetWeight = 0;

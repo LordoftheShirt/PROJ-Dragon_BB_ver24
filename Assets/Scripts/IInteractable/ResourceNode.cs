@@ -43,6 +43,10 @@ public class ResourceNode : MonoBehaviour, IInteractable
         if (resourceType == ResourceType.Tech)
             TaskEventBus.Publish(TaskEventType.FindElectronics);
 
+        if(resourceType == ResourceType.Wood)
+            TaskEventBus.Publish(TaskEventType.FindWood);
+
+
         if (resourceAmount <= 0)
         {
             //move to seperate function ---

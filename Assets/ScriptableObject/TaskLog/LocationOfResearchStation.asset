@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78bcf72f1f3e4234ab344bb97bdf7990, type: 3}
   m_Name: LocationOfResearchStation
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  Title: Find Research Station Location (WIP)
-  Description: Before we ask, "how is home?" we must first ask, "where is home?"
-  TargetAmount: 1
+  Title: Find Research Station Location
+  Description: Obtain Range Finder & Singal Reciever
+  TargetAmount: 2
   eventType: 9
   Icon: {fileID: 21300000, guid: db9c30b2c56544b4c86d4d630f159d51, type: 3}
