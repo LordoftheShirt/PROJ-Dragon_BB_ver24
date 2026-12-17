@@ -31,7 +31,7 @@ public class VignetteEffectTracker : MonoBehaviour
 
         if (healthThreshold != null)
         {
-            healthThreshold.gameObject.SetActive(true);
+            //healthThreshold.gameObject.SetActive(true);
 
         }
     }
@@ -41,13 +41,14 @@ public class VignetteEffectTracker : MonoBehaviour
     {
         if (previousMaxHealth != PlayerMeter.Instance.GetMaxHealth())
         {
+            /*
             if (healthBar != null)
             {
                 if (healthThreshold != null)
                 {
                     MoveThresholdIndicator(PlayerMeter.Instance.DamagePercent, healthBar, healthThreshold);
                 }
-            }
+            }*/
 
 
             if (coldBar != null)

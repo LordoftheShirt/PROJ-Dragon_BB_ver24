@@ -24,7 +24,7 @@ interface IInteractable
 
 [DefaultExecutionOrder(1)]
 // A raycast you place on the camera; it looks for IInteractable objects.
-public class Interactor : MonoBehaviour
+public class Interactor : Singleton<Interactor>
 {
     [Header("Essential")]
     [SerializeField] private float interactRange = 5f;
@@ -47,8 +47,9 @@ public class Interactor : MonoBehaviour
 
     private bool buildMode = false;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         interactAction = InputSystem.actions["Interact"];
     }
 
@@ -189,7 +190,7 @@ public class Interactor : MonoBehaviour
     }
 
     // inputmanager later?
-    private void OnInteractPressed(InputAction.CallbackContext context)
+    public void OnInteractPressed(InputAction.CallbackContext context)
     {
         //Debug.Log("Interact Pressed");
 

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78bcf72f1f3e4234ab344bb97bdf7990, type: 3}
   m_Name: CraftChargerShield
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
-  Title: Craft Charger Shield
-  Description: The Forcefield of Weather Containment shall restrain you no longer.
+  Title: Craft Charger Suit
+  Description: 'Will be able to phase through the forcefield. '
   TargetAmount: 1
   eventType: 10
-  Icon: {fileID: 21300000, guid: 201994c2bddb426489cc4b3f79572205, type: 3}
+  Icon: {fileID: 21300000, guid: 8a7c12df1bcc732449aacc5b76550bff, type: 3}

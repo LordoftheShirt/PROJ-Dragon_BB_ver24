@@ -10,12 +10,17 @@ public enum TaskEventType
     CraftedFirstSpeedAndResistance = 3,
     CraftedCampfire = 4,
     FindPOI = 5,
-    ExplorePastForest = 6,
+    AllBlueprints = 6,
     FindElectronics = 7,
     FindCrystals = 8,
-    UnlockStationLocation = 9,
+    CraftRangeFinderAndSignalReciever = 9,
     CraftedChargerShield = 10,
     Escape = 11,
+    CraftFlag = 12,
+    CraftResourceScanner = 13,
+    CraftCompass = 14,
+    FindWood = 15,
+
 }
 
 

@@ -36,7 +36,11 @@ public class TaskLogManager : Singleton<TaskLogManager>
     [SerializeField] private Item firstSpeedUpgrade;
     [SerializeField] private Item chargerShield;
     [SerializeField] private Item campfire;
+    [SerializeField] private Item flag;
     [SerializeField] private Item signalReciever;
+    [SerializeField] private Item rangeFinder;
+    [SerializeField] private Item compass;
+    [SerializeField] private Item resourceScanner;
 
     private InputAction openLogAction;
 
@@ -50,9 +54,11 @@ public class TaskLogManager : Singleton<TaskLogManager>
 
         SpawnAllTasks();
         TaskLogCanvas.alpha = 0;
+    }
 
-        TaskEventBus.Publish(TaskEventType.ExplorePastForest);
-        TaskEventBus.Publish(TaskEventType.UnlockStationLocation);
+    void Start()
+    {
+        //Debug.Log("Locked bps: " + Inventory.BlueprintsLocked.Count);
 
     }
 
@@ -78,7 +84,7 @@ public class TaskLogManager : Singleton<TaskLogManager>
         if(ClearSecondPage)
         {
             ClearSecondPage = false;
-            TaskEventBus.Publish(TaskEventType.ExplorePastForest);
+            //TaskEventBus.Publish(TaskEventType.ExplorePastForest);
             TaskEventBus.Publish(TaskEventType.FindPOI);
             TaskEventBus.Publish(TaskEventType.CraftedCampfire);
             TaskEventBus.Publish(TaskEventType.FindElectronics);
@@ -220,10 +226,11 @@ public class TaskLogManager : Singleton<TaskLogManager>
             TaskEventBus.Publish(TaskEventType.CraftedCampfire);
         }
 
-        if (item == chargerShield && change > 0)
-        {
-            TaskEventBus.Publish(TaskEventType.CraftedChargerShield);
-        }
+        if (item == flag && change > 0)
+            TaskEventBus.Publish(TaskEventType.CraftFlag);
+
+        if (item == compass && change > 0)
+            TaskEventBus.Publish(TaskEventType.CraftCompass);
 
         if (item == firstColdResistUpgrade && change > 0)
         {
@@ -234,10 +241,21 @@ public class TaskLogManager : Singleton<TaskLogManager>
             TaskEventBus.Publish(TaskEventType.CraftedFirstSpeedAndResistance);
         }
 
+        if (item == chargerShield && change > 0)
+        {
+            TaskEventBus.Publish(TaskEventType.CraftedChargerShield);
+        }
+
         if (item == signalReciever && change > 0)
         {
-            TaskEventBus.Publish(TaskEventType.UnlockStationLocation);
+            TaskEventBus.Publish(TaskEventType.CraftRangeFinderAndSignalReciever);
         }
+        else if (item == signalReciever && change > 0)
+            TaskEventBus.Publish(TaskEventType.CraftRangeFinderAndSignalReciever);
+
+        if (item == resourceScanner && change > 0)
+            TaskEventBus.Publish(TaskEventType.CraftResourceScanner);
+
     }
 
     private void OnOpenLogPressed(InputAction.CallbackContext obj)

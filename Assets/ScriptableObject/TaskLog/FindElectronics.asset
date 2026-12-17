@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FindElectronics
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Find Electronics
-  Description: Has the map been upgraded enough to see them?
+  Description: Beep Boop
   TargetAmount: 3
   eventType: 7
   Icon: {fileID: 21300000, guid: c070d86158a52b14fa23c55ceb63e0d3, type: 3}

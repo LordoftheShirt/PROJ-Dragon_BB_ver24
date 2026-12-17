@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FindPOI
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Find your first Point Of Interest
-  Description: ...Maybe you might learn something?
+  Description: Question mark on the map
   TargetAmount: 1
   eventType: 5
   Icon: {fileID: -6610134143990274575, guid: bffb3e0a49bb55745a091a5a53258260, type: 3}
