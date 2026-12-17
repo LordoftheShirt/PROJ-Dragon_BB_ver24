@@ -62,6 +62,7 @@ public class MusicManager : SingletonPersistent<MusicManager>
 
     private void OnBiomeChanged(Biome biome)
     {
+        if (biome == null) return;
         _studioSystem.setParameterByName("MusicStyle", biome.musicStyle);
     }
 

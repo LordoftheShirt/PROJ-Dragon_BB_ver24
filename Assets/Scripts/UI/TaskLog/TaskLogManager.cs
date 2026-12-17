@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -42,6 +43,10 @@ public class TaskLogManager : Singleton<TaskLogManager>
     [SerializeField] private Item rangeFinder;
     [SerializeField] private Item compass;
     [SerializeField] private Item resourceScanner;
+
+    [Header("SFX")]
+    [SerializeField] private EventReference openSfx;
+    [SerializeField] private EventReference closeSfx;
 
     private InputAction openLogAction;
 
@@ -271,14 +276,19 @@ public class TaskLogManager : Singleton<TaskLogManager>
         {
             o.gameObject.SetActive(false);
         }
-
         if (TaskLogCanvas.alpha == 1)
         {
+
+            RuntimeManager.PlayOneShot(closeSfx);
+
             TaskLogCanvas.alpha = 0;
 
         }
         else
         {
+
+            RuntimeManager.PlayOneShot(openSfx);
+
             TaskLogCanvas.alpha = 1;
             foreach (TaskBoxUI box in spawnedBoxes)
             {

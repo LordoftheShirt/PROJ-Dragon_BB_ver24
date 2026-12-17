@@ -1,4 +1,6 @@
 using DG.Tweening;
+using FMODUnity;
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -81,6 +83,8 @@ public class CraftingUIDropdown : MonoBehaviour
 
     [Header("Selectable")]
     [SerializeField] private Selectable selectable;
+    [SerializeField] private EventReference collapseSfx;
+    [SerializeField] private EventReference expandSfx;
 
     public CraftingUI CraftingUI
     {
@@ -186,6 +190,15 @@ public class CraftingUIDropdown : MonoBehaviour
         else
         {
             button.DOColor(buttonColor, 0.1f).SetUpdate(true);
+
+            if (enable)
+            {
+                RuntimeManager.PlayOneShot(expandSfx);
+            }
+            else
+            {
+                RuntimeManager.PlayOneShot(collapseSfx);
+            }
         }
 
         Rect.DOKill();

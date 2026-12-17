@@ -2741,7 +2741,6 @@ MonoBehaviour:
   warmthIcon: {fileID: 6185615139552779280}
   stormTimeIcon: {fileID: 2655103884735280010}
   stormTimeIconClockHand: {fileID: 1751396378545313499}
-  stormTimerIconClockHandRotation: 50
   stormTimeText: {fileID: 279751012471627578}
   stormTimeGradient:
     serializedVersion: 2
@@ -2783,6 +2782,13 @@ MonoBehaviour:
   directionIcon: {fileID: 0}
   directionIconImage: {fileID: 0}
   dayCounter: {fileID: 8601889261024514045}
+  tickingSfx:
+    Guid:
+      Data1: -973911830
+      Data2: 1235948032
+      Data3: -301766487
+      Data4: -904573239
+    Path: event:/SFX/UI/SFX_Timer
 --- !u!1 &3367194602917002531
 GameObject:
   m_ObjectHideFlags: 0

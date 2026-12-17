@@ -1,4 +1,5 @@
 using DG.Tweening;
+using FMODUnity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -60,6 +61,8 @@ public class CraftingUI : Singleton<CraftingUI>
 
     [Space]
     [SerializeField] private InputActionReference closeInput;
+    [SerializeField] private EventReference openSfx;
+    [SerializeField] private EventReference closeSfx;
 
     private BlueprintCategory[] _allCategories;
     private BlueprintCategory _currentCategory;
@@ -220,9 +223,10 @@ public class CraftingUI : Singleton<CraftingUI>
             foreach (var blueprint in pair.Value)
             {
                 blueprint.SetSelectedVisuals(false, true);
+                blueprint.gameObject.SetActive(enable);
+
                 blueprint.UpdateState();
                 blueprint.UpdateStateVisuals();
-                blueprint.gameObject.SetActive(enable);
             }
         }
 
@@ -298,6 +302,8 @@ public class CraftingUI : Singleton<CraftingUI>
     {
         if (_isOpen) return;
         _isOpen = true;
+
+        RuntimeManager.PlayOneShot(openSfx);
 
         EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
 
@@ -392,6 +398,8 @@ public class CraftingUI : Singleton<CraftingUI>
     {
         if (!_isOpen) return;
         _isOpen = false;
+
+        RuntimeManager.PlayOneShot(closeSfx);
 
         Time.timeScale = 1;
 

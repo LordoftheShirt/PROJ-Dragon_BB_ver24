@@ -53,6 +53,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a3647fd7d81b524199e2d321344a6a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReferenceManager
+  gameManager: {fileID: 5046293295825093072}
   mapManager: {fileID: 3058454260273352574}
   mapBiomeMaterial: {fileID: 2100000, guid: cea18979e92f5614c86bd1b7d3d8dd16, type: 2}
   dayNightManager: {fileID: 8243468339349818222}
@@ -62,10 +63,9 @@ MonoBehaviour:
   loadingScreen: {fileID: 5479802173748843849}
   player: {fileID: 0}
   playerMeter: {fileID: 0}
+  playerCameraModifier: {fileID: 0}
   playerCameraRoot: {fileID: 0}
   sleepAnimation: {fileID: 2950628499594339011}
-  gameManager: {fileID: 5046293295825093072}
-  cabbin: {fileID: 0}
   resourceClusterPrefab: {fileID: 1282608504125897185, guid: 40b62df958b81d444a0468e31be2b6a8, type: 3}
   resourceNodePrefabs:
   - {fileID: 6208488965665334647, guid: 50b51d3962eb41a49a44069ba1048d72, type: 3}
@@ -74,10 +74,13 @@ MonoBehaviour:
   - {fileID: 6208488965665334647, guid: b38ca8858a052214488b519f32dfde81, type: 3}
   - {fileID: 6208488965665334647, guid: ce682c1fb91a9b843a82e59e0fa1bdba, type: 3}
   - {fileID: 6208488965665334647, guid: 32fb48331057d91438052292bf048366, type: 3}
-  objectPooler: {fileID: 7194577918556128530}
   decorationPrefabs:
   - {fileID: 8907059878829624906, guid: f18b8d95c793ba241a0e20a3299926ff, type: 3}
   - {fileID: 1055412442946892537, guid: 3ea1a47eaae8a8b46b64a997b44a4153, type: 3}
+  items: []
+  objectPooler: {fileID: 7194577918556128530}
+  cabbin: {fileID: 0}
+  reserchStation: {fileID: 0}
 --- !u!114 &8243468339349818222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,10 +164,25 @@ MonoBehaviour:
   - {fileID: 8927763020995527257, guid: e5e80d7e9e702764990c4e79af8c7c84, type: 3}
   - {fileID: 8927763020995527257, guid: b5dc5471b6fec2046845a412e3227169, type: 3}
   - {fileID: 8927763020995527257, guid: 94911b07f0e0692429a930d249fd509e, type: 3}
+  blueprints: []
+  blueprintSprites: []
   biomeReselutionRatio: 250
   mapItem: {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
-  mapPrompt: {fileID: 0}
   resourceTypesToShow: 000000000100000002000000
+  openSfx:
+    Guid:
+      Data1: -210153098
+      Data2: 1298300897
+      Data3: -919955284
+      Data4: -1912054849
+    Path: event:/SFX/UI/SFX_TaskLogOpen
+  closeSfx:
+    Guid:
+      Data1: -1162544159
+      Data2: 1269198778
+      Data3: 1809438122
+      Data4: 707018143
+    Path: event:/SFX/UI/SFX_TaskLogClose
 --- !u!114 &5046293295825093072
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -51,3 +51,10 @@ MonoBehaviour:
       Data3: 542383766
       Data4: -703544745
     Path: event:/SFX/UI/SFX_Click
+  selectSFX:
+    Guid:
+      Data1: 1632539892
+      Data2: 1146083648
+      Data3: -386587749
+      Data4: -1154792393
+    Path: event:/SFX/UI/SFX_Select

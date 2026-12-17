@@ -69,3 +69,11 @@ MonoBehaviour:
         Data3: -411843422
         Data4: -627998235
       Path: event:/Music/Music_Expedition2
+  - Name: Expedition3
+    Event:
+      Guid:
+        Data1: 637334763
+        Data2: 1234149966
+        Data3: -1091545975
+        Data4: -1615614699
+      Path: event:/Music/Music_Expedition3
