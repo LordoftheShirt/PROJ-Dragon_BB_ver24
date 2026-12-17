@@ -13,17 +13,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4702925393065980420, guid: f4466c178038f12449e6dcf7a82f7cb3, type: 3}
     - target: {fileID: 1667043636182911364, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
+      propertyPath: m_Height
+      value: 10.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1667043636182911364, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
       propertyPath: m_Center.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1667043636182911364, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
       propertyPath: m_Center.y
-      value: 0
+      value: 2.6
       objectReference: {fileID: 0}
     - target: {fileID: 1667043636182911364, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
       propertyPath: m_Center.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4694418284608703052, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4702925393065980420, guid: f4466c178038f12449e6dcf7a82f7cb3, type: 3}
     - target: {fileID: 5660879316456488017, guid: 816c3b3be5aa7d84d81f9c12c2964dfc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

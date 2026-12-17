@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 120857654532357420}
   - component: {fileID: 2146453267370301568}
   - component: {fileID: 4262766448851261716}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7402833993566095660}
   - component: {fileID: 302095397060066494}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: ColliderContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -165,10 +165,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForceFieldFadeIn
   targetRenderer: {fileID: 5491414211665943031}
-  closeOpacity: 1
-  farOpacity: 0
   appearDistance: 20
-  minDistance: 2
+  distancePromptIcon: {fileID: 0}
+  promptCurrentlyActive: 0
+  chargerSuitObtained: 0
 --- !u!1 &3482147534960529791
 GameObject:
   m_ObjectHideFlags: 0
@@ -181,7 +181,7 @@ GameObject:
   - component: {fileID: 4876635818685490067}
   - component: {fileID: 8819889250042322621}
   - component: {fileID: 2474775715195513285}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293,7 +293,7 @@ GameObject:
   - component: {fileID: 8848386790164586514}
   - component: {fileID: 6033900513907457279}
   - component: {fileID: 4695086555623862303}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -405,7 +405,7 @@ GameObject:
   - component: {fileID: 3770718876986235779}
   - component: {fileID: 8946381277579541869}
   - component: {fileID: 3265558472217206218}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -550,7 +550,7 @@ GameObject:
   - component: {fileID: 3502359478440021030}
   - component: {fileID: 3049280297194832183}
   - component: {fileID: 2419314194368400281}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -662,7 +662,7 @@ GameObject:
   - component: {fileID: 6743471909031813151}
   - component: {fileID: 4486249235037946031}
   - component: {fileID: 996740861421212021}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -774,7 +774,7 @@ GameObject:
   - component: {fileID: 6045599615660618601}
   - component: {fileID: 2217779992162317603}
   - component: {fileID: 8038033543515724104}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -886,7 +886,7 @@ GameObject:
   - component: {fileID: 8522840724807231789}
   - component: {fileID: 9171030082667250028}
   - component: {fileID: 5978132958520267890}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: c7
   m_TagString: Untagged
   m_Icon: {fileID: 0}

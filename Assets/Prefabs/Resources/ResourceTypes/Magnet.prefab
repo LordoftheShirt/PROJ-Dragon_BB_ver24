@@ -89,6 +89,7 @@ GameObject:
   - component: {fileID: 6208488965665334647}
   - component: {fileID: -4748577932034810107}
   - component: {fileID: 367975124756601467}
+  - component: {fileID: 3713379674935126016}
   m_Layer: 0
   m_Name: Magnet
   m_TagString: Untagged
@@ -132,8 +133,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.6055669, z: 1}
-  m_Center: {x: 0, y: 0.8027834, z: 0}
+  m_Size: {x: 0.3933236, y: 1.6055669, z: 0.7285522}
+  m_Center: {x: -0.018370382, y: 0.8027834, z: 0.28433353}
 --- !u!114 &6208488965665334647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,6 +150,27 @@ MonoBehaviour:
   resourceMin: 1
   resourceMax: 2
   maxResourceAmountPerCluster: 3
+  collectSfx:
+    Guid:
+      Data1: 265125679
+      Data2: 1290442398
+      Data3: -449044039
+      Data4: -1714647530
+    Path: event:/SFX/Resources/SFX_CollectPop
+  collectNonDestroySfx:
+    Guid:
+      Data1: -739305487
+      Data2: 1110981185
+      Data3: 99109537
+      Data4: 667876925
+    Path: event:/SFX/Resources/Magnet/SFX_CollectMagnet
+  collectDestroySfx:
+    Guid:
+      Data1: -805120720
+      Data2: 1301709136
+      Data3: -402018688
+      Data4: 2112466694
+    Path: event:/SFX/Resources/Magnet/SFX_CollectMagnetDestroy
 --- !u!114 &-4748577932034810107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,6 +202,27 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!65 &3713379674935126016
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8689415650351826161}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0843849, y: 0.52370685, z: 1.735292}
+  m_Center: {x: -0.04219246, y: 0.23814657, z: -0.1703422}
 --- !u!1001 &768581396904784833
 PrefabInstance:
   m_ObjectHideFlags: 0

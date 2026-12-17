@@ -241,8 +241,6 @@ MonoBehaviour:
   firstFreezeBarPercent: 0.55
   firstFreezeFreezeBarWeight: 0.55
   damagePeakWeight: 1
-  damageBarPercent: 0.25
-  damageWeightRestValue: 0.8
   maxDamageVignetteInterval: 0.25
   heatBuildupSpeed: 2.5
   heatDecaySpeed: 0.8
@@ -266,25 +264,25 @@ MonoBehaviour:
     Path: 
   freezingLittleSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -2095928945
+      Data2: 1131220247
+      Data3: -1643337543
+      Data4: -1050418758
+    Path: event:/SFX/SFX_Freeze
   freezingSomeSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -2095928945
+      Data2: 1131220247
+      Data3: -1643337543
+      Data4: -1050418758
+    Path: event:/SFX/SFX_Freeze
   freezingCriticalSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1015459934
+      Data2: 1328237515
+      Data3: 3011004
+      Data4: 617772293
+    Path: event:/SFX/SFX_FreezeCritical
   minFloorNormalY: 0.9
 --- !u!143 &8616685848737228382
 CharacterController:
@@ -329,6 +327,7 @@ MonoBehaviour:
   flagPrefab: {fileID: 1143922573743967422, guid: a2c4809533aee094a93ac1e2763f39ed, type: 3}
   fireKitGhostPrefab: {fileID: 2120276930775436328, guid: 105e0c7074071db40b5a54c9b19441df, type: 3}
   fireKitPrefab: {fileID: 2120276930775436328, guid: c27fda38277a0ea478e6d52eb82ea29c, type: 3}
+  firePromptIcon: {fileID: 0}
   tentGhostPrefab: {fileID: 8845116247779368566, guid: bcb204d9bd8310f47be558f330ea6167, type: 3}
   tentPrefab: {fileID: 8845116247779368566, guid: b5a1f753ab063dc448ee4b0edc835170, type: 3}
   placedExplosion: {fileID: 4006051852673508161, guid: f42ac1c73bb8d5047920ff52ab922c91, type: 3}
