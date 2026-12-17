@@ -83,6 +83,14 @@ public class ResourceHandler : MonoBehaviour
         //go through the biome origin points
         foreach (Vector2Int pos in terrainInfo.PointPositions)
         {
+
+            //skip placing resources on outer edge
+            float dist = Vector2.Distance(pos, new Vector2(ReferenceManager.Instance.terrainManager.TerrainInfo.CenterPoint, ReferenceManager.Instance.terrainManager.TerrainInfo.CenterPoint));
+            if (dist > 620)
+            {
+                //Debug.Log($"dist  {dist}");
+                continue;
+            }
             //create an array with the resource types that should be spawned at the current point
             int amountOfResourceClustersToSpawn = UnityEngine.Random.Range(1, 3);
             ResourceType[] resourcesToSpawn = new ResourceType[amountOfResourceClustersToSpawn];
