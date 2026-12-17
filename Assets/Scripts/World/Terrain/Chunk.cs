@@ -81,7 +81,7 @@ public class Chunk : MonoBehaviour
         //PlaceTrees();
         //PlaceGrass();
         PlaceTreesFromPool();
-        PlaceGrassFromPool();
+        //PlaceGrassFromPool();
         //PlaceCrystals();
         PlaceCrystalsFromPool();
     }

@@ -1068,19 +1068,7 @@ PrefabInstance:
     - {fileID: 5888146127201525643, guid: 67b41601fc463e74980590e4dffbac3a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7396622418518431438, guid: 67b41601fc463e74980590e4dffbac3a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 6331673503341241128, guid: 67b41601fc463e74980590e4dffbac3a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 5413398293320237273, guid: 67b41601fc463e74980590e4dffbac3a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 1743807069100517929, guid: 67b41601fc463e74980590e4dffbac3a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67b41601fc463e74980590e4dffbac3a, type: 3}
 --- !u!1 &976564111 stripped
 GameObject:
@@ -2632,9 +2620,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 976564111}
     - target: {fileID: 5602739933421137385, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+      propertyPath: chunkCount
+      value: 29
+      objectReference: {fileID: 0}
+    - target: {fileID: 5602739933421137385, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
       propertyPath: researchStation
       value: 
       objectReference: {fileID: 571453708}
+    - target: {fileID: 5602739933421137385, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+      propertyPath: researchStationSpawningMaxRadius
+      value: 670
+      objectReference: {fileID: 0}
+    - target: {fileID: 5602739933421137385, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
+      propertyPath: researchStationSpawningMinRadius
+      value: 660
+      objectReference: {fileID: 0}
     - target: {fileID: 7225584060626317518, guid: 9256c810aa05b3040b6ba08c8ea2644b, type: 3}
       propertyPath: 'lockedBlueprints.Array.data[0]'
       value: 

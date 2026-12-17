@@ -53,6 +53,8 @@ public class PlayerUI : Singleton<PlayerUI>
 
     [Space]
     [SerializeField] private Image stormTimeIcon;
+    [SerializeField] private Image stormTimeIconClockHand;
+    //[SerializeField] private float stormTimerIconClockHandRotation;
     [SerializeField] private TMP_Text stormTimeText;
     private string _stormTimeFormat;
     [SerializeField] private Gradient stormTimeGradient;
@@ -313,6 +315,24 @@ public class PlayerUI : Singleton<PlayerUI>
         Color color = stormTimeGradient.Evaluate(1 - (time / _dayNightManager.DayDuration));
         stormTimeText.color = color;
         stormTimeIcon.color = color;
+        stormTimeIconClockHand.color = color;
+
+        if (time <= 0)
+        {
+            stormTimeIconClockHand.transform.localRotation = Quaternion.identity;
+        }
+        else
+        {
+            stormTimeIconClockHand.transform.localRotation = Quaternion.Euler(0, 0, time / _dayNightManager.DayDuration * 360f);
+
+            /* Realized what I was doing here doesn't really make any sense
+            float mod = _dayNightManager.DayDuration / stormTimerIconClockHandRotation;
+            stormTimeIconClockHand.transform.localRotation = Quaternion.Euler(0, 0, ((time % mod) / mod) * 360f);
+            */
+        }
+
+        // This probably shouldn't be here tbh
+        FMODUnity.RuntimeManager.StudioSystem.setParameterByName("IsNight", time <= 0 ? 1 : 0);
 
         if (time <= 0 && !_stormTimerOutOfTime)
         {
@@ -325,6 +345,7 @@ public class PlayerUI : Singleton<PlayerUI>
 
             stormTimeText.gameObject.SetActive(true);
             stormTimeIcon.gameObject.SetActive(true);
+            stormTimeIconClockHand.gameObject.SetActive(true);
 
             if (_stormTimerOutOfTimeAnim != null) StopCoroutine(_stormTimerOutOfTimeAnim);
         }
@@ -336,6 +357,7 @@ public class PlayerUI : Singleton<PlayerUI>
         {
             stormTimeText.gameObject.SetActive(enable);
             stormTimeIcon.gameObject.SetActive(enable);
+            stormTimeIconClockHand.gameObject.SetActive(enable);
         }
 
         WaitForSeconds sec1 = new WaitForSeconds(0.5f);

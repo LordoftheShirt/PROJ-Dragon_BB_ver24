@@ -1563,6 +1563,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI_EventSystem
       objectReference: {fileID: 0}
+    - target: {fileID: 5148107578835001787, guid: f0271df749728104eac22c3d897fd8ce, type: 3}
+      propertyPath: m_FirstSelected
+      value: 
+      objectReference: {fileID: 2009333044}
     - target: {fileID: 8063073397250431797, guid: f0271df749728104eac22c3d897fd8ce, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -2786,6 +2790,7 @@ GameObject:
   - component: {fileID: 522976120}
   - component: {fileID: 522976119}
   - component: {fileID: 522976118}
+  - component: {fileID: 522976121}
   m_Layer: 5
   m_Name: Quit Button
   m_TagString: Untagged
@@ -2810,8 +2815,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 475, y: -282.69522}
-  m_SizeDelta: {x: 634.282, y: 64}
+  m_AnchoredPosition: {x: 283.96112, y: -282.69522}
+  m_SizeDelta: {x: 252.2042, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &522976118
 MonoBehaviour:
@@ -2826,9 +2831,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
+    m_SelectOnUp: {fileID: 2009333046}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
@@ -2907,6 +2912,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522976116}
   m_CullTransparentMesh: 1
+--- !u!114 &522976121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522976116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1001 &533422500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11192,6 +11209,7 @@ GameObject:
   - component: {fileID: 2009333048}
   - component: {fileID: 2009333047}
   - component: {fileID: 2009333046}
+  - component: {fileID: 2009333049}
   m_Layer: 5
   m_Name: Start Button
   m_TagString: Untagged
@@ -11234,10 +11252,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnDown: {fileID: 522976118}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -11315,6 +11333,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2009333044}
   m_CullTransparentMesh: 1
+--- !u!114 &2009333049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009333044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e6fb89d6af9b964ba5e9c8314939908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectOnMouse
 --- !u!1001 &2009724716
 PrefabInstance:
   m_ObjectHideFlags: 0

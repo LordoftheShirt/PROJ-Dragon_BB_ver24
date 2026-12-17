@@ -34,6 +34,7 @@ public class CraftingUI : Singleton<CraftingUI>
 
     private static readonly BlueprintComparer _blueprintComparer = new();
 
+    [SerializeField] private List<Blueprint> blacklist;
     [SerializeField] private GameObject mainPanel;
     
     [Space]
@@ -142,6 +143,7 @@ public class CraftingUI : Singleton<CraftingUI>
         foreach (Blueprint blueprint in blueprints)
         {
             if (blueprint == null) continue;
+            if (blacklist.Contains(blueprint)) continue;
 
             BlueprintCategory category = blueprint.Category;
             string subCategory = blueprint.SubCategory;

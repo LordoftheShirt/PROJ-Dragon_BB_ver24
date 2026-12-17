@@ -14,7 +14,7 @@ public class OpenCrafting : MonoBehaviour, IInteractable
     public void Interact()
     {
         hasInteracted = true;
-        gameObject.GetComponent<SquashAndStretch>().Animate();
+        //gameObject.GetComponent<SquashAndStretch>().Animate();
         InputMapManager.Instance.DisablePlayerMap();
 
         // Open crafting Menu here.

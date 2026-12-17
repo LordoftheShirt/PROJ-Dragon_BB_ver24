@@ -21,8 +21,9 @@ MonoBehaviour:
     amount: 8
   - type: 2
     amount: 3
-  - type: 3
-    amount: 8
+  - type: 0
+    amount: 5
   itemRequirements:
   - {fileID: 11400000, guid: 07b95e624a31f6249b5fc4e691f952bd, type: 2}
   sortingOrder: 5
+  playOnUnlock: {fileID: 0}
