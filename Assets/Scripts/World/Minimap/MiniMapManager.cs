@@ -144,6 +144,8 @@ public class MiniMapManager : MonoBehaviour
 
         foreach (GameObject mapObject in mapObjects)
         {
+            if (!mapObject)
+                continue;
             Vector3 mapObjectPosition = new Vector3(CalculateObjectCordinate(playerMap.position.x, cabbin.position.x, mapObject.transform.position.x), playerMap.position.y + 0.02f, CalculateObjectCordinate(playerMap.position.z, cabbin.position.z, mapObject.transform.position.z));
 
             ResourceNode node = mapObject.GetComponent<ResourceNode>();
