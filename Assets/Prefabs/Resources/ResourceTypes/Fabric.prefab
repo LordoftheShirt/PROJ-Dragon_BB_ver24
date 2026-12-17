@@ -92,7 +92,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.5, z: 1}
+  m_Size: {x: 1, y: 0.35, z: 1}
   m_Center: {x: 0, y: 0.2, z: 0}
 --- !u!114 &6208488965665334647
 MonoBehaviour:
@@ -109,6 +109,27 @@ MonoBehaviour:
   resourceMin: 1
   resourceMax: 3
   maxResourceAmountPerCluster: 5
+  collectSfx:
+    Guid:
+      Data1: 265125679
+      Data2: 1290442398
+      Data3: -449044039
+      Data4: -1714647530
+    Path: event:/SFX/Resources/SFX_CollectPop
+  collectNonDestroySfx:
+    Guid:
+      Data1: -67683177
+      Data2: 1280321057
+      Data3: -1809541247
+      Data4: -1333041479
+    Path: event:/SFX/Resources/Fabric/SFX_CollectFabric
+  collectDestroySfx:
+    Guid:
+      Data1: 277292573
+      Data2: 1108659873
+      Data3: -109999178
+      Data4: -1713740499
+    Path: event:/SFX/Resources/Fabric/SFX_CollectFabricDestroy
 --- !u!114 &-4748577932034810107
 MonoBehaviour:
   m_ObjectHideFlags: 0

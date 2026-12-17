@@ -56,8 +56,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 1.8, z: 1.5}
-  m_Center: {x: 0.2, y: 0.5, z: 0}
+  m_Size: {x: 2.381282, y: 1.8, z: 2.3177955}
+  m_Center: {x: 0.2500881, y: 0.5, z: -0.08057773}
 --- !u!114 &6208488965665334647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73,6 +73,27 @@ MonoBehaviour:
   resourceMin: 1
   resourceMax: 3
   maxResourceAmountPerCluster: 7
+  collectSfx:
+    Guid:
+      Data1: 265125679
+      Data2: 1290442398
+      Data3: -449044039
+      Data4: -1714647530
+    Path: event:/SFX/Resources/SFX_CollectPop
+  collectNonDestroySfx:
+    Guid:
+      Data1: -289330317
+      Data2: 1080260326
+      Data3: 708997002
+      Data4: 1151962690
+    Path: event:/SFX/Resources/Wood/SFX_CollectWood
+  collectDestroySfx:
+    Guid:
+      Data1: -1725913135
+      Data2: 1266060520
+      Data3: 1718410910
+      Data4: 574151413
+    Path: event:/SFX/Resources/Wood/SFX_CollectWoodDestroy
 --- !u!114 &-4748577932034810107
 MonoBehaviour:
   m_ObjectHideFlags: 0

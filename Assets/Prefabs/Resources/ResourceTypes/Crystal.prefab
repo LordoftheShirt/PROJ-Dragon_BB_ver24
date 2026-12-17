@@ -73,6 +73,27 @@ MonoBehaviour:
   resourceMin: 1
   resourceMax: 1
   maxResourceAmountPerCluster: 2
+  collectSfx:
+    Guid:
+      Data1: 265125679
+      Data2: 1290442398
+      Data3: -449044039
+      Data4: -1714647530
+    Path: event:/SFX/Resources/SFX_CollectPop
+  collectNonDestroySfx:
+    Guid:
+      Data1: 743494049
+      Data2: 1145614283
+      Data3: 983536777
+      Data4: 687772736
+    Path: event:/SFX/Resources/Crystal/SFX_CollectCrystal
+  collectDestroySfx:
+    Guid:
+      Data1: -190675117
+      Data2: 1080834911
+      Data3: 1297977778
+      Data4: -1277774831
+    Path: event:/SFX/Resources/Crystal/SFX_CollectCrystalDestroy
 --- !u!114 &-4748577932034810107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,8 +200,47 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6794069daffa4ce42b33652f27865a6f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8137451026384113918}
   m_SourcePrefab: {fileID: 100100000, guid: 6794069daffa4ce42b33652f27865a6f, type: 3}
+--- !u!1 &399162929154490755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6794069daffa4ce42b33652f27865a6f, type: 3}
+  m_PrefabInstance: {fileID: 669757888739097810}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8137451026384113918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399162929154490755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -994778725
+      Data2: 1151903333
+      Data3: -1660163967
+      Data4: 1268795667
+    Path: event:/Ambience/Ambience_Crystal
+  Event: 
+  EventPlayTrigger: 11
+  EventStopTrigger: 12
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!4 &1063355550163688249 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6794069daffa4ce42b33652f27865a6f, type: 3}

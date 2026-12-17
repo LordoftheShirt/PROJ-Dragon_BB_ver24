@@ -1,6 +1,5 @@
 //using Mono.Cecil;
-using System;
-using Unity.VisualScripting;
+using FMODUnity;
 using UnityEngine;
 
 public class ResourceNode : MonoBehaviour, IInteractable
@@ -9,7 +8,13 @@ public class ResourceNode : MonoBehaviour, IInteractable
     [SerializeField] private int resourceMax = 5;
     [SerializeField] private int maxResourceAmountPerCluster = 10;
 
+    [Space]
+    [SerializeField] private EventReference collectSfx;
+    [SerializeField] private EventReference collectNonDestroySfx;
+    [SerializeField] private EventReference collectDestroySfx;
+
     private int resourceAmount = 100;
+    private int resourceMaxAmount;
     private ResourceType resourceType;
 
     private void Awake()
@@ -21,6 +26,7 @@ public class ResourceNode : MonoBehaviour, IInteractable
     {
         resourceType = newResourceType;
         resourceAmount = newResourceAmount;
+        resourceMaxAmount = resourceAmount;
     }
 
     public int CollectResource(int amount)
@@ -34,6 +40,7 @@ public class ResourceNode : MonoBehaviour, IInteractable
     public virtual void Interact()
     {
         Debug.Log("Interacted with resource!");
+        float pitch = 1 - (resourceAmount / resourceMaxAmount);
         //kan ändra ettan till en stat på spelaren
         Inventory.Instance.AddResource(resourceType, CollectResource(1));
 
@@ -46,9 +53,12 @@ public class ResourceNode : MonoBehaviour, IInteractable
         if(resourceType == ResourceType.Wood)
             TaskEventBus.Publish(TaskEventType.FindWood);
 
+        RuntimeManager.PlayOneShot(collectSfx, transform.position);
 
         if (resourceAmount <= 0)
         {
+            RuntimeManager.PlayOneShot(collectDestroySfx, transform.position);
+
             //move to seperate function ---
             ParticleSystem particleSystem = gameObject.GetComponentInChildren<ParticleSystem>();
 
@@ -57,13 +67,27 @@ public class ResourceNode : MonoBehaviour, IInteractable
 
             //hide mesh
             transform.GetChild(0).gameObject.SetActive(false);
-            gameObject.GetComponent<Collider>().enabled = false;
+            foreach (var c in gameObject.GetComponents<Collider>())
+            {
+                c.enabled = false;
+            }
             //---
 
             Destroy(gameObject,0.8f); 
         }
-        else if (gameObject.TryGetComponent<SquashAndStretch>(out SquashAndStretch comp))
-            comp.Animate();
+        else
+        {
+            var inst = RuntimeManager.CreateInstance(collectNonDestroySfx);
+            inst.setParameterByName("Pitch", pitch);
+            inst.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+            inst.start();
+            inst.release();
+
+            if (gameObject.TryGetComponent(out SquashAndStretch comp))
+            {
+                comp.Animate();
+            }
+        }
     }
 
     public virtual ResourceType GetResourceType() { return resourceType; }

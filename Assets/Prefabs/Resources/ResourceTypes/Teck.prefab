@@ -106,6 +106,27 @@ MonoBehaviour:
   resourceMin: 1
   resourceMax: 2
   maxResourceAmountPerCluster: 3
+  collectSfx:
+    Guid:
+      Data1: 265125679
+      Data2: 1290442398
+      Data3: -449044039
+      Data4: -1714647530
+    Path: event:/SFX/Resources/SFX_CollectPop
+  collectNonDestroySfx:
+    Guid:
+      Data1: -2005435262
+      Data2: 1246469730
+      Data3: 1785097400
+      Data4: 1474577967
+    Path: event:/SFX/Resources/Electronic/SFX_CollectElectronic
+  collectDestroySfx:
+    Guid:
+      Data1: -528200731
+      Data2: 1245250040
+      Data3: -1412421472
+      Data4: -122360047
+    Path: event:/SFX/Resources/Electronic/SFX_CollectElectronicDestroy
 --- !u!114 &-4748577932034810107
 MonoBehaviour:
   m_ObjectHideFlags: 0

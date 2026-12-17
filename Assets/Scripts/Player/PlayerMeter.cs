@@ -467,6 +467,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
             //freezingLittleSFX
             // oneshot: just entered the first freeze bar threshold. The Player is freezing a little bit, but is not in danger.
+            RuntimeManager.PlayOneShot(freezingLittleSFX);
         } 
         else if (currentFreezeThreshold == midFreezeFreezeBarWeight && previousFreezeWeight != midFreezeFreezeBarWeight && previousFreezeWeight == firstFreezeFreezeBarWeight)
         {
@@ -474,6 +475,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
             //freezingSomeSFX
             // oneshot: just entered the second freeze bar threshold. The Player is freezing, and is in danger.
+            RuntimeManager.PlayOneShot(freezingSomeSFX);
         }
         else if (currentFreezeThreshold == lastFreezeFreezeBarWeight && previousFreezeWeight != lastFreezeFreezeBarWeight && previousFreezeWeight == midFreezeFreezeBarWeight)
         {
@@ -481,6 +483,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
 
             //freezingCriticalSFX
             // oneshot: just entered the final freeze bar threshold. The Player is freezing, and is in critical danger; mere seconds away from taking damage.
+            RuntimeManager.PlayOneShot(freezingCriticalSFX);
         }
 
         previousFreezeWeight = currentFreezeThreshold;
