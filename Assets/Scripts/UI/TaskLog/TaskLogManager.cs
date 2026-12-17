@@ -38,7 +38,7 @@ public class TaskLogManager : Singleton<TaskLogManager>
     [SerializeField] private Item chargerShield;
     [SerializeField] private Item campfire;
     [SerializeField] private Item flag;
-    [SerializeField] private Item signalReciever;
+    [SerializeField] private Item signalReceiver;
     [SerializeField] private Item rangeFinder;
     [SerializeField] private Item compass;
     [SerializeField] private Item resourceScanner;
@@ -247,11 +247,11 @@ public class TaskLogManager : Singleton<TaskLogManager>
             TaskEventBus.Publish(TaskEventType.CraftedChargerShield);
         }
 
-        if (item == signalReciever && change > 0)
+        if (item == signalReceiver && change > 0)
         {
             TaskEventBus.Publish(TaskEventType.CraftRangeFinderAndSignalReciever);
         }
-        else if (item == signalReciever && change > 0)
+        else if (item == rangeFinder && change > 0)
             TaskEventBus.Publish(TaskEventType.CraftRangeFinderAndSignalReciever);
 
         if (item == resourceScanner && change > 0)
