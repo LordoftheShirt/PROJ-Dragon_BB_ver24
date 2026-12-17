@@ -16,4 +16,4 @@ MonoBehaviour:
   Description: In case of any... "accidents..."
   TargetAmount: 1
   eventType: 2
-  Icon: {fileID: 7534942784833021177, guid: 609a4b3455c410e469c1af255a0f02c4, type: 3}
+  Icon: {fileID: 21300000, guid: 38e7129fb4347564f8e3ab69fc1a5020, type: 3}
