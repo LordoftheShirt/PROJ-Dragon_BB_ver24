@@ -72,6 +72,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SleepNewWorld
   timeUntilSleepy: 90
+  goToSleepSfx:
+    Guid:
+      Data1: 1600116773
+      Data2: 1163358185
+      Data3: -2103085427
+      Data4: -204386433
+    Path: event:/SFX/Player/SFX_GoToSleep
 --- !u!114 &5037214466651616950
 MonoBehaviour:
   m_ObjectHideFlags: 0

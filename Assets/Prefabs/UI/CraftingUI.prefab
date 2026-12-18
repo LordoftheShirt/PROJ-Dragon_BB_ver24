@@ -2228,6 +2228,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingUI
   blacklist:
   - {fileID: 11400000, guid: 1f8ba10370603554c9c539f1b11f2371, type: 2}
+  - {fileID: 11400000, guid: 80025b1692f4e4f4ebb76960ac77c054, type: 2}
+  - {fileID: 11400000, guid: 4cc8100bf8a289742ae74a80fedf883c, type: 2}
   mainPanel: {fileID: 650943577477654758}
   closeButton: {fileID: 925381066648212061}
   startingCategory: 2

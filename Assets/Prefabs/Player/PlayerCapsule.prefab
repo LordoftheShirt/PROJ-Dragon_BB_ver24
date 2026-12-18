@@ -163,6 +163,7 @@ GameObject:
   - component: {fileID: 5420857361349278248}
   - component: {fileID: 8616685848737228376}
   - component: {fileID: 7834138461737061205}
+  - component: {fileID: 9146171344809764567}
   m_Layer: 6
   m_Name: PlayerCapsule
   m_TagString: Player
@@ -250,39 +251,39 @@ MonoBehaviour:
   damageDecaySpeed: 2
   damageSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 687707423
+      Data2: 1314759498
+      Data3: -2106816853
+      Data4: 1876608597
+    Path: event:/SFX/Player/SFX_TakeDamage
   walkedIntoHeatZoneSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -757915938
+      Data2: 1214344316
+      Data3: 1496464568
+      Data4: -1128996738
+    Path: event:/SFX/Player/SFX_WarmUp
   freezingLittleSFX:
     Guid:
       Data1: -2095928945
       Data2: 1131220247
       Data3: -1643337543
       Data4: -1050418758
-    Path: event:/SFX/SFX_Freeze
+    Path: event:/SFX/Player/SFX_Freeze
   freezingSomeSFX:
     Guid:
       Data1: -2095928945
       Data2: 1131220247
       Data3: -1643337543
       Data4: -1050418758
-    Path: event:/SFX/SFX_Freeze
+    Path: event:/SFX/Player/SFX_Freeze
   freezingCriticalSFX:
     Guid:
       Data1: -1015459934
       Data2: 1328237515
       Data3: 3011004
       Data4: 617772293
-    Path: event:/SFX/SFX_FreezeCritical
+    Path: event:/SFX/Player/SFX_FreezeCritical
   minFloorNormalY: 0.9
 --- !u!143 &8616685848737228382
 CharacterController:
@@ -546,3 +547,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89437bf3a040f7a4195baa293b474707, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrades
+--- !u!114 &9146171344809764567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8616685848737228372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 897492198
+      Data2: 1142175080
+      Data3: -1450214229
+      Data4: -1554727547
+    Path: event:/SFX/Player/SFX_Heartbeat
+  Event: 
+  EventPlayTrigger: 11
+  EventStopTrigger: 12
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: -1
+  OverrideMaxDistance: -1

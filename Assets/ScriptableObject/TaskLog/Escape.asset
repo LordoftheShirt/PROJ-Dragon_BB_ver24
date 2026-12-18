@@ -16,4 +16,4 @@ MonoBehaviour:
   Description: Get to the Research Station.
   TargetAmount: 1
   eventType: 11
-  Icon: {fileID: 3835695546570403492, guid: 5211127ac665d654e943d892d673dc71, type: 3}
+  Icon: {fileID: 21300000, guid: 5935b371749b5e344b4194a9dee9adca, type: 3}

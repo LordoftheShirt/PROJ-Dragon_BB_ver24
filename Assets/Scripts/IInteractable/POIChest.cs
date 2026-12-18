@@ -1,4 +1,5 @@
 using DG.Tweening;
+using FMODUnity;
 using QuickOutline;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ public class POIChest : MonoBehaviour, IInteractable
 
     [SerializeField]
     public Item[] possibleItems;
+    [SerializeField] EventReference openSfx;
+
     private Blueprint blueprint;
     private Item item;
 
@@ -61,6 +64,8 @@ public class POIChest : MonoBehaviour, IInteractable
             hasInteracted = true;
             chestRoof.DOKill();
             chestRoof.DOLocalRotateQuaternion(Quaternion.Euler(-180, 0, 0), 1).SetEase(Ease.OutSine).SetUpdate(true);
+
+            RuntimeManager.PlayOneShot(openSfx, transform.position);
 
             DeActivate();
 

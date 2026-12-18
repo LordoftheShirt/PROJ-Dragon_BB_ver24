@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using QuickOutline;
+using FMODUnity;
 
 public class Bed : MonoBehaviour, IInteractable
 {
@@ -16,6 +17,7 @@ public class Bed : MonoBehaviour, IInteractable
     public bool CanSleep => (_dayNightManager.DayDuration - _dayNightManager.DayTimer) > timeUntilSleepy;
 
     [SerializeField] private float timeUntilSleepy;
+    [SerializeField] private EventReference goToSleepSfx;
     private DayNightManager _dayNightManager;
     private Outline _outline;
 
@@ -29,6 +31,7 @@ public class Bed : MonoBehaviour, IInteractable
     {
         if (!CanSleep) return;
 
+        RuntimeManager.PlayOneShot(goToSleepSfx);
         hasInteracted = true;
         gameObject.GetComponent<SquashAndStretch>().Animate();
         ReferenceManager.Instance.sleepAnimation.Sleep(HomeSleep);

@@ -166,7 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForceFieldFadeIn
   targetRenderer: {fileID: 5491414211665943031}
   appearDistance: 20
-  distancePromptIcon: {fileID: 0}
+  distancePromptIcon: {fileID: 21300000, guid: 4c65faf2781592c44a2f1f95f0053daa, type: 3}
   promptCurrentlyActive: 0
   chargerSuitObtained: 0
 --- !u!1 &3482147534960529791

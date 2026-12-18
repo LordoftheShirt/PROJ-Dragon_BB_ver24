@@ -16,4 +16,4 @@ MonoBehaviour:
   Description: 'Will be able to phase through the forcefield. '
   TargetAmount: 1
   eventType: 10
-  Icon: {fileID: 21300000, guid: 8a7c12df1bcc732449aacc5b76550bff, type: 3}
+  Icon: {fileID: 21300000, guid: 4c65faf2781592c44a2f1f95f0053daa, type: 3}

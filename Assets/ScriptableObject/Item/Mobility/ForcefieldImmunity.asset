@@ -28,11 +28,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3262106d0c224344e9c3e83572c36a47, type: 3}
   m_Name: ForcefieldImmunity
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  icon: {fileID: 21300000, guid: 8a7c12df1bcc732449aacc5b76550bff, type: 3}
+  icon: {fileID: 21300000, guid: 4c65faf2781592c44a2f1f95f0053daa, type: 3}
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Charger Suit
-  description: Allows you to bypass forcefields, becoming immune to them.
+  description: Allows you to bypass the forcefield at the edge of the map.
   maxStackSize: 1
   consumable: 0
   itemComponents:

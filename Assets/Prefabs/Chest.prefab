@@ -94,6 +94,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
   - {fileID: 11400000, guid: ad830811d290cec4e988a47b4db9759d, type: 2}
   - {fileID: 11400000, guid: 6b57f17ab53110e4ba77951943a7b226, type: 2}
+  openSfx:
+    Guid:
+      Data1: -1997869855
+      Data2: 1273849091
+      Data3: 1945264024
+      Data4: -1498538963
+    Path: event:/SFX/Chest/SFX_ChestOpen
 --- !u!114 &1920581593914483748
 MonoBehaviour:
   m_ObjectHideFlags: 0

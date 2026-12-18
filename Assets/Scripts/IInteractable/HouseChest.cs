@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using FMODUnity;
 
 public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
 {
@@ -13,6 +14,13 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
     [SerializeField] private Transform ui;
     [SerializeField] private ResourceUISlot resourceUISlot;
     private ResourceUISlot[] _resourceUISlots;
+    [Header("SFX")]
+    [SerializeField] private EventReference openSfx;
+    [SerializeField] private EventReference closeSfx;
+    [SerializeField] private EventReference iconClickSfx;
+    [SerializeField] private EventReference iconSlideSfx;
+    [SerializeField] private EventReference iconPopSfx;
+
     private PlayerUI _playerUI;
     private Inventory _inventory;
     private Canvas _canvas;
@@ -61,14 +69,15 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
     private bool _hasResources;
 
     private Camera _camera;
+    private int _resourceTypesLength;
 
     private void Awake()
     {
         ResourceType[] types = ResourceTypeUtil.GetAllResourceTypes();
-        int length = types.Length;
-        _resourceUISlots = new ResourceUISlot[length];
+        _resourceTypesLength = types.Length;
+        _resourceUISlots = new ResourceUISlot[_resourceTypesLength];
 
-        for (int i = 0; i < length; i++)
+        for (int i = 0; i < _resourceTypesLength; i++)
         {
             var slot = Instantiate(resourceUISlot, resourceUISlot.transform.parent);
             slot.Type = types[i];
@@ -142,16 +151,21 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
         }
 
         List<RectTransform> rects = new();
-        //int amount = 0;
+        int amount = 0;
 
         foreach (var slot in _playerUI.ResourceUISlots)
         {
             if (_inventory.GetResourceTemporary(slot.Type) > 0)
             {
                 rects.Add(slot.CreateCloneWithAnim());
-                //amount++;
+                amount++;
             }
         }
+
+        var clickSfxInstance = RuntimeManager.CreateInstance(iconClickSfx);
+        clickSfxInstance.setParameterByName("Amount", amount);
+        clickSfxInstance.start();
+        clickSfxInstance.release();
 
         _puttingResources = true;
         hasInteracted = true;
@@ -160,6 +174,8 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
 
         chestRoof.DOKill();
         chestRoof.DOLocalRotateQuaternion(Quaternion.Euler(-180, 0, 0), 1).SetEase(Ease.OutSine).SetUpdate(true);
+
+        RuntimeManager.PlayOneShot(openSfx, transform.position);
 
         yield return new WaitForSecondsRealtime(0.5f);
 
@@ -195,7 +211,9 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
         {
             float time = 0;
             int index = i;
-            DOTween.To(() => time, (t) => Set(index, t, ref time), 1, duration).SetDelay(index * delayBetween).SetEase(Ease.InSine).SetUpdate(true);
+            DOTween.To(() => time, (t) => Set(index, t, ref time), 1, duration).SetDelay(index * delayBetween).SetEase(Ease.InSine).SetUpdate(true)
+                .OnStart(() => PlaySFX(iconSlideSfx, index))
+                .OnComplete(() => PlaySFX(iconPopSfx, index));
         }
 
         yield return new WaitForSeconds(duration + delayBetween * (length - 1));
@@ -211,6 +229,10 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
         {
             Destroy(rect.gameObject);
         }
+
+        yield return new WaitForSeconds(0.3f);
+
+        RuntimeManager.PlayOneShot(closeSfx, transform.position);
 
         _puttingResources = false;
     }
@@ -272,6 +294,14 @@ public class HouseChest : MonoBehaviour, IInteractable, IComponentDebugGUI
     {
         Plane[] planes = GeometryUtility.CalculateFrustumPlanes(camera);
         return GeometryUtility.TestPlanesAABB(planes, bounds);
+    }
+
+    private void PlaySFX(EventReference e, int index)
+    {
+        var i = RuntimeManager.CreateInstance(e);
+        i.setParameterByName("Pitch", (float)index / (float)_resourceTypesLength);
+        i.start();
+        i.release();
     }
 
     public void OnDebugGUI()

@@ -646,6 +646,7 @@ GameObject:
   - component: {fileID: 3992617092885717508}
   - component: {fileID: 4128134291182233819}
   - component: {fileID: 7610199039330963329}
+  - component: {fileID: 8020602506833865878}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -710,6 +711,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8020602506833865878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 546321659708169715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ba27e571cf66b540b020094e284f0db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BetterOutline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 1.66, y: -1.5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &636551216948278380
 GameObject:
   m_ObjectHideFlags: 0
@@ -5072,6 +5088,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BinocularOpen
   binocularsIcon: {fileID: 21300000, guid: 3cc7cd7d0bfeaa54c87e1559199e632a, type: 3}
   zoomedSensitivty: 0.02
+  zoomInSfx:
+    Guid:
+      Data1: 546442577
+      Data2: 1262570060
+      Data3: -722662727
+      Data4: -1507042950
+    Path: event:/SFX/Player/SFX_BinocularsZoomIn
+  zoomOutSfx:
+    Guid:
+      Data1: -1353704602
+      Data2: 1223466618
+      Data3: 1971276163
+      Data4: 1313692397
+    Path: event:/SFX/Player/SFX_BinocularsZoomOut
   IsSetToTuggle: 1
 --- !u!1001 &4485634512132943825
 PrefabInstance:
@@ -6043,7 +6073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5226604684357743378, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -36.265
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5242162964524723992, guid: 76a50a10006cce449ab4426b0d9772a0, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7040,6 +7070,14 @@ PrefabInstance:
     - target: {fileID: 8997996947095583982, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146171344809764567, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: OverrideMaxDistance
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146171344809764567, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
+      propertyPath: OverrideMinDistance
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8616685848737228376, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}

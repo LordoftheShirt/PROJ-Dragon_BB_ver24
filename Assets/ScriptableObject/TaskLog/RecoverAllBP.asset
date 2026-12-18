@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskData
   Title: Recover All Blueprints
   Description: Knowledge is...
-  TargetAmount: 7
+  TargetAmount: 6
   eventType: 6
   Icon: {fileID: -6610134143990274575, guid: bffb3e0a49bb55745a091a5a53258260, type: 3}

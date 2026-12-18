@@ -23,6 +23,7 @@ MonoBehaviour:
     amount: 15
   - type: 5
     amount: 15
-  itemRequirements: []
+  itemRequirements:
+  - {fileID: 11400000, guid: b5afa17c58beab0408777e00d841df83, type: 2}
   sortingOrder: 60
   playOnUnlock: {fileID: 11400000, guid: 59181e6a6c4bb514eb1ee679580bd2b0, type: 2}

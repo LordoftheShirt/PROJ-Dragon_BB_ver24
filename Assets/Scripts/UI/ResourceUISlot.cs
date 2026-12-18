@@ -226,7 +226,7 @@ public class ResourceUISlot : MonoBehaviour
 
         Vector3 endPos = clone.localPosition + (Vector3)(Random.insideUnitCircle * Random.Range(25f, 50f));
         clone.DOLocalMove(endPos, 0.7f).SetEase(Ease.OutExpo);
-        clone.DORotate(new Vector3(0, 0, Random.Range(-20f, 20f)), 0.7f).SetEase(Ease.OutExpo);
+        clone.DORotate(new Vector3(0, 0, Random.Range(7f, 20f) * (Random.Range(0, 2) == 0 ? 1f : -1f)), 0.7f).SetEase(Ease.OutExpo);
 
         return clone;
     }

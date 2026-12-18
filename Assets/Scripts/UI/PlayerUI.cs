@@ -92,6 +92,8 @@ public class PlayerUI : Singleton<PlayerUI>
     [SerializeField] private EventReference tickingSfx;
     private EventInstance _tickingSfxInstance;
 
+    private bool _isSleeping;
+
     private void Start()
     {
         ReferenceManager refManager = ReferenceManager.Instance;
@@ -143,13 +145,20 @@ public class PlayerUI : Singleton<PlayerUI>
         UpdateDayCounter();
         StartCoroutine(SetReserchStationIconPosition());
         GameManager.OnChangeDay += OnResetWorld;
+        SleepAnimation.OnSleep += OnSleep;
+        SleepAnimation.OnAwaken += OnAwaken;
     }
 
     private void OnDestroy()
     {
         Inventory.OnItemChanged -= OnItemChanged;
         GameManager.OnChangeDay -= OnResetWorld;
+        SleepAnimation.OnSleep -= OnSleep;
+        SleepAnimation.OnAwaken -= OnAwaken;
     }
+
+    private void OnSleep() => _isSleeping = true;
+    private void OnAwaken() => _isSleeping = false;
 
     private void OnItemChanged(Item item, int count, int change)
     {
@@ -338,7 +347,7 @@ public class PlayerUI : Singleton<PlayerUI>
 
         RuntimeManager.StudioSystem.setParameterByName("IsNight", time <= 0 ? 1 : 0);
 
-        if (time > 0 && time <= 60)
+        if (time > 0 && time <= 60 && !_isSleeping)
         {
             if (!_tickingSfxInstance.isValid())
             {

@@ -29,7 +29,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3262106d0c224344e9c3e83572c36a47, type: 3}
   m_Name: BackpackUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  icon: {fileID: 21300000, guid: 66377c7a98c82eb41989bb2bc3e839f6, type: 3}
+  icon: {fileID: 21300000, guid: 8cf2ec7f9b1b9044e8ffbd234ad6ac70, type: 3}
   color: {r: 0, g: 0, b: 0, a: 0}
   backgroundColor: {r: 0, g: 0, b: 0, a: 0}
   itemName: Expedition Backpack

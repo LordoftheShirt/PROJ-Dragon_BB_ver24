@@ -102,6 +102,7 @@ namespace StarterAssets
         private CharacterController _controller;
         private GameObject _mainCamera;
         private PlayerUpgrades _upgrades;
+        private PlayerMeter _meter;
 
         private const float _threshold = 0.01f;
 
@@ -140,6 +141,7 @@ namespace StarterAssets
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
 
+            _meter = ReferenceManager.Instance.playerMeter;
             _upgrades = PlayerUpgrades.Instance;
         }
 
@@ -255,8 +257,8 @@ namespace StarterAssets
             // Our current move speed is our bobbing modifier
             // Divide by walk speed to make the walk speed the regular 1 modifier value
             float modifier = _speed / MoveSpeed * Mathf.Lerp(1f, 0.5f, _upgrades.SpeedBoost);
-            camModifier.BobbingModifier = modifier;
-            camModifier.SwayModifier = modifier;
+            camModifier.BobbingModifier = _meter.GetCurrentHealth() <= 0 ? 0 : modifier;
+            camModifier.SwayModifier = _meter.GetCurrentHealth() <= 0 ? 0 : modifier;
         }
 
         private void SFX()

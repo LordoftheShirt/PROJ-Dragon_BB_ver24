@@ -507,6 +507,17 @@ public class Inventory : SingletonPersistent<Inventory>
 
         Debug.Log(result.Trim());
     }
+    [DebugCommand(DisplayName = "UnlockAllBlueprints")]
+    public static void UnlockAllBlueprintsDebug()
+    {
+        foreach (Blueprint blueprint in AssetStorage.GetAssetsOfType<Blueprint>())
+        {
+            if (!Instance.HasBlueprint(blueprint))
+            {
+                Instance.UnlockBlueprint(blueprint);
+            }
+        }
+    }
 
     [DebugCommand(DisplayName = "UnlockBlueprint")]
     public static void UnlockBlueprintDebug(string name) => Instance.UnlockBlueprint(GetBlueprint(name));

@@ -1,3 +1,4 @@
+using FMODUnity;
 using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +8,8 @@ public class BinocularOpen : MonoBehaviour
 {
     [SerializeField] private Sprite binocularsIcon;
     [SerializeField] private float zoomedSensitivty = 0.2f;
+    [SerializeField] private EventReference zoomInSfx;
+    [SerializeField] private EventReference zoomOutSfx;
     private float originalSensitivity = 1.0f;
     private PlayerCameraModifier playerCamMod;
     private InputAction binocularsAction;
@@ -58,12 +61,15 @@ public class BinocularOpen : MonoBehaviour
             playerCamMod.zoomedIn = false;
             FirstPersonController.Instance.RotationSpeed = originalSensitivity;
             BinocularsOverlay.Instance.Disappear();
+
+            RuntimeManager.PlayOneShot(zoomOutSfx);
         }
         else
         {
             playerCamMod.zoomedIn = true;
             FirstPersonController.Instance.RotationSpeed = zoomedSensitivty;
             BinocularsOverlay.Instance.Appear();
+            RuntimeManager.PlayOneShot(zoomInSfx);
 
             if (_promptOpen)
             {

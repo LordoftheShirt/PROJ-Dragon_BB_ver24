@@ -1,12 +1,13 @@
 using DG.Tweening;
+using FMODUnity;
 using QuickOutline;
 using UnityEngine;
 
 public class Tent : MonoBehaviour, IInteractable
 {
     private bool hasInteracted = false;
-    [SerializeField]
-    Mesh usedMesh;
+    [SerializeField] Mesh usedMesh;
+    [SerializeField] EventReference sleepSfx;
 
     private void UseTent()
     {
@@ -29,6 +30,8 @@ public class Tent : MonoBehaviour, IInteractable
     {
         if (hasInteracted) return;
             hasInteracted = true;
+
+        RuntimeManager.PlayOneShot(sleepSfx);
 
         gameObject.GetComponent<SquashAndStretch>().Animate();
         ReferenceManager.Instance.sleepAnimation.Sleep(UseTent);

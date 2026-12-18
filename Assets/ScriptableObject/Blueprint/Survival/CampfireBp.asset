@@ -18,8 +18,7 @@ MonoBehaviour:
   subCategory: Supplies
   ingredients:
   - type: 1
-    amount: 4
-  - type: 0
-    amount: 4
+    amount: 6
   itemRequirements: []
   sortingOrder: 5
+  playOnUnlock: {fileID: 0}

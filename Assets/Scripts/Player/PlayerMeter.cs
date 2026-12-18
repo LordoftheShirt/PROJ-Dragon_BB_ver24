@@ -288,7 +288,10 @@ public class PlayerMeter : Singleton<PlayerMeter>
                         int finalDamage = Mathf.RoundToInt(excessSpeed * fallDamageMultiplier);
 
                         TakeDamage(finalDamage);
-                        PlayDamageSFX();
+                        if (finalDamage > 0)
+                        {
+                            PlayDamageSFX();
+                        }
 
                         Debug.Log($"FALL DAMAGE: {finalDamage} (Impact Speed: {impactSpeed:F1})");
                     }
@@ -443,6 +446,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
         if (currentHealth > 0)
         {
             // damageSFX oneshot; kallas både vid fall damage och vid cold damage.
+            RuntimeManager.PlayOneShot(damageSFX);
         }
         else
         {
@@ -456,6 +460,7 @@ public class PlayerMeter : Singleton<PlayerMeter>
         if (!freezeBarMoving)
         {
             // oneshot: just walked into a heat radius, and is being warmed up. Kallas via event varje gång isFreezing bool ändras.
+            //RuntimeManager.PlayOneShot(walkedIntoHeatZoneSFX);
         }
     }
 

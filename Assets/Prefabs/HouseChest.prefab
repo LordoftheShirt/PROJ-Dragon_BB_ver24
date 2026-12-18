@@ -162,6 +162,41 @@ MonoBehaviour:
   chestRoof: {fileID: 930995791135435}
   ui: {fileID: 679225931754502605}
   resourceUISlot: {fileID: 4857699690156623735}
+  openSfx:
+    Guid:
+      Data1: -1997869855
+      Data2: 1273849091
+      Data3: 1945264024
+      Data4: -1498538963
+    Path: event:/SFX/Chest/SFX_ChestOpen
+  closeSfx:
+    Guid:
+      Data1: 746139648
+      Data2: 1128581290
+      Data3: -884314220
+      Data4: -851117066
+    Path: event:/SFX/Chest/SFX_ChestClose
+  iconClickSfx:
+    Guid:
+      Data1: -1380758990
+      Data2: 1273092968
+      Data3: -700152698
+      Data4: -738675631
+    Path: event:/SFX/Chest/SFX_ChestIconClick
+  iconSlideSfx:
+    Guid:
+      Data1: -363272402
+      Data2: 1078429011
+      Data3: -1174374003
+      Data4: -1716276880
+    Path: event:/SFX/Chest/SFX_ChestIconSlide
+  iconPopSfx:
+    Guid:
+      Data1: 193363577
+      Data2: 1298316856
+      Data3: 1153214384
+      Data4: 1030149318
+    Path: event:/SFX/Chest/SFX_ChestIconPop
 --- !u!114 &8901074872779576888
 MonoBehaviour:
   m_ObjectHideFlags: 0
